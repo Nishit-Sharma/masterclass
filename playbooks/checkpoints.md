@@ -51,7 +51,7 @@ Pause only when the user asks; "keep going" or "going to bed" is not a pause. Wo
 - **Pause:** finish or back out of the current step, start nothing new, and hold the queue. Send every worker a no-writes hold, as a live message where the host supports it (site leads relay it to their players), and collect where each stands. Take no irreversible step to pause.
 - **Stop now:** stop without finishing the step, send the same no-writes hold, and save what is there.
 - **Then, either way:** save uncommitted work where it survives, write a resume note (intent, progress and what is verified, state, next steps, key files, gotchas, a pointer to the decision log), and send the progress card ([open-ended builds](open-ended-builds.md#5-report-in-the-users-terms)) or a reply saying what is on disk versus only in your head, whether the tree is clean, and the first action on resume.
-- **Waiting on a user decision:** before stopping for a pick or approval, update the checkpoint even if nothing was built: the exact pending choice, artifact links, reviewer status, the next permitted action, and still-valid operating facts such as the user's dev URL, port, and launch command.
+- **Waiting on a user decision:** first keep working on every part that does not depend on the answer, mark the waiting part `blocked` with its question, and stop only when nothing else can go ahead without the user. Before stopping, update the checkpoint even if nothing was built: the exact pending choice, artifact links, reviewer status, the next permitted action, and still-valid operating facts such as the user's dev URL, port, and launch command.
 
 ## User calls
 

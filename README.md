@@ -22,7 +22,7 @@ Ask for things normally. On first use it asks a few short questions, including h
 - **stack it**, the main agent (the IGL) works with helper agents
 - **split it**, the IGL sends separate leads, each with its own helpers, to areas such as design, research and building
 
-At any time you can say **wait**, **reset**, **slow**, **just get it done** or **green light**. Asking for the best possible result ("as fast as possible", "max it out") needs no special word.
+At any time you can say **wait**, **reset**, **slow**, **just get it done** or **green light**. Say **max it out** (or "as good as it can be") to push one result as far as it can go, measuring each change and keeping only the ones that beat the last. To make the best finished result the default on every task, say so in the first-run questions.
 
 ## What's inside
 

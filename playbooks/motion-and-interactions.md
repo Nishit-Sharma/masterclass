@@ -1,6 +1,6 @@
 # Motion and micro-interactions that support the task
 
-Use this for changed interaction, gesture, transition, or state feedback, not a text-only correction. Motion should reveal cause and effect, continuity, or a rare deliberate expressive moment. Make the static state and behavior correct first. No motion is a valid design; a frequent or urgent task must never wait through decoration.
+Use this for changed interaction, gesture, transition, or state feedback, not a text-only correction. Motion should reveal cause and effect, continuity, or a rare deliberate expressive moment. Make the static state and behavior correct first. Every page moves: a public page gets a hero entrance, reveals and one larger moment ([showcase motion](public-pages.md#showcase-motion)), and a work screen animates its state changes. A frequent or urgent task must never wait through decoration.
 
 ## Core interaction rules
 
