@@ -22,7 +22,7 @@ Run locally, and say so in one plain line, when setup is missing (offer it in th
 
 1. Commit what the helper needs. Untracked files stay behind.
 2. Scan the tracked files for secrets, customer data and private paths. A hit keeps the project local until the user decides.
-3. The user's yes at setup covers their own projects. Before the first upload of a project that holds a client's or employer's code, ask once, keep its helpers local until the answer comes, and record the answer in the profile.
+3. The user's yes at setup covers their own projects. Before the first upload of a project that holds a client's or employer's code, ask once, keep its helpers local until the answer comes, and record the answer in the profile. Code that is already public needs no question.
 4. Push one snapshot commit, which leaves the old history at home:
 
 ```sh
@@ -66,8 +66,9 @@ Use the hub clone named in the profile, a batch name no earlier batch used, and 
 
 ## Rules a cloud helper adds to its card
 
-- Push after every finished step. The machine can be paused and wiped, and only pushed work survives.
-- Set your state before any long command, with the expected minutes in the note. Run anything longer than the tool's time limit in the background with its exit code written to a file.
+- Push after every finished step. The machine can restart, pause or be wiped, and only pushed work is sure to survive. After a restart, check what finished before rerunning anything.
+- Set your state before any long command, with the expected minutes in the note. Run anything longer than the tool's time limit in the background with its exit code written to a file, and stay in your turn waiting on that file, since an idle machine can be paused mid run. Leave a core free, such as three test workers on a four core machine.
+- Run the checks your change can affect. The machine is Linux and you are root, so tests about file permissions, desktop paths or Mac features can fail for that reason alone. Run a failing test on the untouched code too before calling it yours, and list the ones that fail on both.
 - Use the same [calls](delegation.md#calls) in mail. Write to the lead only to ask, or for a Red light only it can clear, because each message wakes it.
 - After `ask` or `blocked`, stay in the turn and keep running `wait 540` for up to 30 minutes, since a helper that ended its turn does not see new mail.
 - Commit on top of the code you were given, without merges, so the lead can pick your commits one by one.
@@ -82,7 +83,7 @@ Offer this the first time stack or split would use it, in plain words: helpers r
 2. **Give the cloud access to that repo only.** The user does this click. For Claude, it is the [Claude GitHub App](https://github.com/apps/claude/installations/new) with "Only select repositories" and the hub picked. Avoid routes that hand over a personal GitHub token, since that opens every repo the token reaches.
 3. **Create one saved cloud task** with the hub as its source. In Claude Code that is a scheduled task with no schedule, started with the run action. Give it:
    - no connectors (`clear_mcp_connections: true`)
-   - `disallowed_tools` with `mcp__*` plus one `mcp__plugin_<plugin>_<server>__*` entry for each account plugin that brings tools. An allowed-tools list restricts nothing, and account plugins such as mail load even with no connectors attached.
+   - `disallowed_tools` with `mcp__*` plus one `mcp__plugin_<plugin>_<server>__*` entry for each account plugin that brings tools, plus the resource readers (`ListMcpResourcesTool`, `ReadMcpResourceTool`, `ReadMcpResourceDirTool`), `ListConnectors`, `SearchMcpRegistry` and `PushNotification`, which would ping the user's phone for every helper. An allowed-tools list restricts nothing, and account plugins such as mail load even with no connectors attached.
    - the standing prompt below
 4. **Test it** with two helpers and made-up content. Each asks the other a question, pushes a work branch, looks for mail, chat and drive tools with the tool search, and reports what it found. Pass means both answers arrived, the watcher woke you, and no private tool was visible.
 5. **Record in the profile:** hub address and clone path, task ID, test date, and any project that stays local.
