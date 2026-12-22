@@ -28,7 +28,7 @@ At any time you can say **wait**, **reset**, **slow**, **just get it done** or *
 
 - [`SKILL.md`](SKILL.md) is the entry point and router.
 - [`playbooks/`](playbooks) holds the procedures each route loads (frontend, delegation, best possible, verification, PR readiness, research, writing and more).
-- [`playbooks/roles/`](playbooks/roles) holds cards for helper agents. Every helper reads `worker.md`, then one role card (implementer, reviewer, verifier, researcher, board-builder, front-desk, site-lead), so briefs stay short and the rules survive the main agent's context resets.
+- [`playbooks/roles/`](playbooks/roles) holds cards for helper agents. Every helper reads `worker.md`, then one role card (implementer, reviewer, verifier, researcher, board-builder, bonkar, site-lead), so briefs stay short and the rules survive the main agent's context resets.
 - [`scripts/`](scripts) and [`tests/`](tests) hold the link checker, a dependency-frontier helper, the readiness-gate self-test and behavioural test scenarios.
 
 ## Check the package

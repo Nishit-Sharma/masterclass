@@ -11,14 +11,14 @@ The main agent, the one the user talks to, is the **IGL** (the orchestrator in t
 | Mode | User might say | Who works |
 |---|---|---|
 | solo | "solo" | The IGL does the work itself. It still starts the independent checks a playbook requires (the look check, an independent review), one at a time, since those judge the work and do not do it. |
-| stack | "stack it" | The IGL with players. When three or more run at once, a [front desk](roles/front-desk.md) runs them and wakes the IGL once per batch. |
+| stack | "stack it" | The IGL with players. When three or more run at once, a [Bonkar](roles/bonkar.md) runs them and wakes the IGL once per batch. |
 | split | "split it" | The IGL sends site leads to separate areas (for example design, research, best possible, building). Each site lead runs its own players by the [site-lead card](roles/site-lead.md) and reports to the IGL. |
 
 **In solo,** a rule that sends work to a worker (a thin orchestrator, research fan-out, reading a long source) means doing it yourself, in sequence. Only the independent checks start a helper.
 
 **Mode rule.** Drop below the user's default for an easy task, and go above it only when the user says so in this conversation; a default of stack never becomes split on its own. With no saved default, work solo and ask the mode question as [first use](onboarding-and-resources.md#first-use-one-short-intake) describes. Split costs the most tokens.
 
-**Front desk.** In stack, every helper that finishes wakes the IGL, which re-reads its whole history each time. So when a batch has three or more helpers running at once and the host lets a helper start helpers, write the briefs as files and hand the batch to one front desk. Its brief says it may start the listed helpers. Use a fresh one for each batch. With one or two helpers, start them yourself. In split, each site lead already does this for its area.
+**Bonkar** ("Bonk" for short) is the helper who runs the other helpers. In stack, every helper that finishes wakes the IGL, which re-reads its whole history each time. So when a batch has three or more helpers running at once and the host lets a helper start helpers, write the briefs as files and hand the batch to one Bonkar. Its brief says it may start the listed helpers. Run it on the same model as the IGL unless the user picks another, since it judges whether work is really done. Use a fresh one for each batch. With one or two helpers, start them yourself. In split, each site lead already does this for its area.
 
 **In split,** the IGL stays the one the user talks to. It summarizes the site leads' findings, reports status, and relays every question a site lead has to the user with the lead's pick, then sends the answer back. Give each site lead its area, its owned paths, its budget and its share of the local worker cap in the brief, so all site leads together stay within the cap.
 
@@ -64,7 +64,7 @@ Standing rules live in files the worker reads, not in text you retype. Retyped r
 | [verifier](roles/verifier.md) | driving the running product on a device or in a browser and recording pass/fail rows |
 | [researcher](roles/researcher.md) | source-backed answers, including the resource sweep of what the user already has |
 | [board-builder](roles/board-builder.md) | numbered reference boards and small specimens |
-| [front desk](roles/front-desk.md) | running a batch of three or more helpers in stack, so the IGL is woken once |
+| [Bonkar](roles/bonkar.md) | running a batch of three or more helpers in stack, so the IGL is woken once |
 | [site lead](roles/site-lead.md) | one area of the work in split mode, run with its own players |
 
 - Work that fits no card gets a fuller custom brief that still starts with `worker.md`. Examples: a novel feature contract, open design exploration, an architecture review where the questions *are* the brief, or account operations.
@@ -170,6 +170,7 @@ The IGL, site leads and players use these short calls with each other and in int
 | Bingo | Every remaining problem is found and located. | Claimable only with the written list of every remaining problem, each with file and line or exact location. The lead checks the list before anyone acts on it. |
 | Gary | The player who keeps a working version alive as the fallback. | Before risky or multi-player work starts, name a Gary and record the known-good commit or copy. The Gary restores it on request and never builds on top of it. The lead or an existing player can be the Gary by holding the recorded copy. |
 | Feather | The player who catches incoming problems (broken builds, regressions, review comments). | The Feather watches the checks and incoming review, reports each problem with evidence, and fixes only what its brief allows. |
+| Bonkar (Bonk) | The helper who runs a batch of other helpers. | Its helpers report to it, not to the IGL. It wakes the IGL once, when the batch is done or a decision is needed, as the [Bonkar card](roles/bonkar.md) describes. |
 | Anchor | The one owner of a shared thing (a test server, a device, a database, a shared branch). | Name an Anchor on the map for each shared thing before a second helper uses it. Only the Anchor restarts, resets or changes it. Others report trouble to the Anchor and carry on with work that does not need it. The Anchor writes on the map when it is back. |
 | Rotate | Switch to this job, or add it. | Says which: switch now, or do it after the current item. Finish or back out of the current step first, then start. The lead updates the map. Only your lead or the IGL can Rotate you. |
 | I have you | I've taken over this area or review. | Record the handover in the owner/status map; the previous owner stops editing that area. |
