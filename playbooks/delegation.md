@@ -11,12 +11,14 @@ The main agent, the one the user talks to, is the **IGL** (the orchestrator in t
 | Mode | User might say | Who works |
 |---|---|---|
 | solo | "solo" | The IGL does the work itself. It still starts the independent checks a playbook requires (the look check, an independent review), one at a time, since those judge the work and do not do it. |
-| stack | "stack it" | The IGL with players. |
+| stack | "stack it" | The IGL with players. When three or more run at once, a [front desk](roles/front-desk.md) runs them and wakes the IGL once per batch. |
 | split | "split it" | The IGL sends site leads to separate areas (for example design, research, best possible, building). Each site lead runs its own players by the [site-lead card](roles/site-lead.md) and reports to the IGL. |
 
 **In solo,** a rule that sends work to a worker (a thin orchestrator, research fan-out, reading a long source) means doing it yourself, in sequence. Only the independent checks start a helper.
 
 **Mode rule.** Drop below the user's default for an easy task, and go above it only when the user says so in this conversation; a default of stack never becomes split on its own. With no saved default, work solo and ask the mode question as [first use](onboarding-and-resources.md#first-use-one-short-intake) describes. Split costs the most tokens.
+
+**Front desk.** In stack, every helper that finishes wakes the IGL, which re-reads its whole history each time. So when a batch has three or more helpers running at once and the host lets a helper start helpers, write the briefs as files and hand the batch to one front desk. Its brief says it may start the listed helpers. Use a fresh one for each batch. With one or two helpers, start them yourself. In split, each site lead already does this for its area.
 
 **In split,** the IGL stays the one the user talks to. It summarizes the site leads' findings, reports status, and relays every question a site lead has to the user with the lead's pick, then sends the answer back. Give each site lead its area, its owned paths, its budget and its share of the local worker cap in the brief, so all site leads together stay within the cap.
 
@@ -62,6 +64,7 @@ Standing rules live in files the worker reads, not in text you retype. Retyped r
 | [verifier](roles/verifier.md) | driving the running product on a device or in a browser and recording pass/fail rows |
 | [researcher](roles/researcher.md) | source-backed answers, including the resource sweep of what the user already has |
 | [board-builder](roles/board-builder.md) | numbered reference boards and small specimens |
+| [front desk](roles/front-desk.md) | running a batch of three or more helpers in stack, so the IGL is woken once |
 | [site lead](roles/site-lead.md) | one area of the work in split mode, run with its own players |
 
 - Work that fits no card gets a fuller custom brief that still starts with `worker.md`. Examples: a novel feature contract, open design exploration, an architecture review where the questions *are* the brief, or account operations.
@@ -86,7 +89,7 @@ Standing rules live in files the worker reads, not in text you retype. Retyped r
 8. **Budget and stop.** The real time, token and effort budget as numbers, with no request to save tokens; sized to the whole job, since a worker that sees too little left stops early and writes notes; whether to finish fast or spend the budget on a stronger result; the stop rule (the target plus a minimum number of attempts); and the stop conditions that end the step with a report instead of improvisation (code that no longer matches the given source identity, a check that fails twice, a fix that needs a file outside the owned paths). Show a countdown only when the limit is real. For a time limit, have the worker read the clock at the start and at each phase.
 9. **Extra references to read**, only if the card's list does not cover the task. Name whole files for the task's own domain; use section anchors (`file.md#heading`) only for rules borrowed from another domain. Never pass line ranges or a short list of § numbers for the main reference, since workers read exactly what you name and skip the rest. A worker making anything visible reads [frontend](frontend.md) in full, and one making images reads [visual assets](visual-assets.md) in full.
 
-**Check before every launch.** Do not start a helper until its brief has item 3 filled in and the map file exists. Create the map before the first of two or more helpers starts. As soon as a launch returns, add the new helper's name or thread ID, area and owned paths to the map, then send its row to each running helper whose files, server, device or data it shares. Mark a helper finished on the map when it reports.
+**Check before every launch.** Do not start a helper until its brief opens with the line that reads `worker.md`, item 3 is filled in and the map file exists. A project card or a brief file does not replace `worker.md`: a helper that never reads it does not know the [calls](#calls). Create the map before the first of two or more helpers starts. As soon as a launch returns, add the new helper's name or thread ID, area and owned paths to the map, then send its row to each running helper whose files, server, device or data it shares. Mark a helper finished on the map when it reports.
 
 Leave report layout and verdict scale to the cards: their `STATUS` line ([status glossary](checkpoints.md#status-glossary)) and role verdicts are the only ones, so reports stay comparable across workers and rounds. Ask for tables and long findings in a report file named under Proof, not in the reply.
 
@@ -167,6 +170,8 @@ The IGL, site leads and players use these short calls with each other and in int
 | Bingo | Every remaining problem is found and located. | Claimable only with the written list of every remaining problem, each with file and line or exact location. The lead checks the list before anyone acts on it. |
 | Gary | The player who keeps a working version alive as the fallback. | Before risky or multi-player work starts, name a Gary and record the known-good commit or copy. The Gary restores it on request and never builds on top of it. The lead or an existing player can be the Gary by holding the recorded copy. |
 | Feather | The player who catches incoming problems (broken builds, regressions, review comments). | The Feather watches the checks and incoming review, reports each problem with evidence, and fixes only what its brief allows. |
+| Anchor | The one owner of a shared thing (a test server, a device, a database, a shared branch). | Name an Anchor on the map for each shared thing before a second helper uses it. Only the Anchor restarts, resets or changes it. Others report trouble to the Anchor and carry on with work that does not need it. The Anchor writes on the map when it is back. |
+| Rotate | Switch to this job, or add it. | Says which: switch now, or do it after the current item. Finish or back out of the current step first, then start. The lead updates the map. Only your lead or the IGL can Rotate you. |
 | I have you | I've taken over this area or review. | Record the handover in the owner/status map; the previous owner stops editing that area. |
 | I'm leaving | Handing that area back. | Report state and open items; the lead reassigns or takes it. |
 | Dropping cover | I've stopped watching something. | Name exactly what is no longer watched; the lead assigns someone or records the risk. |
@@ -174,17 +179,18 @@ The IGL, site leads and players use these short calls with each other and in int
 | Job done | My part is finished, and I'm not adding extra. | Report against Done with evidence; no extra scope. |
 | Red light / Yellow light / Green light | Blocked / not sure yet / go. | Red names the blocker and what would clear it; Yellow names what is unverified; Green only with evidence for the claim. |
 
-Any player may call Chicken or claim Bingo to its lead. Site leads name the Gary and the Feather as the [site-lead card](roles/site-lead.md) describes; in stack the IGL does. A Chicken that touches another area also goes to that area's site lead and the IGL. Players use the rest as [worker rules](roles/worker.md#calls) describe. "The lead" in the table is the site lead, or the IGL when no site lead runs the area. Record each call and its outcome in the owner/status map.
+Any player may call Chicken or claim Bingo to its lead. Site leads name the Gary and the Feather as the [site-lead card](roles/site-lead.md) describes; in stack the IGL does. Whoever leads the area names each Anchor. A Chicken that touches another area also goes to that area's site lead and the IGL. Players use the rest as [worker rules](roles/worker.md#calls) describe. "The lead" in the table is the site lead, or the IGL when no site lead runs the area. Record each call and its outcome in the owner/status map.
 
 **Delivering calls live.** When the host lets agents message each other while they work (for example T3 Code's thread-send tool in steer mode, which reaches a running agent between its tool calls, or a send-message tool to a named agent), any agent may message any other, whatever its role: the IGL, site leads, players, reviewers and verifiers, across areas too. Calls then travel as messages, not only in reports:
 
 - The IGL keeps one roster in the owner/status map file (every agent's name or thread ID, role, area and owned paths), each lead adds the agents it starts, and every brief names that file's path.
-- A call that changes what another agent is doing right now (Chicken, a hold or wait, I have you, I'm leaving, Dropping cover, Red light) goes straight to the agents it affects, with a copy to their lead. A call that crosses areas also copies the IGL. Other calls go to the lead.
-- Agents also message each other directly to settle a shared name, interface or file, or to hand over evidence, instead of routing it through a lead. Questions for the user still go to the IGL, the only agent that talks to the user.
-- The receiver acts on a call at its next step and answers with a one-line reply call (for example "I have you" to a Chicken, or a release when the hold ends), so the sender knows it landed.
-- Write every call to the status map too, since a message can arrive late or be missed, and read the map before touching a shared path.
-- A note meant for another agent is sent to that agent as well as written on the map. Before relying on live messages, send one and confirm it arrives.
-- A busy worker rarely rereads the map. The orchestrator reads new rows whenever a worker reports, and puts the ones that affect another worker into that worker's next message or brief.
+- **Only wake a waiting agent when it has to act.** A message to an agent that is idle starts a whole turn, and it re-reads its full history first. While helpers run, assume their lead is idle. Message it for a Red light only it can clear, a question, a decision, or a call that crosses areas (which also goes to the IGL). Everything else goes on the status map, which the lead reads when it next wakes.
+- **Messages between running agents are cheap.** A call that changes what a running agent is doing (Chicken, a hold, I have you, I'm leaving, Dropping cover, Rotate) goes straight to the agents it affects. They also message each other directly to settle a shared name, interface or file, or to hand over evidence. Questions for the user go to the IGL, the only agent that talks to the user.
+- **Trouble with a shared thing goes to its Anchor** once. Check the map first, since someone may have reported it already.
+- **Start with a call and keep it to one line,** about 40 words: `<Call>: <what happened, with the file, port or commit>. Need: <action, and who>. Goes on: <what continues>.` For example, `Red light: test server 3230 is down. Need: Anchor to restart it. Goes on: everything except the item 5 screenshots.` When no call fits, start with `Note:` and send it only if it changes what the receiver does next. Longer content, such as a fix round or evidence, goes in a file and the message gives its path.
+- **Reply only when someone is waiting on the answer:** a hold, a handover, a Red light or a question. One line is enough, such as "I have you" to a Chicken. Do not send thanks, progress or "no reply needed" updates.
+- **Write every call on the status map too,** since a message can arrive late or be missed, and read the map before touching a shared path. The lead reads new rows whenever it wakes and puts the ones that affect a helper into that helper's next message or brief.
+- Before relying on live messages, send one and confirm it arrives.
 
 Messaging tools may need loading before the first send. Without live messaging, calls go through the lead and the status map.
 
