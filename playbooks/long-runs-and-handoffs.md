@@ -22,6 +22,7 @@ When the user steps away or a run spans hours, keep an append-only decision log.
 - **Columns:** time, phase, decision, why in plain words, an evidence pointer (commit, `file:line`, artifact path; never a paragraph), result. If the log may open in a spreadsheet, prefix cells starting with `=`, `+`, `-` or `@` with a quote.
 - **Before handing back:** check each row against what actually happened and mark wrong rows superseded. End with an "Attention" list, from a reviewer of another model family when one is available, otherwise labelled self-review. The Attention reviewer flags weak evidence, verification claimed without proof, premature or symptom-patching choices, and gaps a skim would miss.
 - **Before leaving a run unattended:** get Done as a check every iteration can run (a duration is not a finish condition), an isolated worktree or copy, the routine permissions it would stop for answered in advance, and an exit (stop and write up why if stuck past an agreed time). Leave a loop alone only after its checks have been seen to catch bad work. Before trusting a recurring or resumable job, interrupt one run after a checkpoint and rerun it. It must resume from saved state without redoing finished units or repeating a delivered effect such as a PR, message or charge.
+- **Finish check in a stop hook:** where the host can run a hook when the agent tries to stop, and the user agrees to add one for this project, put the Done check there. Use one fast script that sends the agent back on failure and gives up after three tries. Rerun the check before accepting, since work that gave up still gets through, and break something on purpose once to see it fire. A written rule can be lost in a compaction, and the hook still runs.
 - **Long waits:** wake on the event itself (a watcher on the check, file or process) with a slow heartbeat as fallback. Without a watcher, set the interval to when a fresh result is worth checking. A wake with nothing to act on ends without a message.
 
 ## Rebuild context from earlier sessions
@@ -31,6 +32,7 @@ When the user steps away or a run spans hours, keep an append-only decision log.
 - When the topic names a feature, file or bug, also sweep the shared record (tracker, PRs and reverts, error reports) for what was tried and did not hold and what users still report; an empty source is a finding.
 - Check each surfaced PR, branch and ticket against its live state.
 - Return at most five capsule bullets, one line per thread with one [status](checkpoints.md#status-glossary) (merged, open PR, in flight, verified uncommitted, reverted, planned), the recurring problems including reverted fixes, and the single next move.
+- **Returning to an old thread:** first check whether the work is still needed. It may already be merged, fixed another way, removed from the default branch, or further along in another PR. When the evidence is clear, recommend dropping it and list what would be closed. Otherwise bring the branch up to date within your authority, then report what this is, where it stands, what is left, and the one next step.
 
 ## Reload a skill edited mid-session
 

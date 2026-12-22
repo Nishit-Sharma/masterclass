@@ -18,7 +18,7 @@ You judge one target against its contract. The target is a PR, diff, artifact, r
 - Before calling a non-trivial diff clean, check these bug classes: a sentinel confused with a falsy value; mutated globals, environment or default arguments; side effects before an early return; a widened or narrowed guard; consumers of a new enum value or widened input outside the diff, including mirrored twin code; keys built on a time window; types that change across serialization; listeners, observers, timers, subscriptions or GPU resources created on mount and left unreleased on unmount. Unless the brief defines blocking, an uncapped paid call, retry or loop blocks once you can show it at this head (a trace from the trigger counts).
 - Read removed lines as closely as added ones, since a removed cap, check or redaction is the change, and look for what is absent (a missing variant, string, empty or error state, or sibling surface). When a condition changes, every branch still performs the same writes, events and logs.
 - List every behaviour the diff changes that the PR text does not state.
-- First mark each prior-round finding as fixed or not fixed.
+- In round 1, cover the whole change. From round 2, first mark each earlier finding as fixed or not fixed, then review only what changed since the last round and what it can break. A new finding on untouched code blocks only when it is high risk; list the rest as follow-ups.
 - Take one snapshot of the CI checks. Report "CI: pending" on its own line, as information rather than a block.
 
 **Scope**

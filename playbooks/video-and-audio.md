@@ -34,7 +34,7 @@ Only ask what the request and profile don't already answer, in one message:
   - none
 
   Default: a library track the user's plan already covers.
-- **Where it will be posted:** this sets the aspect ratio, length, and caption style. Default: a 16:9 master plus a 9:16 cut.
+- **Where it will be posted:** this sets the aspect ratio, length, and caption style. Default: a 16:9 master plus a 9:16 cut. Pick the frame rate with the look. 24 fps with motion blur feels like film, and 60 fps suits a plain interface demo. Keep it from the first render to the last.
 - **Money:** follow the plans and budget in the profile ([onboarding and resources](onboarding-and-resources.md)). Free tiers of voice and music tools often forbid commercial use, so check before relying on one for anything public.
 
 ## 2. Choose tools from current evidence
@@ -49,12 +49,12 @@ Pick each tool the way [open-ended builds](open-ended-builds.md) §2 says: start
 | Screen capture with zooms | the user's recorder (Screen Studio, Cap, OpenScreen); or a scripted browser recording with logged click positions, with the zooms added in the composer | Most recorders have no CLI, so an agent edits their export. |
 | Transcription and word timings | local on a Mac: parakeet-mlx, mlx-whisper; cloud: ElevenLabs Scribe | You already have the script for a TTS voiceover, so align it, or use the TTS's own timestamps, instead of re-transcribing. |
 | Narration (cloud) | ElevenLabs v4 or v4 Turbo; Gemini Flash TTS for a lower price | ElevenLabs free-plan output is non-commercial and stays that way after upgrading. Check the current leaderboard (Artificial Analysis speech arena) before picking. |
-| Narration (local, Mac) | Kokoro-82M (no cloning), Qwen3-TTS (cloning), both Apache-2.0, run through mlx-audio | Pin the version and test one line first. Several popular open voice models are non-commercial or watermarked, so check the license of any other model. |
+| Narration (local, Mac) | Kokoro-82M (no cloning), Qwen3-TTS (cloning), both Apache-2.0, run through mlx-audio | Pin the version and test one line first. Several popular open voice models are non-commercial or watermarked, so check the license of any other model. Check the license of voices built into the operating system too, since many are for personal use only. |
 | User records but dislikes their voice | a speech-to-speech voice changer (ElevenLabs Voice Changer) | It keeps their timing and delivery and swaps only the voice. |
 | Music | a licensed library (Epidemic Sound; YouTube Audio Library is for YouTube only); ElevenLabs Music on a paid plan | Suno allows commercial use only for songs made on a paid plan and has no public API. Avoid closed platforms for client work. |
 | Sound effects | a licensed library; ElevenLabs SFX; earshot (MIT, makes and scores sounds in code locally) | An agent can't hear taste, so the user listens to the final mix (§5). |
 | Generated b-roll | image-to-video from a real brand still (Kling, Seedance, Gemini's video model, through an API) | Use mood and abstract shots only, never product UI. The top models score close together, so choose on price and terms. App terms and API terms can differ on commercial use. |
-| Studying a reference video | ffmpeg frame contact sheets at each cut plus speech detection; rea-video (Apache-2.0) for shot-by-shot breakdowns | Borrow structure, not assets ([product launch](product-launch.md) §3). |
+| Studying a reference video | ffmpeg frame contact sheets at each cut plus speech detection; rea-video (Apache-2.0) for shot-by-shot breakdowns | rea-video guesses how each shot was made from pixels, so view the frames and correct its labels, and treat its sound-effect list as hints. Borrow structure, not assets ([product launch](product-launch.md) §3). |
 
 Prefer tools an agent can run without anyone at the keyboard: ffmpeg, a code composer, CLI transcription, and API voice and music. Desktop editors whose scripting needs the app open, or a paid tier, suit a user who already edits there. They don't suit a non-technical user.
 
@@ -74,18 +74,21 @@ Prefer tools an agent can run without anyone at the keyboard: ffmpeg, a code com
 ## 4. Pipeline
 
 1. **Lock the script and shot list** with the user before making any audio. As a rough guide, narration runs about 130–150 words a minute.
-2. **Capture the real footage** at 1080p or higher. When the agent records a web app, log where the cursor and clicks land so zooms can follow them.
-3. **For a generated presenter or product clip,** get the user's pick on the still frame (person, room, product in hand) before paying for motion. Give each clip one simple action, keep speaking, handling and turning the product in separate shots, and reuse the same approved references in every clip. When a clip fails, name its three worst defects, change only the input behind the worst (start frame, motion, line length, or a switch to real footage) and regenerate.
+2. **Capture the real footage** at 1080p or higher. When the agent records a web app, log where the cursor and clicks land so zooms can follow them. For a long recording with several tracks, keep one master clock. Same-room tracks sync by sound. Remote tracks share none, so set their offsets by hand and check them on a question and its answer. Cut on whole sentences, keep the last complete take, and render a two to three minute sample before the full edit.
+3. **For a generated presenter or product clip,** get the user's pick on the still frame (person, room, product in hand) before paying for motion. Give each clip one simple action, keep speaking, handling and turning the product in separate shots, and reuse the same approved references in every clip. Ask for clips with no text, logos or interface, and add those as separate layers in the compose step. When a clip borrows its action from a reference but shows a different subject, list each touch and movement and check the new subject can do it (the part exists, its current state allows it, and its weight and material would move that way). Rewrite the ones that fail, keeping the arm movement where possible, and look at those moments in the result. When a clip fails, name its three worst defects, change only the input behind the worst (start frame, motion, line length, or a switch to real footage) and regenerate.
 4. **Make the voice** one paragraph at a time, so one line can be fixed without redoing the rest. Keep the voice and settings IDs for re-renders.
 5. **Get word timings**, either from the TTS or by aligning the script.
-6. **Compose:**
+6. **Lay the sound first.** Decide whether music or effects lead, place the voice, music and main hits on the timeline, and listen for lines that run long before cutting any picture to them. Then add one layer per pass (movement, impacts, background). Put each effect's peak on the frame where the movement peaks or the text becomes readable. Pick tonal effects in the music's key, play each effect alone once to hear whether it fits, and leave a short quiet moment before the biggest hit. Duck the music well under any voice.
+7. **Compose:**
    - cut footage to the beats
    - add zooms on the logged clicks
    - add title and benefit cards
    - add the end card with the call to action
    - add captions
-7. **Add music and effects.** Duck the music well under any voice.
-8. **Mix and master** to the target loudness, then encode each cut. Re-compose vertical cuts so the UI stays legible; don't center-crop them.
+   - attach each title, label and effect to the spoken phrase or action it belongs to and work out its time from that, so a script change moves them together
+   - cut while something is moving, change the framing size or angle at each cut, and vary shot lengths within the pace the [format](product-launch.md#3-launch-video-craft) sets
+   - let sound from the next shot start just before its picture where two scenes should feel joined, and hold the last frame long enough to read
+8. **Mix and master** to the target loudness, then encode each cut. Before joining clips without re-encoding, give them all the same codec, size, frame rate, pixel format and timescale. Set cuts in frame numbers at one frame rate, since rounded seconds drift. Compare each piece's frame count with the plan, and the joined length with their sum, because a mismatch can drop footage without an error. Render motion blur within a shot only, so a hard cut stays sharp. Check generated clips for jumps inside the clip and for badges, signs or logos nobody asked for. Re-compose vertical cuts so the UI stays legible; don't center-crop them.
 9. **Save the project source and the method** (prompts, tool versions, IDs) beside the outputs.
 
 ## 5. Check before showing the user
@@ -107,6 +110,7 @@ Run these on the final files, not the project:
   - Each caption on screen between about 0.8 and 7 seconds.
   - Kept clear of the platform's buttons in vertical cuts.
 - **Frames:** extract a frame at every cut and caption change and look at them. Look for text overflow, black or flash frames, unreadable UI, and anything that doesn't match the shot list. Judge motion on consecutive frames across every transition (pops, dead stops, stepped movement), since stills cannot show timing. Treat the first cut that passes as a draft and run at least two motion and polish passes before showing it.
+- **Flashes:** keep every part of the picture to three flashes or fewer in any one second. Rapid light and dark cuts, strobes and glitch effects all count. Measure brightness swings by region on the encoded file, and slow or soften any stretch over the limit.
 - **Silent slide recaps:** before drawing, write the one sentence the viewer should leave with and one line per slide, cutting any slide that changes nothing (ten at most). Evolve one picture across slides with consistent color meanings, put a one-line subtitle in a fixed strip below each slide, hold each slide at least one second per three words it adds, and measure holds from the rendered frames, not a still-frame detector.
 - **Listening:** an agent's ears are limited to measurements and tools. Say so, and ask the user to listen to the final mix before it ships.
 - **Rights:** the ledger is complete, consent is recorded for any cloned voice, and the disclosure flags are noted for upload.

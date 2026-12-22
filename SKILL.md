@@ -50,6 +50,7 @@ A one-line auth change can be Deep; a large harmless formatting pass can be Ligh
 | **Coursework:** an assignment or graded submission | [routes](playbooks/routes.md#coursework-or-assignment) |
 | **Small edit:** a targeted edit or plain re-pitch | [routes](playbooks/routes.md#small-targeted-edit-or-plain-re-pitch) |
 | **Ramble build:** building from a rough idea with no stack or method given ("just make it") | [open-ended builds](playbooks/open-ended-builds.md), plus the route for the actual work |
+| **Games and 3D scenes:** any game or walkable 3D scene | [games](playbooks/games.md), plus [open-ended builds](playbooks/open-ended-builds.md) |
 | **Writing:** prose, voice, technical docs, UI copy, agent instructions | [writing](playbooks/writing.md) |
 | **Prompting:** writing or deepening a prompt or brief for another model, including after "too shallow" criticism | [prompt patterns](playbooks/prompts.md) |
 | **Teaching:** explaining, tutoring, study guides, exam cheat sheets | [learning](playbooks/learning.md), plus [frontend](playbooks/frontend.md) when the output is an interactive page or app |
@@ -60,7 +61,7 @@ A one-line auth change can be Deep; a large harmless formatting pass can be Ligh
 | **Triage:** inbox, meetings, status updates, issue triage, bug intake | [strategy and ops](playbooks/strategy-and-ops.md#triage-synthesis-and-communications) |
 | **Analysis artifacts:** financial or quantitative models, metrics and A/B tests, data viz, architecture diagrams, PDFs, decks, spreadsheets | [data and artifacts](playbooks/data-and-artifacts.md) |
 | **Security:** threat models, security diff or code audits, vulnerability validation, untrusted inputs, hardening | [security](playbooks/security.md) |
-| **Images and print:** any generated or processed image (app and theme art, wallpapers, illustrations, posters, brand art), merch, apparel, stickers, packaging | [visual assets](playbooks/visual-assets.md), plus [frontend](playbooks/frontend.md) when the image sits in an interface |
+| **Images and print:** any generated or processed image (app and theme art, wallpapers, illustrations, posters, brand art), 3D models, merch, apparel, stickers, packaging | [visual assets](playbooks/visual-assets.md), plus [frontend](playbooks/frontend.md) when the image sits in an interface |
 | **Launch:** announcing a product, feature, release or repo (launch film, post, launch day) | [product launch](playbooks/product-launch.md), plus [video and audio](playbooks/video-and-audio.md) for the film |
 | **Video and sound:** demos, social cuts, clips, voiceover, music, sound effects, captions | [video and audio](playbooks/video-and-audio.md) |
 | **UI:** any visible interface, layout, design, redesign or theme | [frontend](playbooks/frontend.md) |

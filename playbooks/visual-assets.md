@@ -1,6 +1,6 @@
-# Visual assets: generated images, merch, print, and brand art
+# Visual assets: generated images, 3D models, merch, print, and brand art
 
-Use for every generated or processed image (app and theme art, wallpapers, illustrations, posters, brand art) and for apparel, stickers, totes and packaging. Section 1 covers merchandise and brand work for an existing brand or shop, and section 4 covers brand marks; sections 2, 3 and 5 apply to every image. A one-off personal piece (a party poster, a card) skips section 1, asks only for the facts on it (names, date, place, mood, size) and follows the gate's greenfield rule, a draft built from references with no board. With no image generator, build it from type, shapes and the user's photos, and export it. An image placed in an interface also follows frontend's [imagery rules](frontend.md#color-surfaces-icons-and-imagery).
+Use for every generated or processed image (app and theme art, wallpapers, illustrations, posters, brand art), for 3D models, and for apparel, stickers, totes and packaging. Section 1 covers merchandise and brand work for an existing brand or shop, and section 4 covers brand marks; sections 2, 3 and 5 apply to every image, and [3D models](#3d-models) covers building one. A one-off personal piece (a party poster, a card) skips section 1, asks only for the facts on it (names, date, place, mood, size) and follows the gate's greenfield rule, a draft built from references with no board. With no image generator, build it from type, shapes and the user's photos, and export it. An image placed in an interface also follows frontend's [imagery rules](frontend.md#color-surfaces-icons-and-imagery).
 
 The [visual acceptance gate](frontend.md#visual-acceptance-gate) applies in full: kept work first, a numbered board, the user's pick as the acceptance test, approved pieces locked. **Done** is the user picking from rendered concepts; print checks (size, DPI, transparency, ink count) come after a pick, never in place of it.
 
@@ -24,7 +24,7 @@ Run the gate's numbered board with the deliverable's artifact class (apparel pro
 
 - **Use the user's references directly first:** when the user supplied images that fit the role, crop, scale, tint, mask or blend them before generating anything. Script-processed stand-ins (public-domain images pushed through filters to imitate a reference) count as generated and get the same checks.
 - **Official kits before generation:** when the owner publishes usable art (a fan kit, press kit, brand kit or asset pack whose terms allow the use), build from those pieces as published before generating new art, and say which pieces came from where.
-- **Generate from images, not text alone:** pass the approved reference images to the generator as style inputs, each with its role in the prompt. Text-only prompts are for exploring subjects, never for matching a style the user picked.
+- **Generate from images, not text alone:** pass the approved reference images to the generator as style inputs, each with its role in the prompt. Text-only prompts are for exploring subjects, never for matching a style the user picked. With references attached, say in one sentence what each contributes and spend the rest of the prompt on the content and what leads. Describing the look again in words competes with the picture.
 - **Check for AI tells before showing:** put each output at full size beside its reference, and fix or drop it if it shows any of these:
   - even, unbroken line weight;
   - plastic or airbrushed shading, or a soft glow with no light source;
@@ -50,6 +50,22 @@ Run the gate's numbered board with the deliverable's artifact class (apparel pro
 - Photoreal scenes that read as AI-generated get rejected as "AI slop"; prefer real or licensed photography and official art, and flag any generated scene as generated.
 - Save the method (prompts, asset roles, settings) beside the outputs so a later run can reproduce what the user approved.
 - **1:1 adaptations of a reference piece:** before generating, list what must carry over (effect, typeface class, placement, word count, colour count) and what must change (brand words only). Use only words from a user-approved list, and keep the brand name whole on one line. Check each output against that list side by side with the reference.
+
+### 3D models
+
+- **Pick the method by shape.** Write code for anything you could measure with a ruler (furniture, machines, buildings). Use a model generator or a sculpted asset for faces, animals, cloth and other organic shapes, which come out of code looking like toys.
+- **Get flat references.** Use one image per side at the same scale, with no perspective and no shadows. When you generate them, approve the widest view first (the front for a figure with arms out, the side for a four-legged animal) and make the other sides from that image, because sides generated separately disagree on markings and proportions. Scale them to one height and check that eyes, shoulders and feet line up. Never make the reference from the model's own renders.
+- **Agree on numbers before geometry.** List every part with its size, position, colour and the part it attaches to, and get the user's OK on the list.
+- **Build one part at a time.** Render it from the reference's angle, compare the two side by side, and stop after three rounds of fixes to show the user the gap that remains.
+- **Test the whole route early.** Load a rough version into the real app before adding detail. Then take the hardest part all the way through (model, bake, export, view in the app) before repeating the steps on the rest.
+- **Check the assembly by measurement.** Measure the gap between each part and its parent, the overall size against the list, and the triangle count, and render front, side and three-quarter views.
+- **Get a fresh reviewer** that has seen only the reference and the renders. It returns at most five problems, each with a fix in numbers.
+- **Textures:** make the colour image evenly lit, with no highlights, shadows or joint lines in it; shine and roughness belong in the material, because a painted highlight stays still when the camera moves. Keep colours off pure black and pure white. Charcoal is about #272727, and the white of an eye is a pale tan. If metal looks dull, give it something to reflect before changing the material. Put wear where something causes it (streaks under a sill, rust under a bolt).
+- **Bake last.** Any later change to the shape or the texture layout means baking again. First check the exported mesh at the real texture size for collapsed or overlapping areas. Afterwards, compare the full view with the bake on and off.
+- **Characters:** start from front, side and back views with arms away from the body and empty hands. Clean and simplify the mesh before adding bones, then measure foot sliding and the jump between the last and first frame of each loop.
+- **Blender:** explore through a live connection, then move the result into scripts that rebuild it from nothing. The live connection runs any code it is sent, so work on a copy. After a timeout, look at the scene before sending the step again. Run scripts with `--python-exit-code 1`, since Blender can otherwise report success after a script error.
+- **Check the exported file, not the source.** Import it fresh, render the same views and compare them with the source. Measure contact on it, and move every moving part through its full range and back. Motion driven by curves or constraints can be lost on export, so check between keyframes too.
+- A generated concept picture is a target, never proof that the model exists.
 
 ## 5. Show, pick, then produce
 

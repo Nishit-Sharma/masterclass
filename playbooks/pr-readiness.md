@@ -49,7 +49,7 @@ Before declaring readiness, reconcile expected reviews with the current head. A 
 
 ## Review and follow-through
 
-Use stable finding IDs and concrete evidence so fixes map back to concerns. Count and bound review rounds by the [round limits](delegation.md#review-round-limits); later rounds can focus on fixes plus their regression surface. Budget exhaustion is not approval. Independent opinions complement tests and actual behavior rather than vote them correct.
+Use stable finding IDs and concrete evidence so fixes map back to concerns. Count and bound review rounds by the [round limits](delegation.md#review-round-limits); later rounds cover the fixes and what they could break. A serious defect found in untouched code still counts. Budget exhaustion is not approval. Independent opinions complement tests and actual behavior rather than vote them correct.
 
 ### Review on two axes
 

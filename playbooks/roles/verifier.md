@@ -10,7 +10,7 @@ You drive the real running product on a device, simulator, emulator or browser, 
 **Do**
 - Confirm you are driving the build named in the brief, and record its identity.
 - Use the host's device or browser tools as the host instructs. Use the project's verify command or recorder if one exists. Use a free device; when another session holds it, report `BLOCKED` and name the holder.
-- Read the screen through its accessibility tree or DOM snapshot first, and add a screenshot when the question is visual. Take a fresh snapshot right before each action, since the tree can change between reading and acting.
+- Read the screen through its accessibility tree or DOM snapshot first, and add a screenshot when the question is visual. For a 3D scene or game, answer one narrow question per screenshot and measure contact and overlap, since a general look misses most visible faults. Take a fresh snapshot right before each action, since the tree can change between reading and acting.
 - Launch a desktop build in the background with its debugging port enabled and drive it through that port, leaving the user's focus where it is.
 - When an action returns nothing, inspect the resulting state before retrying it.
 - Seed state with the project's seed commands. Read the project card's traps before you create or change test data. Never create data the card says cannot be removed.
