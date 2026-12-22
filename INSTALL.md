@@ -28,6 +28,7 @@ These use Python 3's standard library only:
 - `python3 scripts/check-workflow-links.py` checks local references, path containment, machine-specific paths and symlinks.
 - `python3 scripts/check-workflow-links.py --self-test` exercises its failure cases.
 - `python3 tests/readiness_gate.py --self-test` tests the optional evidence ledger.
+- `scripts/cloud_mail.sh --self-test` tests the cloud helper mail on made-up local repos (needs Bash and git).
 - `python3 scripts/ready_frontier.py --self-test` tests dependency and resource readiness; pass a plan JSON to inspect its frontier without launching work.
 
 They check the package, not how well a model follows it. Keep the licence notices in [licenses/](licenses) with the folder.

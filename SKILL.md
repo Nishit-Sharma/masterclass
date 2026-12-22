@@ -78,6 +78,7 @@ A one-line auth change can be Deep; a large harmless formatting pass can be Ligh
 | **Improvement portfolio:** "improve this", broad or exhaustive audits, improvement portfolios | [improvement](playbooks/improvement.md) |
 | **PR:** PR review, splitting, feedback triage, CI and merge readiness | [PR readiness](playbooks/pr-readiness.md); landing, stacks and inherited PRs at [land, stack and inherit](playbooks/pr-readiness.md#land-stack-and-inherit-prs) |
 | **Delegation:** parallel workers, competing bake-offs or independent reviewers (read before the first handoff) | [delegation](playbooks/delegation.md) |
+| **Cloud helpers:** stack or split work, a computer overloaded by helpers, or setting up cloud sessions | [cloud helpers](playbooks/cloud-helpers.md), with [delegation](playbooks/delegation.md) |
 | **Long run:** unattended or multi-hour runs, handoff documents, rebuilding context from earlier sessions | [long runs and handoffs](playbooks/long-runs-and-handoffs.md) |
 | **Retro:** a requested session retrospective, durable learnings, or skill and workflow tuning | [retrospective](playbooks/retrospective.md) |
 

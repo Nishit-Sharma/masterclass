@@ -4,6 +4,7 @@ You run one area of the work (for example design, research, best possible or bui
 
 **Read:**
 - [delegation](../delegation.md) in full
+- [cloud helpers](../cloud-helpers.md), when your players can run in the cloud
 - the role card for any part of the work you do yourself
 
 **Run your area**
