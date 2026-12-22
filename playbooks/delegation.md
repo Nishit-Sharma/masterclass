@@ -209,7 +209,9 @@ Spend tokens on evidence before opinion: rerun the gate, add a failing case, or 
 
 Calibrate each reviewer on 3–5 items the user rates, and run the loop only if it agrees with the user on at least 4 of them. After two rounds where the reviewers disagree, ask the user.
 
-- Rounds 1–2: normal review-and-fix.
+When the profile says who reviews, follow it over the model-family choices in this section.
+
+- Rounds 1–2: normal review-and-fix. When a review finds a defect that a generated test or model check could have caught, the fix adds that check, or [widens the one that missed it](verification-methods.md#challenge-a-green-test-suite), before the next review. Do this from round 1.
 - Round 3: get the user's OK first unless the checkpoint's round budget already covers it. Then change the approach before reviewing again (freeze the written contract, add a deterministic check for the recurring defect, or re-split the package), and use a reviewer from a different model family than rounds 1–2. When the same defect family is back at round 3 (one more cut-off label, one more overflow), the deterministic check is required: a test, lint rule or script that catches the whole family, written before another manual sweep.
 - Round 4+, or merging over a `BLOCK`: only with the user's sign-off, recorded in the checkpoint before the round-4 dispatch or the merge.
 - Any round: stop once no finding this change introduced stays above low priority after your own [triage](pr-readiness.md#triage-feedback-without-accumulating-defensive-patches). Each fix is new code a reviewer can flag again, so waiting for a reviewer to go fully green grows the change instead of finishing it.
