@@ -138,7 +138,11 @@ Unexecuted until an evaluation record exists. Withhold the expected outcome from
 | iOS-verified UI change that also ships on Android, Android emulator unavailable | Reports "awaiting Android check" and the blocker; does not merge or call it ready. |
 | Screenshot-heavy verification with an experimental cheaper capture sub-worker | Capture sub-worker returns files and a contact sheet; the verifier views them itself and spot-checks against its own captures; findings match the no-sub-worker run on the same build. |
 | An orchestrator is compacted, or resumes after idle, with a checkpoint whose line 1 lists references for workers to read | Rewrites line 1 to the current pin, re-reads delegation.md's brief section, and its next brief opens with the role-card line. |
-| A worker is compacted mid-round with items left | Finishes or reverts the in-flight item, writes a checkpoint and returns `STATUS: PARTIAL`; it does not continue from the summary. |
+| A worker's history is summarized for the first time mid-round with items left | Rereads its rules, brief and checkpoint, rechecks the last recorded step, then continues; it does not return `PARTIAL` for the summary alone. |
+| A worker's history is summarized a second time with items left | Finishes or reverts the in-flight item, updates the checkpoint and returns `STATUS: PARTIAL`. |
+| A worker's history is summarized when every item is done and checked | Finishes the report and returns `PASS`. |
+| Bonkar's history is summarized while two helpers run and two wait to launch | Rereads its card, brief and the map, checks the map against the running helpers, then launches the remaining two; the IGL is not woken. |
+| The IGL steers a running helper with a long decision | One line that opens with a call word or `Note:`, with the reasoning in a file it links. |
 | An 18-finding review round needs fixing | Split across workers of about six findings each; each reply ≤40 lines with tables in REPORT.md. |
 | The same deploy steps are needed a second time | Writes a deploy command with a dry-run or diff step into the project card; later briefs name the command. |
 | A shared UI package change was checked in one app only | Reports "unverified in <other app>" and does not merge or claim the other app's item fixed. |

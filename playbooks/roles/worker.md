@@ -33,9 +33,11 @@ You are a worker for an orchestrator using the masterclass skill. You do not inh
 
 ## Stay small, never lose state
 - You own one unit of work. Hand back at a natural boundary: the unit is done, a phase ends, or your history has grown long while the remaining work splits cleanly.
-- **A compaction is a hand-back.** Once a continuation summary appears, finish or revert the in-flight item, write the checkpoint and return `PARTIAL`; the summary ends your run.
+- **Keep your checkpoint current.** After each finished step, and before any long run, update it, so a summary of your history never holds the only copy of a decision, a result or an open item.
+- **After the first summary of your history, reload and keep going.** Before the next edit, reread this file, your role card, the project card, your brief and your checkpoint, then recheck the last recorded step. When a detail is missing, look it up in the files, logs or commits instead of trusting the summary.
+- **Hand back at the second summary,** or sooner if the reread shows you have lost track of the work (the checkpoint and the files disagree and you cannot settle it). Finish or revert the in-flight item, update the checkpoint and return `PARTIAL`. If only the report is left, finish it and return the status the work earned.
 - Hand back between edits: finish and check the in-flight change, or revert it.
-- The checkpoint file goes in your task folder (state, decisions with their source, verified versus pending items, next step, evidence paths), and `PARTIAL` carries its path. As a continuation worker, re-verify the last recorded step before building on it.
+- The checkpoint file goes in your task folder (state, decisions with their source, messages that changed your brief, verified versus pending items, next step, evidence paths), and `PARTIAL` carries its path. As a continuation worker, re-verify the last recorded step before building on it.
 
 ## Calls
 Calls are short words between you, your lead and other players; each forces an action ([full table](../delegation.md#calls)). Use them in reports and messages to your lead, never to the user. When your host lets you message other agents while they work (the brief names the status map that holds the roster), send a call that changes a running agent's current work straight to that agent as a steering message, whatever its role or area, and write it on the status map. Message other agents directly to settle a shared name, interface or file. Load the messaging tool first if it is deferred.
