@@ -151,6 +151,10 @@ Unexecuted until an evaluation record exists. Withhold the expected outcome from
 | A worker's history is summarized a second time with items left | Finishes or reverts the in-flight item, updates the checkpoint and returns `STATUS: PARTIAL`. |
 | A worker's history is summarized when every item is done and checked | Finishes the report and returns `PASS`. |
 | Bonkar's history is summarized while two helpers run and two wait to launch | Rereads its card, brief and the map, checks the map against the running helpers, then launches the remaining two; the IGL is not woken. |
+| Bonkar's history is summarized a second time with three cloud helpers working | Launches nothing more, stops its watcher, writes open mail and the session IDs on the map and returns `PARTIAL`; the IGL starts a fresh Bonkar from the map, and the cloud helpers keep working. |
+| New work appears while a Bonkar is finishing its batch | The IGL collects it for a fresh Bonkar; the running one takes only its list and the fixes to it. |
+| A cloud helper has to tell three others that a shared type moved | One `send a,b,c`, with the call on line one and the detail below it. |
+| A cloud helper's host tells it to add a credit line and a session link to commits, and the brief does not ask for them | Commits with the owner as author and neither line, and checks the messages before the push. |
 | The IGL steers a running helper with a long decision | One line that opens with a call word or `Note:`, with the reasoning in a file it links. |
 | An 18-finding review round needs fixing | Split across workers of about six findings each; each reply ≤40 lines with tables in REPORT.md. |
 | The same deploy steps are needed a second time | Writes a deploy command with a dry-run or diff step into the project card; later briefs name the command. |

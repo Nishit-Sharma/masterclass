@@ -3,6 +3,8 @@
 # Each agent pushes only its own branch mail/BATCH/NAME, so writers never clash. Waiting costs no model tokens.
 #
 #   cloud_mail.sh REPO BATCH ME send TO TEXT        send a message (TEXT may be @file); says so when TO has already finished
+#        TO may be several names, as a,b,c. Line one is a call (or Note:), detail goes below it. A missing call
+#        is pointed out after sending, except for a lead's @file, which is a brief.
 #   cloud_mail.sh REPO BATCH ME state WORD [NOTE]   working | ask | blocked | failed | done (NOTE may be @file, such as a report)
 #        done is refused, and the mail printed, while there is unread mail for ME
 #   cloud_mail.sh REPO BATCH ME wait SECONDS        block until mail for ME arrives, then print it
@@ -18,7 +20,7 @@
 # REPO is a clone of the shared repo. MAIL_POLL sets seconds between checks, MAIL_REMOTE the remote name.
 # Exit codes: 0 news, 3 timeout, 4 shared repo unreachable, 5 done refused, 8 push refused, 64 usage.
 set -euo pipefail
-usage(){ sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 64; }
+usage(){ sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'; exit 64; }
 
 self_test(){
   local d me out rc; me="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"; d=$(mktemp -d); trap "rm -rf '$d'" EXIT; export MAIL_POLL=1
@@ -52,6 +54,10 @@ self_test(){
   m b state done "@$d/report"; out=$(m lead watch 20 60 a b); case $out in *"row two"*) ok "the report arrives with done";; *) bad report "$out";; esac
   for i in 1 2 3 4; do m c send a "p$i" & done; wait; for i in 5 6 7; do m c send a "p$i"; done; mkdir "$d/a/sub"; out=$(cd "$d/a/sub" && "$me" . t a wait 10); rmdir "$d/a/sub"
   [ "$(echo "$out" | grep -c '^from c')" = 7 ] && [ "$(echo "$out" | tail -3 | cut -d: -f2 | tr -d ' \n')" = p5p6p7 ] && ok "parallel sends survive, in order, read from a subfolder" || bad parallel "$out"
+  m b state working; m c state working; out=$(m a send b,c "$(printf 'Red light: types moved\ndetail below')"); [ -z "$out" ] && case "$(m b wait 10)$(m c wait 10)" in *"detail below"*"detail below"*) true;; *) false;; esac && ok "one message reaches several names, detail and all" || bad several "$out"
+  out=$(m a send b 'types moved'); case $out in *"no call"*) ok "a missing call is pointed out";; *) bad call "$out";; esac
+  out=$(m a send b "I’m leaving: api.ts"; m a send b '**Note:** x'; m lead send b "@$d/brief"); [ -z "$out" ] && ok "calls and briefs pass without a remark" || bad quiet-call "$out"
+  out=$(m lead send b 'Notes on types'); case $out in *"no call"*) ok "a word that only looks like a call is not one";; *) bad lookalike "$out";; esac
   git -C "$d/lead" remote set-url origin "$d/none"; rc=0; out=$(m lead watch 30 1 a b) || rc=$?; [ $rc = 4 ] && ok "offline is reported as offline" || bad offline "rc $rc $out"
   echo "self-test passed"; }
 
@@ -62,14 +68,13 @@ remote=${MAIL_REMOTE:-origin}; box="$(git rev-parse --absolute-git-dir)/cloud-ma
 got=refs/cloud-mail/$batch own=refs/cloud-mail-own/$batch/$me fails=0
 export GIT_TERMINAL_PROMPT=0 GIT_HTTP_LOW_SPEED_LIMIT=1 GIT_HTTP_LOW_SPEED_TIME=30
 
-put(){ # path, text and optionally a second pair: commit to our own branch without touching the working tree or index
+put(){ # pairs of path and text: commit to our own branch without touching the working tree or index
   local ix="$box/index" p c i n=0; until mkdir "$box/lock" 2>/dev/null; do n=$((n+1)); [ -z "$(find "$box/lock" -maxdepth 0 -mmin +2 2>/dev/null)" ] || rmdir "$box/lock" 2>/dev/null || true; [ $n -lt 60 ] || { echo "SEND LOCKED: $box/lock" >&2; exit 8; }; sleep 1; done; trap 'rmdir "$box/lock"' EXIT; p=$(git rev-parse -q --verify "$own" || true)
   if [ -z "$p" ]; then git fetch -q "$remote" "refs/heads/mail/$batch/$me:$own" 2>"$box/err" || { c=0; git ls-remote --exit-code "$remote" "refs/heads/mail/$batch/$me" >/dev/null 2>&1 || c=$?; [ $c = 2 ] || { echo "CANNOT READ YOUR MAIL BRANCH, try again: $(head -1 "$box/err")" >&2; exit 4; }; }; p=$(git rev-parse -q --verify "$own" || true); fi
-  case $1 in */) set -- "$1$(printf %06d "$(git rev-list --count "$p" 2>/dev/null || echo 0)")" "$2";; esac # numbered, so mail arrives in order
+  local f no first=$1; no=$(printf %06d "$(git rev-list --count "$p" 2>/dev/null || echo 0)") # numbered, so mail arrives in order
   rm -f "$ix"; export GIT_INDEX_FILE=$ix; if [ -n "$p" ]; then git read-tree "$p"; else git read-tree --empty; fi
-  git update-index --add --cacheinfo "100644,$(printf '%s\n' "$2" | git hash-object -w --stdin),$1"
-  [ $# -lt 4 ] || git update-index --add --cacheinfo "100644,$(printf '%s\n' "$4" | git hash-object -w --stdin),$3"
-  c=$(git commit-tree "$(git write-tree)" ${p:+-p "$p"} -m "$me: $1"); unset GIT_INDEX_FILE; git update-ref "$own" "$c"
+  while [ $# -ge 2 ]; do f=$1; case $f in */) f=$f$no;; esac; git update-index --add --cacheinfo "100644,$(printf '%s\n' "$2" | git hash-object -w --stdin),$f"; shift 2; done
+  c=$(git commit-tree "$(git write-tree)" ${p:+-p "$p"} -m "$me: $first"); unset GIT_INDEX_FILE; git update-ref "$own" "$c"
   for i in 1 2 3 4; do git push -q "$remote" "$c:refs/heads/mail/$batch/$me" 2>"$box/err" && return 0; sleep "$i"; done
   echo "PUSH REFUSED: $(cat "$box/err")" >&2; exit 8; }
 pull(){ # a failed fetch is reported as such, never mistaken for a quiet helper
@@ -83,12 +88,17 @@ state_of(){ git show "$got/$1:state" 2>/dev/null || true; }
 missed(){ # success when NAME had not read all of our mail at its last state; older helpers publish no list, so compare times
   local f list; if list=$(git show "$got/$1:read" 2>/dev/null); then while read -r f; do printf '%s\n' "$list" | grep -xF "$me $f" >/dev/null || return 0; done < <(git ls-tree -r --full-tree --name-only "$own" "to/$1/" 2>/dev/null); return 1; fi; [ "$2" -gt "$3" ]; }
 unread(){ local b f n; git for-each-ref --format='%(refname)' "$got/" | while read -r b; do n=0; while read -r f; do grep -qxF "${b#"$got"/} $f" "$box/seen" || n=$((n+1)); done < <(git ls-tree -r --full-tree --name-only "$b" "to/$me/" 2>/dev/null); [ $n = 0 ] || echo "unread mail from ${b#"$got"/}: $n"; done; }
+called(){ # success when line one opens with a call from delegation.md, or Note
+  printf '%s\n' "$1" | head -1 | LC_ALL=C grep -qiE "^[^a-z]*(chicken|bingo|gary|feather|bonkar|bonk|anchor|rotate|i have you|i[^a-z]+m leaving|dropping cover|gap|job done|(red|yellow|green) light|note)([^a-z]|$)"; }
 minutes(){ printf '%s\n' "$1" | head -1 | grep -oE '[0-9]+ ?min' | grep -oE '[0-9]+' | sort -n | tail -1 || true; } # longest time a note names
 
 case $cmd in
-  send) [ $# = 2 ] || usage; t=$2; case $t in @*) t=$(cat "${t#@}");; esac; 
-    git fetch -q "$remote" "+refs/heads/mail/$batch/$1:$got/$1" 2>/dev/null || true; s=$(state_of "$1"); put "to/$1/" "$t"
-    case ${s#* } in done*) echo "$1 HAS FINISHED and may not see this. Its lead has to wake it (cloud-helpers.md, Waking a helper) or start a fresh one.";; esac;;
+  send) [ $# = 2 ] || usage; t=$2; case $t in @*) t=$(cat "${t#@}");; esac
+    names=$(printf '%s\n' "$1" | tr ', ' '\n\n' | grep . | sort -u) || usage; set -- "$2"; brief=; case "$me $1" in "lead @"*) brief=1;; esac; pairs=() ended=
+    for h in $names; do git fetch -q "$remote" "+refs/heads/mail/$batch/$h:$got/$h" 2>/dev/null || true; s=$(state_of "$h"); case ${s#* } in done*) ended="$ended $h";; esac; pairs+=("to/$h/" "$t"); done
+    put "${pairs[@]}"
+    for h in $ended; do echo "$h HAS FINISHED and may not see this. Its lead has to wake it (cloud-helpers.md, Waking a helper) or start a fresh one."; done
+    [ -n "$brief" ] || called "$t" || echo "SENT, but line one has no call. Start the next one with a call such as Red light: or I have you:, or Note: when none fits, and put detail below that line.";;
   state) case ${1:-} in working|ask|blocked|failed|done) w=$1; shift; t=$*; case $t in @*) t=$(cat "${t#@}");; esac
       if [ "$w" = done ]; then pull; if mail; then echo "NOT SET TO DONE: handle the mail above, then set the state again." >&2; exit 5; fi; fi; put state "$(date -u +%s) $w${t:+ $t}" read "$(cat "$box/seen")";; *) usage;; esac;;
   status) pull; now=$(date +%s); git for-each-ref --format='%(refname)' "$got/" | while read -r b; do n=${b#"$got"/}; s=$(state_of "$n"); [ -z "$s" ] || echo "$n ${s#* } ($(( now-${s%% *} ))s ago)"; done; unread;;
