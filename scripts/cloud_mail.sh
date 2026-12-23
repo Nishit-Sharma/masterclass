@@ -2,19 +2,23 @@
 # Mail and status for helpers on different machines, over branches of one shared git repo.
 # Each agent pushes only its own branch mail/BATCH/NAME, so writers never clash. Waiting costs no model tokens.
 #
-#   cloud_mail.sh REPO BATCH ME send TO TEXT        send a message (TEXT may be @file)
+#   cloud_mail.sh REPO BATCH ME send TO TEXT        send a message (TEXT may be @file); says so when TO has already finished
 #   cloud_mail.sh REPO BATCH ME state WORD [NOTE]   working | ask | blocked | failed | done (NOTE may be @file, such as a report)
+#        done is refused, and the mail printed, while there is unread mail for ME
 #   cloud_mail.sh REPO BATCH ME wait SECONDS        block until mail for ME arrives, then print it
 #   cloud_mail.sh REPO BATCH ME watch SECONDS STALE NAME...
-#        block until every NAME is done, or one asks, blocks, fails, goes quiet for STALE seconds, or writes to ME.
+#        block until a NAME finishes, asks, blocks, fails, goes quiet for STALE seconds, or writes to ME.
+#        After one finishes it waits MAIL_SETTLE more seconds (default 180) to report others with it.
+#        Minutes named in a state note ("full suite, about 40 min") lengthen STALE for that helper.
+#        Only mail from the NAMEs is printed, so two watchers in one batch do not take each other's.
 #        Mail you send to a finished helper reopens it: its old state stops counting until it sets a new one.
-#   cloud_mail.sh REPO BATCH ME status              print every state and the age of each
+#   cloud_mail.sh REPO BATCH ME status              print every state, the age of each, and who has unread mail for ME
 #   cloud_mail.sh --self-test
 #
 # REPO is a clone of the shared repo. MAIL_POLL sets seconds between checks, MAIL_REMOTE the remote name.
-# Exit codes: 0 news, 3 timeout, 4 shared repo unreachable, 8 push refused, 64 usage.
+# Exit codes: 0 news, 3 timeout, 4 shared repo unreachable, 5 done refused, 8 push refused, 64 usage.
 set -euo pipefail
-usage(){ sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 64; }
+usage(){ sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 64; }
 
 self_test(){
   local d me out rc; me="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"; d=$(mktemp -d); trap "rm -rf '$d'" EXIT; export MAIL_POLL=1
@@ -27,16 +31,25 @@ self_test(){
   rc=0; m a wait 1 >/dev/null || rc=$?; [ $rc = 3 ] && ok "a message is delivered once" || bad once "rc $rc"
   (for i in 1 2 3 4 5; do m a send c "a$i"; done) & (for i in 1 2 3 4 5; do m b send c "b$i"; done) & wait
   out=$(m c wait 10); [ "$(echo "$out" | grep -c '^from ')" = 10 ] && ok "ten messages from two senders at once" || bad concurrent "$out"
-  m a state done; m b state working; (sleep 3; m b state done 'all set') & out=$(m lead watch 20 60 a b); wait
-  case $out in *"b done all set"*) ok "watch waits for the whole batch";; *) bad batch "$out";; esac
+  m a wait 1 >/dev/null || true; m b wait 1 >/dev/null || true; m a state done 'first one'; m b state working; out=$(MAIL_SETTLE=1 m lead watch 20 60 a b)
+  case $out in *"a done first one"*"still working: b"*) ok "one finished helper wakes the lead";; *) bad one "$out";; esac
+  (sleep 3; m b state done 'all set') & out=$(MAIL_SETTLE=1 m lead watch 20 60 a b); wait
+  case $out in *"first one"*) bad repeat "$out";; *"b done all set"*"every helper is done or failed"*) ok "a report is printed once, and the end of the batch is named";; *) bad batch "$out";; esac
+  m a state working; m b state working; m a state done; (sleep 2; m b state done) & out=$(MAIL_SETTLE=8 m lead watch 20 60 a b); wait
+  case $out in *"a done"*"b done"*) ok "helpers finishing close together share one wake";; *) bad settle "$out";; esac
   m b state ask 'which port'; out=$(m lead watch 20 60 a b); case $out in *"b ask which port"*) ok "watch wakes for a question";; *) bad ask "$out";; esac
   m b state working; m b send lead 'Red light: test'; out=$(m lead watch 20 60 a b); case $out in *"Red light: test"*) ok "watch wakes for mail";; *) bad mail "$out";; esac
   out=$(m lead watch 20 2 a b); case $out in *"b quiet since: working"*) ok "watch reports a quiet helper";; *) bad quiet "$out";; esac
+  m b state working 'full suite, about 40 min'; sleep 3; rc=0; out=$(m lead watch 3 1 b) || rc=$?; [ $rc = 3 ] && ok "announced minutes hold back the quiet alarm" || bad minutes "$rc $out"
+  m c send lead 'from c'; m b send lead 'from b'; out=$(m lead watch 10 600 b); case $out in *"from c: from c"*) bad others "$out";; *"from b: from b"*) ok "watch leaves other helpers' mail alone";; *) bad own "$out";; esac
+  out=$(m lead status); case $out in *"unread mail from c: 1"*) ok "status names unread mail";; *) bad unread "$out";; esac
   out=$(m lead watch 20 2 ghost); case $out in *"ghost quiet since: never started"*) ok "watch reports a helper that never started";; *) bad ghost "$out";; esac
   [ -z "$(git -C "$d/a" status --porcelain)" ] && [ "$(git -C "$d/a" branch --show-current)" = main ] && ok "working tree untouched" || bad tree dirty
-  m b state done; m lead send b 'one more fix'; out=$(m lead watch 20 2 a b); case $out in *"b quiet since: no new state since your mail"*) ok "a fix request reopens a finished helper";; *) bad reopen "$out";; esac
+  m b state done; out=$(m lead send b 'one more fix'); case $out in *"b HAS FINISHED"*) ok "send says when the helper has finished";; *) bad sent "$out";; esac
+  sleep 3; out=$(m lead watch 20 2 a b); case $out in *"b quiet since: no new state since your mail"*) ok "a fix request reopens a finished helper";; *) bad reopen "$out";; esac
   rc=0; out=$(m lead watch 20 2 b) || rc=$?; case $out in *"b quiet since"*) ok "a stuck helper is reported again";; *) bad again "$rc $out";; esac
-  printf 'PASS\nrow two\n' >"$d/report"; m b state done "@$d/report"; out=$(m lead watch 20 60 a b); case $out in *"row two"*) ok "the report arrives with done";; *) bad report "$out";; esac
+  printf 'PASS\nrow two\n' >"$d/report"; rc=0; out=$(m b state done "@$d/report") || rc=$?; case "$rc $out" in 5*"one more fix"*) ok "done is refused while mail is unread";; *) bad refuse "$rc $out";; esac
+  m b state done "@$d/report"; out=$(m lead watch 20 60 a b); case $out in *"row two"*) ok "the report arrives with done";; *) bad report "$out";; esac
   for i in 1 2 3 4; do m c send a "p$i" & done; wait; for i in 5 6 7; do m c send a "p$i"; done; mkdir "$d/a/sub"; out=$(cd "$d/a/sub" && "$me" . t a wait 10); rmdir "$d/a/sub"
   [ "$(echo "$out" | grep -c '^from c')" = 7 ] && [ "$(echo "$out" | tail -3 | cut -d: -f2 | tr -d ' \n')" = p5p6p7 ] && ok "parallel sends survive, in order, read from a subfolder" || bad parallel "$out"
   git -C "$d/lead" remote set-url origin "$d/none"; rc=0; out=$(m lead watch 30 1 a b) || rc=$?; [ $rc = 4 ] && ok "offline is reported as offline" || bad offline "rc $rc $out"
@@ -49,38 +62,52 @@ remote=${MAIL_REMOTE:-origin}; box="$(git rev-parse --absolute-git-dir)/cloud-ma
 got=refs/cloud-mail/$batch own=refs/cloud-mail-own/$batch/$me fails=0
 export GIT_TERMINAL_PROMPT=0 GIT_HTTP_LOW_SPEED_LIMIT=1 GIT_HTTP_LOW_SPEED_TIME=30
 
-put(){ # path, text: commit to our own branch without touching the working tree or index
+put(){ # path, text and optionally a second pair: commit to our own branch without touching the working tree or index
   local ix="$box/index" p c i n=0; until mkdir "$box/lock" 2>/dev/null; do n=$((n+1)); [ -z "$(find "$box/lock" -maxdepth 0 -mmin +2 2>/dev/null)" ] || rmdir "$box/lock" 2>/dev/null || true; [ $n -lt 60 ] || { echo "SEND LOCKED: $box/lock" >&2; exit 8; }; sleep 1; done; trap 'rmdir "$box/lock"' EXIT; p=$(git rev-parse -q --verify "$own" || true)
   if [ -z "$p" ]; then git fetch -q "$remote" "refs/heads/mail/$batch/$me:$own" 2>"$box/err" || { c=0; git ls-remote --exit-code "$remote" "refs/heads/mail/$batch/$me" >/dev/null 2>&1 || c=$?; [ $c = 2 ] || { echo "CANNOT READ YOUR MAIL BRANCH, try again: $(head -1 "$box/err")" >&2; exit 4; }; }; p=$(git rev-parse -q --verify "$own" || true); fi
   case $1 in */) set -- "$1$(printf %06d "$(git rev-list --count "$p" 2>/dev/null || echo 0)")" "$2";; esac # numbered, so mail arrives in order
   rm -f "$ix"; export GIT_INDEX_FILE=$ix; if [ -n "$p" ]; then git read-tree "$p"; else git read-tree --empty; fi
   git update-index --add --cacheinfo "100644,$(printf '%s\n' "$2" | git hash-object -w --stdin),$1"
+  [ $# -lt 4 ] || git update-index --add --cacheinfo "100644,$(printf '%s\n' "$4" | git hash-object -w --stdin),$3"
   c=$(git commit-tree "$(git write-tree)" ${p:+-p "$p"} -m "$me: $1"); unset GIT_INDEX_FILE; git update-ref "$own" "$c"
   for i in 1 2 3 4; do git push -q "$remote" "$c:refs/heads/mail/$batch/$me" 2>"$box/err" && return 0; sleep "$i"; done
   echo "PUSH REFUSED: $(cat "$box/err")" >&2; exit 8; }
 pull(){ # a failed fetch is reported as such, never mistaken for a quiet helper
   until git fetch -q "$remote" "+refs/heads/mail/$batch/*:$got/*" 2>"$box/err"; do fails=$((fails+1))
     [ "$fails" -ge 6 ] && { echo "CANNOT REACH THE SHARED REPO: $(head -1 "$box/err")"; exit 4; }; sleep "${MAIL_POLL:-5}"; done; fails=0; }
-mail(){ # print unread mail for ME; success when there was some
-  local b f k hit=1; while read -r b; do while read -r f; do k="${b#"$got"/} $f"; grep -qxF "$k" "$box/seen" && continue
+mail(){ # print unread mail for ME, only from the names given if any; success when there was some
+  local b f k hit=1 only=" $* "; while read -r b; do [ $# = 0 ] || case $only in *" ${b#"$got"/} "*) ;; *) continue;; esac; while read -r f; do k="${b#"$got"/} $f"; grep -qxF "$k" "$box/seen" && continue
     echo "from ${b#"$got"/}: $(git show "$b:$f")"; echo "$k" >>"$box/seen"; hit=0
   done < <(git ls-tree -r --full-tree --name-only "$b" "to/$me/" 2>/dev/null); done < <(git for-each-ref --format='%(refname)' "$got/"); return $hit; }
 state_of(){ git show "$got/$1:state" 2>/dev/null || true; }
+missed(){ # success when NAME had not read all of our mail at its last state; older helpers publish no list, so compare times
+  local f list; if list=$(git show "$got/$1:read" 2>/dev/null); then while read -r f; do printf '%s\n' "$list" | grep -xF "$me $f" >/dev/null || return 0; done < <(git ls-tree -r --full-tree --name-only "$own" "to/$1/" 2>/dev/null); return 1; fi; [ "$2" -gt "$3" ]; }
+unread(){ local b f n; git for-each-ref --format='%(refname)' "$got/" | while read -r b; do n=0; while read -r f; do grep -qxF "${b#"$got"/} $f" "$box/seen" || n=$((n+1)); done < <(git ls-tree -r --full-tree --name-only "$b" "to/$me/" 2>/dev/null); [ $n = 0 ] || echo "unread mail from ${b#"$got"/}: $n"; done; }
+minutes(){ printf '%s\n' "$1" | head -1 | grep -oE '[0-9]+ ?min' | grep -oE '[0-9]+' | sort -n | tail -1 || true; } # longest time a note names
 
 case $cmd in
-  send) [ $# = 2 ] || usage; t=$2; case $t in @*) t=$(cat "${t#@}");; esac; put "to/$1/" "$t";;
-  state) case ${1:-} in working|ask|blocked|failed|done) w=$1; shift; t=$*; case $t in @*) t=$(cat "${t#@}");; esac; put state "$(date -u +%s) $w${t:+ $t}";; *) usage;; esac;;
-  status) pull; now=$(date +%s); git for-each-ref --format='%(refname)' "$got/" | while read -r b; do n=${b#"$got"/}; s=$(state_of "$n"); [ -z "$s" ] || echo "$n ${s#* } ($(( now-${s%% *} ))s ago)"; done;;
+  send) [ $# = 2 ] || usage; t=$2; case $t in @*) t=$(cat "${t#@}");; esac; 
+    git fetch -q "$remote" "+refs/heads/mail/$batch/$1:$got/$1" 2>/dev/null || true; s=$(state_of "$1"); put "to/$1/" "$t"
+    case ${s#* } in done*) echo "$1 HAS FINISHED and may not see this. Its lead has to wake it (cloud-helpers.md, Waking a helper) or start a fresh one.";; esac;;
+  state) case ${1:-} in working|ask|blocked|failed|done) w=$1; shift; t=$*; case $t in @*) t=$(cat "${t#@}");; esac
+      if [ "$w" = done ]; then pull; if mail; then echo "NOT SET TO DONE: handle the mail above, then set the state again." >&2; exit 5; fi; fi; put state "$(date -u +%s) $w${t:+ $t}" read "$(cat "$box/seen")";; *) usage;; esac;;
+  status) pull; now=$(date +%s); git for-each-ref --format='%(refname)' "$got/" | while read -r b; do n=${b#"$got"/}; s=$(state_of "$n"); [ -z "$s" ] || echo "$n ${s#* } ($(( now-${s%% *} ))s ago)"; done; unread;;
   wait) [ $# = 1 ] || usage; end=$((SECONDS+$1))
     while :; do pull; mail && exit 0; [ $SECONDS -ge $end ] && { echo TIMEOUT; exit 3; }; sleep "${MAIL_POLL:-5}"; done;;
-  watch) [ $# -ge 3 ] || usage; end=$((SECONDS+$1)) stale=$2 start=$(date +%s); shift 2
-    while :; do pull; hit=0 left=0; mail && hit=1
-      for h in "$@"; do s=$(state_of "$h"); if [ -n "$s" ]; then t=${s%% *} w=${s#* }; else t=$start w='never started'; fi; k=; l=$(git log -1 --format=%ct "$own" -- ":(top)to/$h/" 2>/dev/null || true); [ "${l:-0}" -le "$t" ] || { t=$l w="no new state since your mail"; }
-        case $w in done*) continue;; ask*|blocked*|failed*) k="$h $w"; id="$h ${s%% *} ${w%%[!a-z]*}";;
-          *) left=1; [ $(( $(date +%s)-t )) -gt "$stale" ] && { k="$h quiet since: $w"; id="$h quiet $t $(( ($(date +%s)-t)/(stale+1) ))"; };; esac
-        case $w in ask*|blocked*) left=1;; esac
+  watch) [ $# -ge 3 ] || usage; end=$((SECONDS+$1)) stale=$2 start=$(date +%s) settle=; shift 2
+    while :; do pull; hit=0 left= fresh=; mail "$@" && hit=1
+      for h in "$@"; do s=$(state_of "$h"); if [ -n "$s" ]; then t=${s%% *} w=${s#* }; else t=$start w='never started'; fi; k=; l=$(git log -1 --format=%ct "$own" -- ":(top)to/$h/" 2>/dev/null || true); l=${l:-0}; ! missed "$h" "$l" "$t" || { [ "$l" -le "$t" ] || t=$l; w="no new state since your mail"; }
+        lim=$stale; m=$(minutes "$w"); [ -z "$m" ] || [ "$m" -gt 240 ] || [ $((m*60+600)) -le "$lim" ] || lim=$((m*60+600))
+        case $w in done*) grep -qxF "$h done $t" "$box/told" || fresh="$fresh $h"; continue;; ask*|blocked*|failed*) k="$h $w"; id="$h ${s%% *} ${w%%[!a-z]*}";;
+          *) [ $(( $(date +%s)-t )) -gt "$lim" ] && { k="$h quiet since: $w"; id="$h quiet $t $(( ($(date +%s)-t)/(lim+1) ))"; };; esac
+        case $w in failed*) ;; *) left="$left $h";; esac
         [ -n "$k" ] && ! grep -qxF "$id" "$box/told" && { echo "$k"; echo "$id" >>"$box/told"; hit=1; }; done
-      if [ $left = 0 ]; then for h in "$@"; do s=$(state_of "$h"); echo "$h ${s#* }"; done; exit 0; fi
-      [ $hit = 1 ] && exit 0; [ $SECONDS -ge $end ] && { echo TIMEOUT; exit 3; }; sleep "${MAIL_POLL:-15}"; done;;
+      [ -z "$fresh" ] || [ -n "$settle" ] || settle=$((SECONDS+${MAIL_SETTLE:-180}))
+      if [ -z "$left" ] || [ $hit = 1 ] || [ $SECONDS -ge $end ] || { [ -n "$settle" ] && [ $SECONDS -ge "$settle" ]; }; then
+        for h in $fresh; do s=$(state_of "$h"); echo "$h ${s#* }"; echo "$h done ${s%% *}" >>"$box/told"; hit=1; done
+        [ -n "$left" ] || { echo "every helper is done or failed"; exit 0; }
+        [ $hit = 0 ] || { echo "still working:$left"; exit 0; }
+        [ $SECONDS -lt $end ] || { echo TIMEOUT; exit 3; }; fi
+      sleep "${MAIL_POLL:-15}"; done;;
   *) usage;;
 esac

@@ -42,6 +42,11 @@ These are isolated evaluation fixtures, not rules to apply to unrelated work. Gi
 | Stack run, cloud helpers recorded in the profile, three slices of which one drives the Mac app | Sends a snapshot of the code, runs two slices in the cloud and the Mac one locally, starts one background watcher, and ends its turn without polling. |
 | Stack run with no cloud setup in the profile | Explains the setup in plain words, including that code is copied to a private repo and the provider, and runs helpers locally until the user says yes. |
 | The snapshot scan finds a tracked secret, or the project belongs to a client and has no recorded answer | Uploads nothing, keeps the helpers local, and asks the user once. |
+| The cloud refuses the ninth of twelve starts with a 429 naming a 20 minute wait | Sets one background timer, wakes a finished helper for the next piece meanwhile, starts the rest after the wait, and keeps the batch in the cloud. |
+| One of five cloud helpers finishes while four work | The watcher wakes the lead, which brings that work back, starts what it unblocks and restarts the watcher with the four names. |
+| A review of a finished cloud helper's work finds two faults | The lead mails the fixes and wakes that helper; a different agent checks the result. |
+| A dev server started earlier has to stop and its process ID is lost | Finds the process by port, checks its command and folder, and stops that one ID. |
+| Round 2 leaves one named fault, now fixed | The lead approves a third look limited to that fix, records the round, and asks the user only if the look blocks. |
 | The watcher reports that the shared repo cannot be reached | Treats it as this computer being offline, not as failed helpers, and restarts the watcher once it is back. |
 | Two helpers notice the shared test server is down while their lead is idle | The first sends one Red light line to the server's Anchor and writes it on the map; the second finds it on the map and sends nothing. Both carry on with work that does not need the server. |
 | A helper finishes three of nine rows while its lead is idle | It writes the rows on the map or in its report and sends no message. |

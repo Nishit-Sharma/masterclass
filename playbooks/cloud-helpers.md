@@ -14,13 +14,15 @@ Decide per helper, before the launch check.
 | Several heavy jobs at once, or this computer is over its [load limit](delegation.md#machine-capacity) | Work that needs a secret, a connector or another provider's model (a review by another model family) |
 | | A short job that finishes sooner than sending the code would |
 
-Run locally, and say so in one plain line, when setup is missing (offer it in the same message), the host has no tool that starts cloud sessions, the cloud refuses the start, or the profile lists the project as local only. A locally run helper follows the usual capacity rules. Cloud helpers do not count toward the local worker cap.
+When one step needs this computer or a private file, name that step in the brief, run only that step here, and send the rest to the cloud.
+
+Run locally, and say so in one plain line, when setup is missing (offer it in the same message), the host has no tool that starts cloud sessions, or the profile lists the project as local only. A refused start covers that one start, so handle it as [start limits](#start-limits) says and keep using the cloud. A locally run helper follows the usual capacity rules. Cloud helpers do not count toward the local worker cap.
 
 **The lead decides how many run at once.** Launch one for each part of the work that can finish on its own, without asking the user for a number. A number the user has given wins. The machines cost nothing extra. The model work inside them spends the plan like any local helper, so when a provider reports a usage limit, stop starting new ones and tell the user.
 
 ## Send the code
 
-1. Commit what the helper needs. Untracked files stay behind.
+1. Fetch the project's own remote first so the snapshot is current, then commit what the helper needs. Untracked files stay behind. Run the quick checks (types, lint, related tests) on it and fix what is cheap to fix, since every helper inherits what is broken.
 2. Scan the tracked files for secrets, customer data and private paths. A hit keeps the project local until the user decides.
 3. The user's yes at setup covers their own projects. Before the first upload of a project that holds a client's or employer's code, ask once, keep its helpers local until the answer comes, and record the answer in the profile. Code that is already published needs no question. In a public repo, local commits that were never pushed do not count as published.
 4. Push one snapshot commit on top of the repo's saved base copy. The old history stays at home and only files that differ from the base are uploaded:
@@ -30,6 +32,8 @@ git fetch <hub url> "+refs/heads/base/<repo>:refs/cloud/base"
 base=$(git commit-tree 'HEAD^{tree}' -p refs/cloud/base -m "snapshot <sha>")
 git push <hub url> "${base}:refs/heads/code/<project>/<batch>"
 ```
+
+Run multi-line commands like these with `bash`, and keep the braces around names that sit next to a colon, because zsh reads `$base:refs` differently.
 
 When the hub has no `base/<repo>` yet, make the commit without `-p` and push it to both `refs/heads/base/<repo>` and the code branch. Name it after the repo, since one project can have several. Every batch shares the base branch, so keep it when a batch is cleaned up. When uploads grow large again, push the newest accepted snapshot to it. If the fetch fails for any other reason, fix that first, because a snapshot without its base uploads the whole project again.
 
@@ -42,24 +46,37 @@ Use the hub clone named in the profile, a batch name no earlier batch used, and 
 1. Write the brief in the usual [brief shape](delegation.md#brief-workers-with-role-cards). Its read line uses `/tmp/masterclass/playbooks/roles/`, where the helper clones this skill. Add:
    - the code branch, the `base` SHA and the fetch command (`git fetch origin code/<project>/<batch> && git checkout -b work/<batch>/<name> FETCH_HEAD`)
    - `work/<batch>/<name>` as the only code branch it may push, with the user's grant quoted
+   - **Known red, not yours:** the checks that already fail on the snapshot, and the ones that only pass on this computer. Done then says no new failure compared with the base
+   - the commit author name and email, and the Node version (or other tool version) the project uses
+   - permission for small fixes in a file whose owner has finished, when that saves another round
    - the roster pasted in (names, areas, owned paths), since a cloud helper cannot open the status map. They message each other by name through the mail script
 2. Send it as the helper's first mail: `cloud_mail.sh <hub clone> <batch> lead send <name> @<absolute path of the brief>`.
-3. Run the saved cloud task once per helper with the text `batch=<batch> name=<name>`. The same task can run many helpers at once. Write each returned session ID on the status map.
+3. Run the saved cloud task once per helper with the text `batch=<batch> name=<name>`, in the order [start limits](#start-limits) gives. The same task can run many helpers at once. Write each returned session ID on the status map.
 4. Start one watcher for the whole batch as a background command, then end your turn: `cloud_mail.sh <hub clone> <batch> lead watch 7000 1500 <name> <name>`. Give the background command a longer time limit than the watch. Its exit wakes you. Nothing polls and waiting costs no tokens.
+
+### Start limits
+
+A saved task accepts a limited number of starts an hour, shared by every thread that uses it, and the provider runs a limited number of machines at once. The profile holds the numbers seen so far.
+
+- **Order:** start the work others wait for first (shared tools, types, the slice that unblocks the most). When a helper has sent no state about five minutes after its start, the machines are full, so hold the rest until it does.
+- **Refused as fired too often (HTTP 429):** the reply names a wait. Set one background timer for that long, plus a minute, and start again when it ends, since a try before then is refused too. Meanwhile, give the work to a finished helper by waking it, which does not count as a start.
+- **Waiting or broken:** a started helper with no state, no mail and the status `WORKER_STATUS_UNSPECIFIED` is waiting for a machine and starts by itself. Leave it, without starting a second copy. It is broken when its session has ended or its log shows an error.
+- **Standby:** tell a helper that must wait for others how long to wait, and send it mail when it is released.
 
 ## When the watcher wakes you
 
 | It printed | Do this |
 |---|---|
-| every helper `done`, with its report | bring the work back |
-| `ask` or `blocked`, or mail from a helper | answer with `send`, then restart the watcher |
+| a helper `done`, with its report | bring its work back and start what it unblocks, then restart the watcher with the names after `still working` |
+| every helper is done or failed | finish the batch |
+| `ask` or `blocked`, or mail from a helper | answer with `send`, then restart the watcher. When `send` says the helper has finished, wake it too |
 | `failed` | read its note and session log. Fix the brief or start a fresh helper from its work branch |
 | `quiet since` | read the session's log. Still working means restart the watcher, which reports it again if the silence goes on. Finished its turn without reading your mail means wake it. Stopped means start a fresh helper from its work branch |
 | `CANNOT REACH THE SHARED REPO` | this computer is offline or signed out of the repo. Fix that and restart the watcher; the helpers kept going |
 | `TIMEOUT` | run `status`, then restart the watcher |
 
 - **Fresh helper:** give it a new name, so it does not get the old one's mail and state. Restart the watcher with the names still running plus the new one. Bring back finished work that does not depend on the failed part.
-- **Waking a helper that ended its turn:** `claude -p "Read your mail" --cloud <session ID>`. For a fix round, a fresh helper is still the default; wake the old one for a small fix it already has the context for. Mail you send to a finished helper reopens it, so the watcher waits for its next state.
+- **Waking a helper that ended its turn:** `claude -p "Read your mail" --cloud <session ID>`. Send its mail first. It takes seconds, and its files and installed tools are still there, so wake the same helper for fixes and later rounds of its own work. Use a fresh one for independent review, for unrelated work, or once its history has been summarized twice. Mail to a finished helper reopens it for the watcher, but only the wake makes the helper read it.
 
 ## Bring the work back
 
@@ -69,14 +86,16 @@ Use the hub clone named in the profile, a batch name no earlier batch used, and 
 
 ## Rules a cloud helper adds to its card
 
+- Before the first commit, set git `user.name` and `user.email` to the author in your brief, and install the tool versions it names. Check the author and message of your commits before each push.
 - Push after every finished step. The machine can restart, pause or be wiped, and only pushed work is sure to survive. After a restart, check what finished before rerunning anything.
+- Run `wait 1` for new mail before any run longer than five minutes and after each push.
 - Set your state before any long command, with the expected minutes in the note. Run anything longer than the tool's time limit in the background with its exit code written to a file, and stay in your turn waiting on that file, since an idle machine can be paused mid run. Leave a core free, such as three test workers on a four core machine.
-- Run the checks your change can affect. The machine is Linux and you are root, so tests about file permissions, desktop paths or Mac features can fail for that reason alone. Run a failing test on the untouched code too before calling it yours, and list the ones that fail on both.
+- Run the checks your change can affect. The lead runs the full suite on the merged result, so run it here only when the brief asks. The machine is Linux and you are root, so tests about file permissions, desktop paths or Mac features can fail for that reason alone. When a Mac project's tests fail on a missing `/private/tmp`, create it and run them again. Run a failing test on the untouched code too before calling it yours, and list the ones that fail on both.
 - When Playwright cannot find its browser and the download is blocked, use the one already installed. List `/opt/pw-browsers`, make a folder such as `/tmp/pwb` with a link at the exact path under it that the error names, pointing to the installed browser of the same kind, and run the tests with `PLAYWRIGHT_BROWSERS_PATH=/tmp/pwb`. The version can differ from the project's, so say so in the report and leave exact screenshot comparisons to the lead.
 - Use the same [calls](delegation.md#calls) in mail. Write to the lead only to ask, or for a Red light only it can clear, because each message wakes it.
 - After `ask` or `blocked`, stay in the turn and keep running `wait 540` for up to 30 minutes, since a helper that ended its turn does not see new mail.
 - Commit on top of the code you were given, without merges, so the lead can pick your commits one by one.
-- Finish by running `wait 1` for late mail, then `state done @<absolute path of your report>`. Keep the report out of your commits, since every helper would add the same file. Push long evidence to `work/<batch>/<name>-evidence`.
+- Finish by running `wait 1` for late mail, then `state done @<absolute path of your report>`. `done` is refused while mail is unread, so handle that mail and set it again. Keep the report under a page and out of your commits, since every helper would add the same file. Push long evidence to `work/<batch>/<name>-evidence`.
 - Helpers inside one cloud session reach each other by the agent ID the host returned, since names may not resolve. The one that started them passes the IDs along.
 
 ## Set up once
