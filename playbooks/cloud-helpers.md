@@ -22,13 +22,16 @@ Run locally, and say so in one plain line, when setup is missing (offer it in th
 
 1. Commit what the helper needs. Untracked files stay behind.
 2. Scan the tracked files for secrets, customer data and private paths. A hit keeps the project local until the user decides.
-3. The user's yes at setup covers their own projects. Before the first upload of a project that holds a client's or employer's code, ask once, keep its helpers local until the answer comes, and record the answer in the profile. Code that is already public needs no question.
-4. Push one snapshot commit, which leaves the old history at home:
+3. The user's yes at setup covers their own projects. Before the first upload of a project that holds a client's or employer's code, ask once, keep its helpers local until the answer comes, and record the answer in the profile. Code that is already published needs no question. In a public repo, local commits that were never pushed do not count as published.
+4. Push one snapshot commit on top of the repo's saved base copy. The old history stays at home and only files that differ from the base are uploaded:
 
 ```sh
-base=$(git commit-tree 'HEAD^{tree}' -m "snapshot <sha>")
+git fetch <hub url> "+refs/heads/base/<repo>:refs/cloud/base"
+base=$(git commit-tree 'HEAD^{tree}' -p refs/cloud/base -m "snapshot <sha>")
 git push <hub url> "${base}:refs/heads/code/<project>/<batch>"
 ```
+
+When the hub has no `base/<repo>` yet, make the commit without `-p` and push it to both `refs/heads/base/<repo>` and the code branch. Name it after the repo, since one project can have several. Every batch shares the base branch, so keep it when a batch is cleaned up. When uploads grow large again, push the newest accepted snapshot to it. If the fetch fails for any other reason, fix that first, because a snapshot without its base uploads the whole project again.
 
 Record `base` and the real commit it came from on the status map. Send a fresh snapshot when later helpers need merged work.
 
@@ -62,13 +65,14 @@ Use the hub clone named in the profile, a batch name no earlier batch used, and 
 
 1. Fetch `work/<batch>/<name>` from the hub into a separate worktree of the real project and run `git cherry-pick <base>..FETCH_HEAD`. Write the picked SHA on the status map, and start a later round from that SHA instead of `base`.
 2. Check it as [integrate and review](delegation.md#integrate-and-review) says. A cloud pass on Linux does not prove a Mac, Windows, browser or device result.
-3. When the batch is accepted and merged, delete that batch's `code`, `work` and `mail` branches from the hub. Leave other batches alone.
+3. When the batch is accepted and merged, delete that batch's `code`, `work` and `mail` branches from the hub. Leave other batches and every `base` branch alone.
 
 ## Rules a cloud helper adds to its card
 
 - Push after every finished step. The machine can restart, pause or be wiped, and only pushed work is sure to survive. After a restart, check what finished before rerunning anything.
 - Set your state before any long command, with the expected minutes in the note. Run anything longer than the tool's time limit in the background with its exit code written to a file, and stay in your turn waiting on that file, since an idle machine can be paused mid run. Leave a core free, such as three test workers on a four core machine.
 - Run the checks your change can affect. The machine is Linux and you are root, so tests about file permissions, desktop paths or Mac features can fail for that reason alone. Run a failing test on the untouched code too before calling it yours, and list the ones that fail on both.
+- When Playwright cannot find its browser and the download is blocked, use the one already installed. List `/opt/pw-browsers`, make a folder such as `/tmp/pwb` with a link at the exact path under it that the error names, pointing to the installed browser of the same kind, and run the tests with `PLAYWRIGHT_BROWSERS_PATH=/tmp/pwb`. The version can differ from the project's, so say so in the report and leave exact screenshot comparisons to the lead.
 - Use the same [calls](delegation.md#calls) in mail. Write to the lead only to ask, or for a Red light only it can clear, because each message wakes it.
 - After `ask` or `blocked`, stay in the turn and keep running `wait 540` for up to 30 minutes, since a helper that ended its turn does not see new mail.
 - Commit on top of the code you were given, without merges, so the lead can pick your commits one by one.
