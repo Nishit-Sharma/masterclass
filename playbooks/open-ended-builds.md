@@ -93,7 +93,7 @@ Keep research proportional. A reversible small choice (a date library, an icon s
 
 Subscriptions hit session and weekly limits partway through a build. Use the profile's plans:
 - Send bulk work to plans with headroom.
-- Warn the user before a limit hits, not after.
+- Warn the user before a limit hits, not after. When one hits while helpers are running, follow [plan limits](delegation.md#plan-limits).
 
 So a different model or host can take over mid-build:
 - Keep the [checkpoint](checkpoints.md) current after every accepted slice. It holds the pinned brief, the progress card, and the decision log.

@@ -18,7 +18,7 @@ When one step needs this computer or a private file, name that step in the brief
 
 Run locally, and say so in one plain line, when setup is missing (offer it in the same message), the host has no tool that starts cloud sessions, or the profile lists the project as local only. A refused start covers that one start, so handle it as [start limits](#start-limits) says and keep using the cloud. A locally run helper follows the usual capacity rules. Cloud helpers do not count toward the local worker cap.
 
-**The lead decides how many run at once.** Launch one for each part of the work that can finish on its own, without asking the user for a number. A number the user has given wins. The machines cost nothing extra. The model work inside them spends the plan like any local helper, so when a provider reports a usage limit, stop starting new ones and tell the user.
+**The lead decides how many run at once.** Launch one for each part of the work that can finish on its own, without asking the user for a number. A number the user has given wins. The machines cost nothing extra. The model work inside them spends the plan like any local helper, so when a provider reports a usage limit, stop starting new ones and follow [plan limits](delegation.md#plan-limits).
 
 ## Send the code
 

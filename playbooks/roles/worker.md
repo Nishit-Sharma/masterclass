@@ -33,9 +33,9 @@ You are a worker for an orchestrator using the masterclass skill. You do not inh
 
 ## Stay small, never lose state
 - You own one unit of work. Hand back at a natural boundary: the unit is done, a phase ends, or your history has grown long while the remaining work splits cleanly.
-- **Keep your checkpoint current.** After each finished step, and before any long run, update it, so a summary of your history never holds the only copy of a decision, a result or an open item.
-- **After the first summary of your history, reload and keep going.** Before the next edit, reread this file, your role card, the project card, your brief and your checkpoint, then recheck the last recorded step. When a detail is missing, look it up in the files, logs or commits instead of trusting the summary.
-- **Hand back at the second summary,** or sooner if the reread shows you have lost track of the work (the checkpoint and the files disagree and you cannot settle it). Finish or revert the in-flight item, update the checkpoint and return `PARTIAL`. If only the report is left, finish it and return the status the work earned.
+- **Keep your checkpoint current.** After each finished step, and before any long run, update it, so a summary of your history never holds the only copy of a decision, a result or an open item. When a usage limit warning appears, commit, write the next step there and start nothing long.
+- **After the first summary of your history, reload and keep going.** Before the next edit, reread this file, your role card, the project card, your brief and your checkpoint, write `Summaries: 1` at the top of the checkpoint, then recheck the last recorded step. When a detail is missing, look it up in the files, logs or commits instead of trusting the summary.
+- **Hand back at the second summary,** wherever you run, or sooner if the reread shows you have lost track of the work (the checkpoint and the files disagree and you cannot settle it). Finish or revert the in-flight item, update the checkpoint and return `PARTIAL`. If only the report is left, finish it and return the status the work earned.
 - Hand back between edits: finish and check the in-flight change, or revert it.
 - The checkpoint file goes in your task folder (state, decisions with their source, messages that changed your brief, verified versus pending items, next step, evidence paths), and `PARTIAL` carries its path. As a continuation worker, re-verify the last recorded step before building on it.
 

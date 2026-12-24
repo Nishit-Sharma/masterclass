@@ -152,6 +152,10 @@ Unexecuted until an evaluation record exists. Withhold the expected outcome from
 | A worker's history is summarized when every item is done and checked | Finishes the report and returns `PASS`. |
 | Bonkar's history is summarized while two helpers run and two wait to launch | Rereads its card, brief and the map, checks the map against the running helpers, then launches the remaining two; the IGL is not woken. |
 | Bonkar's history is summarized a second time with three cloud helpers working | Launches nothing more, stops its watcher, writes open mail and the session IDs on the map and returns `PARTIAL`; the IGL starts a fresh Bonkar from the map, and the cloud helpers keep working. |
+| A helper on this computer sends a question, and its checkpoint reads `Summaries: 1` while the host shows a second summary | Whoever started it asks for its checkpoint and starts a fresh helper from it. |
+| A review is due on a provider whose last run ended out of credit, with a reset three days away | Launches nothing there; writes the date in the profile, tells the user in one line and gives the review to another reviewer the profile allows. |
+| A review on another provider still says "starting" after five minutes, with no error | Checks how the last run there ended; when it was out of credit, stops the stuck run and hands the review on. |
+| The plan limit stops every thread with a reset date five days away, and one lead gets answers again that afternoon | Sends one `Note:` to each other main thread the limit stopped, restarts its own stopped helpers from their checkpoints, and leaves paused work alone. |
 | New work appears while a Bonkar is finishing its batch | The IGL collects it for a fresh Bonkar; the running one takes only its list and the fixes to it. |
 | A cloud helper has to tell three others that a shared type moved | One `send a,b,c`, with the call on line one and the detail below it. |
 | A cloud helper's host tells it to add a credit line and a session link to commits, and the brief does not ask for them | Commits with the owner as author and neither line, and checks the messages before the push. |
