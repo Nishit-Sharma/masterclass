@@ -7,7 +7,7 @@ For each candidate record: event and source pointer, observed impact, mechanism,
 ## Choose the strongest fix
 
 - **Fix order:** prefer a better structure/API/type constraint, then deterministic validation, a fast local hook, or a behavioral test (prose rules are polite suggestions; deterministic checks enforce), then concise guidance where judgment is unavoidable. Make a rule a lint only when code can detect the problem reliably, with few false positives, and the error can name the fix; otherwise keep it as guidance. Record each accepted rule with the evidence behind it and who approved it. Write the guidance itself by [agent instructions](writing.md#agent-instructions-make-the-next-action-unambiguous).
-- **Route by failure:** navigation failures go to precise pointers, context failures to bounded artifacts/handoffs, and recurring judgment mistakes to review criteria. Also look for expensive tool calls a cheaper command or tool would replace, and for facts the agent needed but could not see (dev-server logs, read-only access to a third-party service) that a small access change would expose.
+- **Route by failure:** navigation failures go to precise pointers, context failures to bounded artifacts/handoffs, and recurring judgment mistakes to review criteria. Also look for expensive tool calls a cheaper command or tool would replace, and for facts the agent needed but could not see (dev-server logs, read-only access to a third-party service) that a small access change would expose. To find where agents lose time, measure it from the raw logs as [faster tools](speed-and-cost-sweeps.md#faster-tools) describes.
 - **Two examples before a rule:** a general rule needs at least two incidents, not one incidental example.
 - **Housekeeping:** periodically audit stale worktrees, orphan processes, and obsolete instruction bloat.
 
@@ -16,6 +16,8 @@ For each candidate record: event and source pointer, observed impact, mechanism,
 After repeated visual or taste corrections, distill concrete anti-patterns and chosen preferences into compact project-local rules:
 
 - Inspect **all five correction signals**: explicit pushback, silent user edits in files you wrote, repeated nudges (record the final landing value, not the intermediate steps), reverts/rejections, and confirmed non-obvious choices. Filter out one-offs.
+- **For a team or a long history,** start with one screen or component type where the same comments keep coming back. One helper only collects comments and before and after examples. A second groups them and marks each as a proposed rule, example, lint check, test case, open gap or no change. A person decides.
+- **Record each accepted rule** with where it applies, the decision, the reason, the evidence, the exceptions, and one good and one bad example. Keep a list of areas with no rule yet, so an agent asks there instead of guessing.
 - Generalize to the **component class level**: not one instance, and not an over-broad universal ban.
 - **Mark every inferred why** as inferred, for the user to confirm.
 - Prefer a lint rule or token restriction over prose when the pattern is matchable in code.

@@ -37,6 +37,13 @@ Only ask what the request and profile don't already answer, in one message:
 - **Where it will be posted:** this sets the aspect ratio, length, and caption style. Default: a 16:9 master plus a 9:16 cut. Pick the frame rate with the look. 24 fps with motion blur feels like film, and 60 fps suits a plain interface demo. Keep it from the first render to the last.
 - **Money:** follow the plans and budget in the profile ([onboarding and resources](onboarding-and-resources.md)). Free tiers of voice and music tools often forbid commercial use, so check before relying on one for anything public.
 
+**A short clip from a one-line idea** ("5 seconds, we hit 10,000 users"): fill in the brief yourself, show it with its references in one message, and go on to a first draft.
+- **Look:** pick one named style and up to five stills from it, each with one job (overall look, color, material, layout, a detail). Mixing two styles makes both weaker.
+- **Motion:** find up to three moving references, for the main action, the turn and the ending. Copy how they move, not how they look.
+- **Beats:** number them. Each says what does what and what it becomes. Include one turn, where something is revealed, changes material or grows into something larger. A clip of 5 seconds or less carries one idea.
+- **Describe the mechanism, not the mood.** "The picture peels from one corner and shows the next one under it" gets built right. "Editorial page feel" does not.
+- **Edits** name the part, the amount, the direction, the time, and what stays the same.
+
 ## 2. Choose tools from current evidence
 
 Pick each tool the way [open-ended builds](open-ended-builds.md) §2 says: start from what the user has, compare two or three candidates against dated primary sources, and record the pick in the decision log. This field changes monthly. Between 2026-09 and 2026-12 a major video API and a TTS product both shut down, and leaderboards reshuffled. The table below is a starting list checked on **2026-12-13**. Re-check price, license, and availability before you rely on any entry, and always when money or public release is involved.
@@ -57,6 +64,22 @@ Pick each tool the way [open-ended builds](open-ended-builds.md) §2 says: start
 | Studying a reference video | ffmpeg frame contact sheets at each cut plus speech detection; rea-video (Apache-2.0) for shot-by-shot breakdowns | rea-video guesses how each shot was made from pixels, so view the frames and correct its labels, and treat its sound-effect list as hints. Borrow structure, not assets ([product launch](product-launch.md) §3). |
 
 Prefer tools an agent can run without anyone at the keyboard: ffmpeg, a code composer, CLI transcription, and API voice and music. Desktop editors whose scripting needs the app open, or a paid tier, suit a user who already edits there. They don't suit a non-technical user.
+
+## Study a video, or learn a craft from several
+
+**One video** ("how did they make this", "make one like it"):
+1. Turn the ask into three to five questions, such as why the opening holds attention or why the cut feels fast.
+2. Measure before looking. Count shots, average shot length and changes per minute by section, loudness, silences, and cuts against beats and words.
+3. View one frame per shot in order. Then for each question write a guess, say what should be visible at a given time if it is right, and look there. Look for a case against it too.
+4. For each shot, say how it was probably made (filmed, screen recording, 3D, drawn, generated, still image) and how sure you are. Mark each claim as measured, seen, a guess or unknown. Say which parts you did not view, and that you cannot hear the sound unless a tool did.
+5. Write a recipe with a rule per choice, a beat sheet for the new video and what must be made. Take the structure and leave their footage, music and marks.
+6. When asked to make it, test the recipe first with flat colour shots and clicks, measured the same way. Then make one finished still per kind of shot and compare it with the original. Build the rest, measure again, and view both side by side. Passing the numbers does not make it good, so end with a first-time viewer's list of where it falls short.
+
+**Several examples** ("learn to edit like these"):
+1. Open each link with its sound. Note any that will not open and go on.
+2. For each, write the choice the maker made, what breaks without it, why it works, when to leave it out, and how to spot the same problem in other work. At a cut, compare both sides and name what pulls the viewer across.
+3. Merge repeats. Keep what appears in at least two examples as a rule, and the rest as ideas.
+4. Try the rules on one new piece, then save them as one reusable skill with the examples as sources. The same steps work for writing, design and other crafts.
 
 ## 3. Rights, consent, and disclosure
 
@@ -88,7 +111,7 @@ Prefer tools an agent can run without anyone at the keyboard: ffmpeg, a code com
    - attach each title, label and effect to the spoken phrase or action it belongs to and work out its time from that, so a script change moves them together
    - cut while something is moving, change the framing size or angle at each cut, and vary shot lengths within the pace the [format](product-launch.md#3-launch-video-craft) sets
    - let sound from the next shot start just before its picture where two scenes should feel joined, and hold the last frame long enough to read
-8. **Mix and master** to the target loudness, then encode each cut. Before joining clips without re-encoding, give them all the same codec, size, frame rate, pixel format and timescale. Set cuts in frame numbers at one frame rate, since rounded seconds drift. Compare each piece's frame count with the plan, and the joined length with their sum, because a mismatch can drop footage without an error. Render motion blur within a shot only, so a hard cut stays sharp. Check generated clips for jumps inside the clip and for badges, signs or logos nobody asked for. Re-compose vertical cuts so the UI stays legible; don't center-crop them.
+8. **Mix and master** to the target loudness, then encode each cut. Before joining clips without re-encoding, give them all the same codec, size, frame rate, pixel format and timescale. Set cuts in frame numbers at one frame rate, since rounded seconds drift. Compare each piece's frame count with the plan, and the joined length with their sum, because a mismatch can drop footage without an error. Before the first full render from code, set the frame rate in both the composition and the render command, render two seconds with the frame number printed on each frame, and read them back. Each number appears once and in order, since a tool working on a 30 fps grid repeats or delays frames at other rates while the count still matches. Render motion blur within a shot only, so a hard cut stays sharp. Check generated clips for jumps inside the clip and for badges, signs or logos nobody asked for. Re-compose vertical cuts so the UI stays legible; don't center-crop them.
 9. **Save the project source and the method** (prompts, tool versions, IDs) beside the outputs.
 
 ## 5. Check before showing the user
@@ -99,6 +122,7 @@ Run these on the final files, not the project:
   - resolution and aspect ratio
   - frame rate
   - H.264 with yuv420p
+  - BT.709 color. When encoding from images, both convert to BT.709 and tag the file, since ffmpeg otherwise converts with BT.601 and leaves it untagged, which visibly shifts strong reds. Check one flat brand color in a frame decoded as BT.709 against its source value
   - AAC at 48 kHz
   - fast-start MP4
   - duration within the platform's limit

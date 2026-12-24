@@ -6,6 +6,17 @@ Use this when someone has a product or project idea and wants to know whether it
 
 You can't reach customers yourself. You can draft the materials, build an authorized test, and analyse results the user brings back. Outreach, posting, collecting anyone's details and spending need the user's OK.
 
+## No idea yet
+
+For "what should I build?", start from the person.
+1. **List what they have:** what they can finish in two weeks, work they have done and seen go wrong, and people or places they can reach that others cannot. Ask for real stories in one message.
+2. **Draw 5 to 8 problems from that list,** each tied to one of their stories and to a buyer they can talk to this week. Favour slow, costly, repeated work that people already pay to get done.
+3. **Do the sum.** Show how many customers at what price reach the income they want (100 at $1,000 a month, or 1,000 at $100), and whether they can reach that many.
+4. **Pick two and test them** with the sections below, aiming for 10 to 20 conversations before building more than a demo.
+5. **Before they leave a job or spend savings,** work out how many months the money lasts, and compare starting, doing it on the side and joining someone else's team.
+
+For something that already exists, go to [growth](growth.md).
+
 ## 1. Write the problem statement
 
 Before discussing features, state the problem in one sentence:
@@ -67,7 +78,7 @@ Building the kit is in scope when the user asks for it. Sending it, posting it o
 
 ## 6. Map the competition
 
-List the real alternatives, including doing nothing and manual workarounds. For each, note what it offers, how it makes money, its strengths and limits, and what it might do next. Arriving first means educating the market at your own cost, and arriving second means learning from whoever went first, so neither is automatically better.
+List the real alternatives, including doing nothing and manual workarounds. For each, note what it offers, how it makes money, its strengths and limits, and what it might do next. Arriving first means educating the market at your own cost, and arriving second means learning from whoever went first, so neither is automatically better. For a rival shop or product, read what it publishes: product lists, prices, launch dates, sort orders, reviews and changelogs. Treat these as signals. A "best selling" order is not a sales figure, and a long-running product is not proof of profit.
 
 Pick the two dimensions buyers actually compare on (price, quality, ease, speed, style, trust and so on), place every option on them, and describe the gap. Then name the advantage that is hard to copy, such as a relationship, data, distribution, a brand or know-how. If there is none, say so, because that changes the plan more than any feature list.
 

@@ -14,6 +14,8 @@ Before implementation, identify the affected journey's highest-impact failure ca
 
 Inspect the project's existing readiness/check commands and CI before proposing another gate. Reuse working checks; expose missing or unwired checks. Obtain necessary user-owned setup and authority early, after preparing a concrete safe next action. Pending login, pairing or permission stays pending; neither a fixture nor another account bypasses it. Keep credentials in the approved account flow.
 
+Before building, ask "what would make this change fully verifiable?" and answer with a list: the real service, account, data, device and clicks that would prove it, and what is missing for each. Set up what you may set up yourself first, such as a test account, sample data or a script that drives the screen. Ask for the rest in one message. Then build.
+
 **Planning is complete when** every required boundary has a verification path or named blocker, its consequential failure cases have planned checks, and the earliest feasible real vertical slice is the next integration milestone. A mock-only slice is useful preparation, with real acceptance still open.
 
 Before relying on runtime captures, read [runtime preflight](runtime-preflight.md) and establish the served build/source identity and task-owned resources.
@@ -50,7 +52,7 @@ Make these checks falsifiable. If the contract requires a result newer than a cu
 
 Distinguish a known failure from an uncertain outcome. A transport timeout after submission may mean the service accepted the operation but its acknowledgment was lost. Before retrying a consequential effect, use the available status/idempotency mechanism or inspect the outcome; do not equate “no response” with “nothing happened.” Exercise duplicate completion and interruption at the acceptance boundary when those are credible risks. The product's retry policy and the agent's permission to perform a live effect are separate decisions.
 
-A model step fails in distinct ways (malformed, empty, invalid or refused output); give each its own handling and test.
+A model step fails in distinct ways (malformed, empty, invalid or refused output); give each its own handling and test. Log every reply the parser cannot read, return the error to the model, and track how often it happens. When the meaning is clear, store the corrected form in the history, since one wrong form teaches the next.
 
 ## Keep evidence specific
 
@@ -82,6 +84,8 @@ Keep functional checks, visual findings and overall design acceptance distinct i
 Review by the [two-axis method](pr-readiness.md#review-on-two-axes); also give the reviewer the journey and raw evidence, and ask them to challenge uncovered boundaries and evidence substitutions as well as code. Repair acceptance defects by root cause, rerun the affected checks, and update the same findings list. When an acceptance failure recurs, revise the test premise and coverage. Other authorized, independent features may proceed in parallel while a repair is qualified; each retains its own acceptance gate.
 
 For deployments, migrations or persistent-data changes with material recovery risk, establish the recovery path before execution: code rollback and data restoration are separate checks. For user-facing releases with material blast radius, prefer **progressive exposure**: ship behind a feature flag, dogfood internally first, roll out gradually, and monitor so you can fix forward or roll back cleanly. Convert every escaped production incident or revert into a permanent expert-checked regression/eval case so the defect class cannot recur silently. Confirm what backups contain and how restoration would be verified; run recovery exercises only within granted authority. Missing required recovery evidence remains an explicit gate. For an operational handoff, identify the operator, account and billing owners, required setup and known limitations without transferring access or changing settings unless authorized. Create keys with the narrowest scope that works, and list every durable credential, token or webhook the work created, with its scope, where it is stored and how to revoke it. For a handoff to developers, time the first-run path (fresh clone to the first working journey) on a clean machine; past about ten minutes is a finding to fix before handoff.
+
+Before publishing a package or changing its build, pack it and install the packed file in an empty project outside the repository. Import every declared entry in each format it ships, type check a small consumer, and run the tests against the built output. Tests inside the repository miss absent files, wrong export paths and broken types.
 
 Delivery names the verified scope, actual launch/setup result, checks and their dates/revisions, limitations and unresolved required gates. Perform authorized launch/setup steps before claiming that outcome; if launching would exceed authority, report the exact pending action instead. A usable launch command without an observed launch is setup documentation, not launch evidence. Report remaining manual user steps plainly. Passing counts support the covered checks; readiness requires the agreed journey evidence. Describe residual uncertainty rather than promising no bugs.
 

@@ -69,6 +69,8 @@ For each consequential choice:
    - why it fits this user
    - what would change the pick
 
+   For an outside service, also tell the user in three plain sentences how it will work, in one sentence what it costs at their size, and give the exact page where the key is made. Collect the key [privately](engineering.md#setup-script-for-human-only-steps), put it where it belongs yourself, and prove it with one harmless call.
+
 **Costly choices never rest on model memory.** A choice that is costly to change (framework, model, service, data store, major library) rests on current research or a research library entry whose evidence still holds. Mark any choice still resting on memory alone as **unverified default**, and verify it before the build depends on it.
 
 Keep research proportional. A reversible small choice (a date library, an icon set) gets one check that it is current and maintained. Save the full comparison for choices that would be expensive to undo. Don't research to delay building: once the riskiest unknowns have answers, build.

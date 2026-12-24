@@ -26,12 +26,14 @@ With stack and split, helpers can run in the cloud on your existing plan, so hea
 
 At any time you can say **wait**, **reset**, **slow**, **just get it done** or **green light**. Say **max it out** (or "as good as it can be") to push one result as far as it can go, measuring each change and keeping only the ones that beat the last. To make the best finished result the default on every task, say so in the first-run questions.
 
+You don't need to remember prompts. A rough complaint such as "CI is slow", "this project is a mess", "find bugs in this", "nobody finds my site" or "is this contract ok to sign?" starts the matching procedure.
+
 ## What's inside
 
 - [`SKILL.md`](SKILL.md) is the entry point and router.
 - [`playbooks/`](playbooks) holds the procedures each route loads (frontend, delegation, best possible, verification, PR readiness, research, writing and more).
 - [`playbooks/roles/`](playbooks/roles) holds cards for helper agents. Every helper reads `worker.md`, then one role card (implementer, reviewer, verifier, researcher, board-builder, bonkar, site-lead), so briefs stay short and the rules survive the main agent's context resets.
-- [`scripts/`](scripts) and [`tests/`](tests) hold the link checker, the mail script cloud helpers use, a dependency-frontier helper, the readiness-gate self-test and behavioural test scenarios.
+- [`scripts/`](scripts) and [`tests/`](tests) hold the link checker, the mail script cloud helpers use, a dependency-frontier helper, a check of installed npm packages against a public bug index, the readiness-gate self-test and behavioural test scenarios.
 
 ## Check the package
 

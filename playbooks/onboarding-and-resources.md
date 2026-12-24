@@ -27,7 +27,9 @@ A reply like "just go" accepts the defaults. Ask once, then keep working: read-o
 
 With the user's OK, save the answers as a short non-secret profile in the host's memory, or at `~/.config/masterclass/profile.md`, with the mode answer stored as the default mode. Without a profile, ask the mode question once per conversation, or keep the answer in host memory if the user allows it. Never store keys or passwords there. Later tasks read the profile and do not ask again. When a task would cross a saved limit, ask about that one item. Update the profile when the user changes a plan or limit. After each build with a visible design, add one line to a **Past projects** list in the same profile (only when the user agreed to a profile; otherwise skip the list): date, project, brand name and place, ground hue, display face and hero layout. Keep the latest ten. A new build reads the list before it picks names, places and a direction.
 
-Outside this intake, start the actual request before setup questions. Detect the current host, relevant tools, project commands, existing artifacts, and known preferences. Ask a short question only when the answer changes this task. This intake is the only onboarding round, and it runs in the current workspace.
+Outside this intake, start the actual request before setup questions. Detect the current host, relevant tools, project commands, existing artifacts, and known preferences. Ask a short question only when the answer changes this task. This intake is the only onboarding round unless the user asks for more, and it runs in the current workspace.
+
+When the user says "get to know me" or "set yourself up for me", first read what is already known: the profile, memory, recent sessions and connected sources they allow. Show it as a one-page draft. Then ask only what is missing, in up to three short rounds, and invite them to ramble by voice. Ask about current goals, people and projects that come up often, what wastes their time, how they like to be told things, and what must never happen without them. End with "What is wrong or missing?" and save after a yes. Leave out passwords, health and money details unless they ask to keep them.
 
 Set explanation depth and the working style (tutoring, collaboration or finished delivery) from the user's attempts and corrections; read a rough prompt as haste, not inexperience.
 
@@ -39,7 +41,7 @@ This bar is not the climb in [best possible](best-possible.md). That still runs 
 
 ## Orient on a large codebase
 
-Generate a targeted **slice explainer** for the exact area the task touches (how one subsystem works right now: entrypoints, data flow, invariants, and a diagram walkthrough when it helps) instead of loading the whole repository. When the codebase is too large to read whole, generate a signatures-only skeleton (types and signatures, bodies stripped) and a scripted import graph. Read the skeleton first, and rerun the graph after each move to confirm dependencies point the intended way. Record lasting architecture findings where [durable facts live](checkpoints.md#where-durable-facts-live).
+Generate a targeted **slice explainer** for the exact area the task touches (how one subsystem works right now: entrypoints, data flow, invariants, and a diagram walkthrough when it helps) instead of loading the whole repository. When the codebase is too large to read whole, generate a signatures-only skeleton (types and signatures, bodies stripped) and a scripted import graph. Read the skeleton first, and rerun the graph after each move to confirm dependencies point the intended way. Record lasting architecture findings where [durable facts live](checkpoints.md#where-durable-facts-live). Mark which areas are stable, fragile or off limits, from how often they change and break, and ask the user for the one thing the code does not show.
 
 ## Effort and allowance
 

@@ -42,6 +42,14 @@ On the first plateau or several rejects in a row, work through these before call
 - what you would try with ten times the time and access, built in its cheapest form
 - other numbers that could be measured and climbed
 
+For open creative work (a deck, a film, a page, a scene), push the helper that builds it:
+- Tell it the feeling to leave people with, that you trust its taste, and that the method is its choice. State only the facts and limits it must keep.
+- Ask for a recording of the finished piece in use, since making one forces it to go through the whole thing.
+- When it says it is finished, ask for a version 5 to 10 times better. It first names what a demanding stranger would call ordinary, then rebuilds that part.
+- Compare old and new without saying which is which, and keep the winner. Two of these rounds are usually enough. Tell the user the cost before a run that could use a large share of their plan.
+
+The push stays between you and the helper. Report to the user only what the comparison showed.
+
 ## Stop only with proof
 
 A met target is a checkpoint. Report it and keep climbing toward the ceiling. Write the stop rule as the target plus a minimum number of attempts, so one lucky early win cannot end the run. Stop only with one of these proofs:

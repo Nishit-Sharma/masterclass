@@ -37,6 +37,13 @@ A numbered board shown for the user's pick also follows the [visual acceptance g
 - Compare mechanisms, not brands. Five unrelated homepages do not answer a dense approval queue; an unexpected reference is valuable if it solves the named problem.
 - When asked for more examples, preserve the selected characteristics and exclude previously supplied URLs. No fixed quota, new integration, external upload, or persistent public gallery is implied.
 
+**For "how do the best apps do this?"** end with one recommendation, not a list.
+- Rewrite the ask as the decision it settles, such as "what should our search show before anyone types?"
+- Use four to six references: two or three products known for this, one from another field with the same problem, one open source version, and the accessibility pattern or platform guide.
+- Memory only says where to look. Open each one, go through the same list (before and after, every state, keys and focus, motion, words, what they left out), and mark each finding as measured, read in source, documented or seen in a picture.
+- What everyone does is a habit to follow. Where they split, find the reason and side with the one that shares your situation. What only one does is a great idea or a mistake, so say which.
+- Give behavior, values and wording ready to build, what to skip, and what you could not check.
+
 ## Compare UI alternatives in context
 
 ### 1. State the decision and hold the controls steady

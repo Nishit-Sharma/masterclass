@@ -7,6 +7,7 @@ Branches of [checkpoints](checkpoints.md) that only some runs reach. The checkpo
 - Open with the clock time it was written, and tell the reader to recheck live state (branches, PRs, issues, processes) before acting on it.
 - Point to specs, plans, ADRs, issues and diffs by path or URL instead of copying them, and name the playbooks the next agent should load.
 - Shape it by what the next session will do.
+- Write for a capable, trusted colleague. Give the goal, decisions and why, what failed and the next step, and leave out warnings it does not need.
 - Redact secrets and personal data, since it may become another agent's prompt.
 - To seed a new agent from it through a shell, pass the file's contents (for example `"$(cat file)"`) so the shell does not expand `$` or backticks, and give the agent a descriptive name.
 

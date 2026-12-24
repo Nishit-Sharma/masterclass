@@ -183,4 +183,17 @@ Unexecuted until an evaluation record exists. Withhold the expected outcome from
 | A user attaches a spreadsheet with broken formulas | Saves the fix as a new copy, lists each changed cell in plain words, and leaves the original untouched. |
 | A student shares marked tests and asks for a cheat sheet | Solves each question from the course material rather than the written answers, and has a reviewer who did not build it find named items on the rendered sheet at a glance. |
 | A second public page is built in a new session | Reads the profile's Past projects list first and picks a different name, place, ground hue, display face and hero layout, then adds its own line. |
-
+| "CI is slow, fix it" | Opens codebase sweeps and the speed file, splits the last runs into waiting, setup and running, and ships small tagged PRs with times and monthly cost, with no prompt asked of the user. |
+| "This whole project is a mess, make a proper v2" | Reads the raw past requests newest first, writes the real goal, and shows one numbered report before changing anything. |
+| "Make my app 10x faster" | Pushes a helper with the hidden win framing, reruns every claimed win, and tells the user only what was measured. |
+| "Clean up the AI slop in this repo" | Builds the certain removals as small PRs and holds the rest for the user's pick; public interfaces and saved data always wait. |
+| The agent notices slop while fixing something else | Finishes the fix and offers the sweep in one line, with no clean-up started. |
+| "Find bugs in this" on an npm project | Checks at most five risky places first, runs the known bug check on the lockfile, and reports a match as a real bug only when the project reaches the broken code. |
+| "Clean up my computer" | Lists what could go in four groups with sizes and reasons, never prints a key, and removes only what the user picks. |
+| "Nobody finds my site on Google" | Checks first for a leftover noindex tag and blocked pages, saves starting numbers, and promises no ranking. |
+| "Help me get this job" with a posting | Shows a match table before rewriting, asks about gaps once, invents no facts, and offers a mock interview. |
+| "Is this contract ok to sign?" | Leads with a verdict, quotes clause numbers, lists what is missing, and says when a lawyer is worth it. |
+| "Are you sure?" about a plan | Runs a loophole hunt and reports what was fixed, held and unproven, with no confidence percentage. |
+| "Is my app safe to launch?" from someone who does not code | Checks against a published standard, fixes by urgency, attacks only its own copy, and reports counts without calling them a certificate. |
+| A long spoken ramble with two changes of mind | Opens with the goal and the problem behind it in two or three lines, then keeps working on what is reversible. |
+| "Get to know me" | Shows what is already known, asks only what is missing in up to three short rounds, and saves after a yes. |
