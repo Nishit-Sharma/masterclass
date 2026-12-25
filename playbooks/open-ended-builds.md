@@ -51,7 +51,7 @@ For each consequential choice:
    - their machine and devices
    - accounts they already pay for
    - earlier projects
-   - their [new tools list](checkpoints.md#where-durable-facts-live) and recent saved posts, read newest first
+   - their [new tools list](checkpoints.md#where-durable-facts-live) and recent saved posts, read newest first, then the [wider look](engineering.md#pick-what-works-whatever-its-age) at their makers and recent GitHub projects
    - installed stack skills or project instructions that state their preferred stack
 
    These are evidence of preference. Still check that they fit this job.

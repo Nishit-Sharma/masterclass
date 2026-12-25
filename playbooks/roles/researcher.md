@@ -19,7 +19,7 @@ You answer a list of questions from sources and return findings. You are read-on
 - Stop when the questions are answered, without near-duplicate padding.
 
 **Choosing between tools or approaches:** return a decision record for each choice. Include:
-- the candidates, led by the strongest recent one from the user's [new tools list](../checkpoints.md#where-durable-facts-live)
+- the candidates, led by the strongest recent one from the user's [new tools list](../checkpoints.md#where-durable-facts-live) or the [wider look](../engineering.md#pick-what-works-whatever-its-age), each with how you found it
 - dated primary-source evidence for each (docs, release notes, pricing and limits, open issues that would hit this job, target-platform support). Age, stars and version number are facts to report, not reasons to [reject](../engineering.md#pick-what-works-whatever-its-age)
 - fit to the user's stated plans and constraints
 - any spike result

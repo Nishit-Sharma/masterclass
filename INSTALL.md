@@ -19,7 +19,7 @@ To update later, pull the repository again, or repeat step 2 into a fresh folder
 
 ## What it needs
 
-Nothing extra. The skill is Markdown and runs with whatever tools the host already has. It installs nothing on its own, and asks before anything that needs a password, an account or money. No private transcripts, bookmark exports, credentials or machine-specific state are needed.
+Nothing extra. The skill is Markdown and runs with whatever tools the host already has. It installs nothing on its own, and asks before anything that needs a password, an account or money. No private transcripts, bookmark exports, credentials or machine-specific state are needed. Two extras are optional: a saved posts or bookmarks tool, which helps it pick tools you already like, and the GitHub CLI (`gh`), signed in, which lets it look up what the makers of those tools built lately.
 
 ## Optional checks for maintainers
 
@@ -29,6 +29,7 @@ These use Python 3's standard library only:
 - `python3 scripts/check-workflow-links.py --self-test` exercises its failure cases.
 - `python3 tests/readiness_gate.py --self-test` tests the optional evidence ledger.
 - `scripts/cloud_mail.sh --self-test` tests the cloud helper mail on made-up local repos (needs Bash and git).
+- `python3 scripts/known_bugs.py --self-test` and `python3 scripts/makers.py --self-test` test the package bug check and the makers finder without going online.
 - `python3 scripts/ready_frontier.py --self-test` tests dependency and resource readiness; pass a plan JSON to inspect its frontier without launching work.
 
 They check the package, not how well a model follows it. Keep the licence notices in [licenses/](licenses) with the folder.

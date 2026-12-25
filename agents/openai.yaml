@@ -1,4 +1,4 @@
 interface:
   display_name: "Masterclass"
-  short_description: "Turn rough requests into finished, checked deliverables"
+  short_description: "Rough requests in, finished and checked work out"
   default_prompt: "Use $masterclass to clarify my rough request, choose the right route, and finish the requested deliverable with proportionate checks."

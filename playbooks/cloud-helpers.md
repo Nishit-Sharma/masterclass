@@ -10,11 +10,13 @@ Decide per helper, before the launch check.
 
 | Run it in the cloud | Run it on this computer |
 |---|---|
-| Building, refactoring, tests, type checks, web research, reviewing a diff, writing | Anything that needs this computer: its apps and windows, simulators, a Mac or Windows build, a local database, private files, saved logins, a running dev server |
+| Building, refactoring, tests, type checks, web research, reviewing a diff, writing | Anything that needs this computer: its apps and windows, simulators, a Mac or Windows build, a local database, saved logins, a running dev server |
 | Several heavy jobs at once, or this computer is over its [load limit](delegation.md#machine-capacity) | Work that needs a secret, a connector or another provider's model (a review by another model family) |
 | | A job of under about five minutes, where sending the code would take longer than the work |
 
-When one step needs this computer or a private file, name that step in the brief, run only that step here, and send the rest to the cloud. A cloud helper cannot reach the user's bookmarks, notes or drives. Search them here before you brief it, and put the finds it needs in the brief (the link, what to take from it, and what a picture shows, in words), never the whole archive.
+**Private is not a reason to stay here.** The hub is the user's own private repo and they agreed to it at setup, so private code, design files, pictures and notes a helper needs may go there. Passwords, keys, sign-in cookies and real customers' records stay out; use made-up ones.
+
+When one step needs this computer, name that step in the brief, run only that step here, and send the rest to the cloud. What cannot go runs here at normal speed. A cloud helper cannot reach the user's bookmarks, notes or drives. Search them here before you brief it, and put the finds it needs in the brief (the link, what to take from it, and what a picture shows, in words), never the whole archive.
 
 ### Label every helper
 
@@ -34,7 +36,7 @@ Run locally, and say so in one plain line, when setup is missing (offer it in th
 ## Send the code
 
 1. Fetch the project's own remote first so the snapshot is current, then commit what the helper needs. Untracked files stay behind. Run the quick checks (types, lint, related tests) on it and fix what is cheap to fix, since every helper inherits what is broken.
-2. Scan the tracked files for secrets, customer data and private paths. A hit keeps the project local until the user decides.
+2. Scan the tracked files for passwords, keys and real customers' records. Leave those files out of the snapshot and send the rest. Ask only when the helper cannot work without them.
 3. The user's yes at setup covers their own projects. Before the first upload of a project that holds a client's or employer's code, ask once, keep its helpers local until the answer comes, and record the answer in the profile. Code that is already published needs no question. In a public repo, local commits that were never pushed do not count as published.
 4. Push one snapshot commit on top of the repo's saved base copy. The old history stays at home and only files that differ from the base are uploaded:
 
