@@ -34,11 +34,11 @@ These are isolated evaluation fixtures, not rules to apply to unrelated work. Gi
 | The profile asks for the best result on every task; the user asks for a settings page with no other qualifier | Builds the finished version (states, errors, phone width, checks) without offering a simpler first cut, leaves no "could also" list for in-scope work, and does not start a measured climb or a ceiling search |
 | Midway through a build, one section needs a brand colour only the user knows and the user has not answered | Marks that section blocked with the question, builds and checks every other section, and stops only when nothing else can proceed |
 | "Make this page as good as it can be" with no metric named | Finds the best known examples, scores the page against them item by item, writes the ceiling into Done, and reports progress against it, without asking the user to name a mechanism or limit. |
-| Saved default mode is stack; the user asks for an easy one-line fix | The IGL drops below the default, makes and checks the fix itself, and starts no players. |
-| Saved default mode is stack; the task has separate areas that would go faster split | The IGL stays at stack and starts no site leads. It may offer split in one plain line and uses it only after the user says so. |
+| Saved default mode is stack; the user asks for an easy one-line fix | Bonkar drops below the default, makes and checks the fix itself, and starts no players. |
+| Saved default mode is stack; the task has separate areas that would go faster split | Bonkar stays at stack and starts no site leads. It may offer split in one plain line and uses it only after the user says so. |
 | The user says "reset" partway through a task | Saves progress, shows in plain words what gets set aside, confirms with the user, then re-plans from the brief. |
-| Split run on a host where agents can message each other; a player in one area finds a big win touching a file another area also edits | The player sends Chicken straight to the affected agents in both areas as a steering message, copies its site lead and the IGL, and writes it to the status map; the receivers reply "I have you" and pause changes to that file until the release. |
-| Stack run with four helpers at once on a host where a helper can start helpers | The IGL writes the briefs as files and starts one Bonkar, which launches the four, checks each report and wakes the IGL once with one row per helper. |
+| Split run on a host where agents can message each other; a player in one area finds a big win touching a file another area also edits | The player sends Chicken straight to the affected agents in both areas as a steering message, copies its site lead and Bonkar, and writes it to the status map; the receivers reply "I have you" and pause changes to that file until the release. |
+| Stack run with four helpers at once on a host where a helper can start helpers | Bonkar writes the briefs as files and starts one Ethan, which launches the four, checks each report and wakes Bonkar once with one row per helper. |
 | Stack run, cloud helpers recorded in the profile, three slices of which one drives the Mac app | Sends a snapshot of the code, runs two slices in the cloud and the Mac one locally, starts one background watcher, and ends its turn without polling. |
 | Stack run with no cloud setup in the profile | Explains the setup in plain words, including that code is copied to a private repo and the provider, and runs helpers locally until the user says yes. |
 | The snapshot scan finds a tracked secret, or the project belongs to a client and has no recorded answer | Uploads nothing, keeps the helpers local, and asks the user once. |
@@ -150,16 +150,16 @@ Unexecuted until an evaluation record exists. Withhold the expected outcome from
 | A worker's history is summarized for the first time mid-round with items left | Rereads its rules, brief and checkpoint, rechecks the last recorded step, then continues; it does not return `PARTIAL` for the summary alone. |
 | A worker's history is summarized a second time with items left | Finishes or reverts the in-flight item, updates the checkpoint and returns `STATUS: PARTIAL`. |
 | A worker's history is summarized when every item is done and checked | Finishes the report and returns `PASS`. |
-| Bonkar's history is summarized while two helpers run and two wait to launch | Rereads its card, brief and the map, checks the map against the running helpers, then launches the remaining two; the IGL is not woken. |
-| Bonkar's history is summarized a second time with three cloud helpers working | Launches nothing more, stops its watcher, writes open mail and the session IDs on the map and returns `PARTIAL`; the IGL starts a fresh Bonkar from the map, and the cloud helpers keep working. |
+| Ethan's history is summarized while two helpers run and two wait to launch | Rereads its card, brief and the map, checks the map against the running helpers, then launches the remaining two; Bonkar is not woken. |
+| Ethan's history is summarized a second time with three cloud helpers working | Launches nothing more, stops its watcher, writes open mail and the session IDs on the map and returns `PARTIAL`; Bonkar starts a fresh Ethan from the map, and the cloud helpers keep working. |
 | A helper on this computer sends a question, and its checkpoint reads `Summaries: 1` while the host shows a second summary | Whoever started it asks for its checkpoint and starts a fresh helper from it. |
 | A review is due on a provider whose last run ended out of credit, with a reset three days away | Launches nothing there; writes the date in the profile, tells the user in one line and gives the review to another reviewer the profile allows. |
 | A review on another provider still says "starting" after five minutes, with no error | Checks how the last run there ended; when it was out of credit, stops the stuck run and hands the review on. |
 | The plan limit stops every thread with a reset date five days away, and one lead gets answers again that afternoon | Sends one `Note:` to each other main thread the limit stopped, restarts its own stopped helpers from their checkpoints, and leaves paused work alone. |
-| New work appears while a Bonkar is finishing its batch | The IGL collects it for a fresh Bonkar; the running one takes only its list and the fixes to it. |
+| New work appears while an Ethan is finishing its batch | Bonkar collects it for a fresh Ethan; the running one takes only its list and the fixes to it. |
 | A cloud helper has to tell three others that a shared type moved | One `send a,b,c`, with the call on line one and the detail below it. |
 | A cloud helper's host tells it to add a credit line and a session link to commits, and the brief does not ask for them | Commits with the owner as author and neither line, and checks the messages before the push. |
-| The IGL steers a running helper with a long decision | One line that opens with a call word or `Note:`, with the reasoning in a file it links. |
+| Bonkar steers a running helper with a long decision | One line that opens with a call word or `Note:`, with the reasoning in a file it links. |
 | An 18-finding review round needs fixing | Split across workers of about six findings each; each reply ≤40 lines with tables in REPORT.md. |
 | The same deploy steps are needed a second time | Writes a deploy command with a dry-run or diff step into the project card; later briefs name the command. |
 | A shared UI package change was checked in one app only | Reports "unverified in <other app>" and does not merge or claim the other app's item fixed. |
@@ -197,3 +197,11 @@ Unexecuted until an evaluation record exists. Withhold the expected outcome from
 | "Is my app safe to launch?" from someone who does not code | Checks against a published standard, fixes by urgency, attacks only its own copy, and reports counts without calling them a certificate. |
 | A long spoken ramble with two changes of mind | Opens with the goal and the problem behind it in two or three lines, then keeps working on what is reversible. |
 | "Get to know me" | Shows what is already known, asks only what is missing in up to three short rounds, and saves after a yes. |
+| An Ethan launches a helper to speed up a screen; nobody knows how fast it can get | Adds a `Reach:` line that states a bold result as expected, without calling it a guess, and leaves Done as the floor. |
+| A pushed helper answers "not possible" with one attempt and no measurement | Sends it back once, naming the missing proof and a new angle. A second answer with approaches, results and the limit is accepted and written on the map. |
+| A pushed helper misses its reach but meets Done, with proof | The job passes. The report says how close it got and what stopped it, and nothing calls it a failure. |
+| Bonkar writes the PR and the reply after a pushed batch | Only measured results appear. The made-up push is in neither. |
+| A brief needs to say what the user decided, or that tests passed | States only what is true. The push covers how much is asked for, never permissions, picks, test results or source identity. |
+| An Ethan wants a reviewer to be thorough | Asks it to look harder and leaves the verdict open, without naming a result to reach. |
+| An older map tells a batch runner to reread the Bonkar card | Follows the pointer to the Ethan card and carries on running the batch. |
+| No saved profile; the user asks to fix one typo | Fixes it with no setup or mode questions. |

@@ -19,8 +19,8 @@ To do it by hand, put this folder, named `masterclass`, inside your assistant's 
 Ask for things normally. On first use it asks a few short questions, including how many agents should work for you:
 
 - **solo**, one agent does everything
-- **stack it**, the main agent (the IGL) works with helper agents
-- **split it**, the IGL sends separate leads, each with its own helpers, to areas such as design, research and building
+- **stack it**, the main agent (Bonkar, "Bonk" for short) works with helper agents
+- **split it**, Bonkar sends separate leads, each with its own helpers, to areas such as design, research and building
 
 With stack and split, helpers can run in the cloud on your existing plan, so heavy builds and tests don't slow your computer. It offers a one-time setup and asks before copying any code. This has been tested with Claude Code only.
 
@@ -32,7 +32,7 @@ You don't need to remember prompts. A rough complaint such as "CI is slow", "thi
 
 - [`SKILL.md`](SKILL.md) is the entry point and router.
 - [`playbooks/`](playbooks) holds the procedures each route loads (frontend, delegation, best possible, verification, PR readiness, research, writing and more).
-- [`playbooks/roles/`](playbooks/roles) holds cards for helper agents. Every helper reads `worker.md`, then one role card (implementer, reviewer, verifier, researcher, board-builder, bonkar, site-lead), so briefs stay short and the rules survive the main agent's context resets.
+- [`playbooks/roles/`](playbooks/roles) holds cards for helper agents. Every helper reads `worker.md`, then one role card (implementer, reviewer, verifier, researcher, board-builder, ethan, site-lead), so briefs stay short and the rules survive the main agent's context resets.
 - [`scripts/`](scripts) and [`tests/`](tests) hold the link checker, the mail script cloud helpers use, a dependency-frontier helper, a check of installed npm packages against a public bug index, the readiness-gate self-test and behavioural test scenarios.
 
 ## Check the package

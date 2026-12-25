@@ -1,6 +1,6 @@
 # Cloud helpers
 
-A **cloud helper** is a helper that runs in its own cloud session on the user's existing plan, so its installs, builds and tests do not load this computer. In stack and split, cloud is the default place for helpers once [setup](#set-up-once) is recorded in the profile. The lead (the IGL, a Bonkar or a site lead) stays on this computer and starts, answers and checks them. Each helper gets its own cloud machine, so heavy jobs do not share processors.
+A **cloud helper** is a helper that runs in its own cloud session on the user's existing plan, so its installs, builds and tests do not load this computer. In stack and split, cloud is the default place for helpers once [setup](#set-up-once) is recorded in the profile. The lead (Bonkar, an Ethan or a site lead) stays on this computer and starts, answers and checks them. Each helper gets its own cloud machine, so heavy jobs do not share processors.
 
 Everything passes through one private git repo, the **hub**. Code goes in on `code/<project>/<batch>`, work comes back on `work/<batch>/<name>`, and messages and states live on `mail/<batch>/<name>`. [`scripts/cloud_mail.sh`](../scripts/cloud_mail.sh) handles the mail; run it with no arguments for its commands.
 

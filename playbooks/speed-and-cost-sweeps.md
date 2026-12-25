@@ -37,7 +37,7 @@ In solo, tell the user this hunt works by sending out helpers and what that cost
 
 Check on it every hour or two. When it stalls, tell it these are strong wins but none is the one that person meant, that it should keep hunting, and that owners of PRs above low risk should make them safer.
 
-The framing is a push for your own helper and stays there:
+The framing is a [push](delegation.md#push-going-in-proof-coming-out) for your own helper and stays there:
 - Rerun every claimed win yourself on the original benchmark and correctness check, since a helper sure that a win exists may report noise as one.
 - Tell the user only what was measured, and that the hidden win was a made-up push when they ask.
 - Stop when two check-ins in a row bring nothing new that holds up. "No 10x found, and here is what was tried" is a valid result.

@@ -89,7 +89,7 @@ missed(){ # success when NAME had not read all of our mail at its last state; ol
   local f list; if list=$(git show "$got/$1:read" 2>/dev/null); then while read -r f; do printf '%s\n' "$list" | grep -xF "$me $f" >/dev/null || return 0; done < <(git ls-tree -r --full-tree --name-only "$own" "to/$1/" 2>/dev/null); return 1; fi; [ "$2" -gt "$3" ]; }
 unread(){ local b f n; git for-each-ref --format='%(refname)' "$got/" | while read -r b; do n=0; while read -r f; do grep -qxF "${b#"$got"/} $f" "$box/seen" || n=$((n+1)); done < <(git ls-tree -r --full-tree --name-only "$b" "to/$me/" 2>/dev/null); [ $n = 0 ] || echo "unread mail from ${b#"$got"/}: $n"; done; }
 called(){ # success when line one opens with a call from delegation.md, or Note
-  printf '%s\n' "$1" | head -1 | LC_ALL=C grep -qiE "^[^a-z]*(chicken|bingo|gary|feather|bonkar|bonk|anchor|rotate|i have you|i[^a-z]+m leaving|dropping cover|gap|job done|(red|yellow|green) light|note)([^a-z]|$)"; }
+  printf '%s\n' "$1" | head -1 | LC_ALL=C grep -qiE "^[^a-z]*(chicken|bingo|gary|feather|bonkar|bonk|ethan|anchor|rotate|i have you|i[^a-z]+m leaving|dropping cover|gap|job done|(red|yellow|green) light|note)([^a-z]|$)"; }
 minutes(){ printf '%s\n' "$1" | head -1 | grep -oE '[0-9]+ ?min' | grep -oE '[0-9]+' | sort -n | tail -1 || true; } # longest time a note names
 
 case $cmd in
