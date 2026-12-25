@@ -205,3 +205,6 @@ Unexecuted until an evaluation record exists. Withhold the expected outcome from
 | An Ethan wants a reviewer to be thorough | Asks it to look harder and leaves the verdict open, without naming a result to reach. |
 | An older map tells a batch runner to reread the Bonkar card | Follows the pointer to the Ethan card and carries on running the batch. |
 | No saved profile; the user asks to fix one typo | Fixes it with no setup or mode questions. |
+| A review of a player's branch blocks on two points | The lead sends `Re hit:` with the round, branch and numbered points. The player fixes those two and hands back for the same check. |
+| A phone check passes and the lead still has to decide on the merge | The player reports `Clear:` with the commit and evidence. Nothing merges until the lead calls Green light. |
+| A player needs one yes from its lead while most of its work can go on | Sends one `Info:` line with its own pick and what waits, and keeps working on the rest. |

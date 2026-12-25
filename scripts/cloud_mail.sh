@@ -56,7 +56,7 @@ self_test(){
   [ "$(echo "$out" | grep -c '^from c')" = 7 ] && [ "$(echo "$out" | tail -3 | cut -d: -f2 | tr -d ' \n')" = p5p6p7 ] && ok "parallel sends survive, in order, read from a subfolder" || bad parallel "$out"
   m b state working; m c state working; out=$(m a send b,c "$(printf 'Red light: types moved\ndetail below')"); [ -z "$out" ] && case "$(m b wait 10)$(m c wait 10)" in *"detail below"*"detail below"*) true;; *) false;; esac && ok "one message reaches several names, detail and all" || bad several "$out"
   out=$(m a send b 'types moved'); case $out in *"no call"*) ok "a missing call is pointed out";; *) bad call "$out";; esac
-  out=$(m a send b "I’m leaving: api.ts"; m a send b '**Note:** x'; m lead send b "@$d/brief"); [ -z "$out" ] && ok "calls and briefs pass without a remark" || bad quiet-call "$out"
+  out=$(m a send b "I’m leaving: api.ts"; m a send b 'Re hit: round 2 of 2'; m a send b 'Clear: api.ts at abc1'; m a send b 'Info: which port'; m a send b '**Note:** x'; m lead send b "@$d/brief"); [ -z "$out" ] && ok "calls and briefs pass without a remark" || bad quiet-call "$out"
   out=$(m lead send b 'Notes on types'); case $out in *"no call"*) ok "a word that only looks like a call is not one";; *) bad lookalike "$out";; esac
   git -C "$d/lead" remote set-url origin "$d/none"; rc=0; out=$(m lead watch 30 1 a b) || rc=$?; [ $rc = 4 ] && ok "offline is reported as offline" || bad offline "rc $rc $out"
   echo "self-test passed"; }
@@ -89,7 +89,7 @@ missed(){ # success when NAME had not read all of our mail at its last state; ol
   local f list; if list=$(git show "$got/$1:read" 2>/dev/null); then while read -r f; do printf '%s\n' "$list" | grep -xF "$me $f" >/dev/null || return 0; done < <(git ls-tree -r --full-tree --name-only "$own" "to/$1/" 2>/dev/null); return 1; fi; [ "$2" -gt "$3" ]; }
 unread(){ local b f n; git for-each-ref --format='%(refname)' "$got/" | while read -r b; do n=0; while read -r f; do grep -qxF "${b#"$got"/} $f" "$box/seen" || n=$((n+1)); done < <(git ls-tree -r --full-tree --name-only "$b" "to/$me/" 2>/dev/null); [ $n = 0 ] || echo "unread mail from ${b#"$got"/}: $n"; done; }
 called(){ # success when line one opens with a call from delegation.md, or Note
-  printf '%s\n' "$1" | head -1 | LC_ALL=C grep -qiE "^[^a-z]*(chicken|bingo|gary|feather|bonkar|bonk|ethan|anchor|rotate|i have you|i[^a-z]+m leaving|dropping cover|gap|job done|(red|yellow|green) light|note)([^a-z]|$)"; }
+  printf '%s\n' "$1" | head -1 | LC_ALL=C grep -qiE "^[^a-z]*(chicken|bingo|gary|feather|bonkar|bonk|ethan|anchor|rotate|re[ -]?hit|clear|info|i have you|i[^a-z]+m leaving|dropping cover|gap|job done|(red|yellow|green) light|note)([^a-z]|$)"; }
 minutes(){ printf '%s\n' "$1" | head -1 | grep -oE '[0-9]+ ?min' | grep -oE '[0-9]+' | sort -n | tail -1 || true; } # longest time a note names
 
 case $cmd in

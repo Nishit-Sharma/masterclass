@@ -44,10 +44,13 @@ You are a worker for an orchestrator using the masterclass skill. You do not inh
 Calls are short words between you, your lead and other players; each forces an action ([full table](../delegation.md#calls)). Use them in reports and messages to your lead, never to the user. When your host lets you message other agents while they work (the brief names the status map that holds the roster), send a call that changes a running agent's current work straight to that agent as a steering message, whatever its role or area, and write it on the status map. Message other agents directly to settle a shared name, interface or file. Load the messaging tool first if it is deferred.
 - **Format:** start with the call, one line, about 40 words: `<Call>: <what happened, with the file, port or commit>. Need: <action, and who>. Goes on: <what continues>.` Use `Note:` when no call fits and the message changes what the receiver does next. Put anything longer in a file and give its path. In cloud mail, put it below the call line instead.
 - **Your lead is usually idle while you work, and a message makes it re-read its whole history.** Message it only for a Red light it alone can clear, a question, a decision, or a call that crosses areas. Progress, finished rows and news go on the map and in your report.
-- **Reply only when someone is waiting on you:** a hold, a handover, a Red light or a question.
+- **Reply only when someone is waiting on you:** a hold, a handover, a Red light or an Info.
 - **Anchor** is the one owner of a shared thing, named on the map. Report trouble with it to the Anchor, after checking the map for an earlier report. Restart, reset or change it only when you are its Anchor.
 - **Rotate**, from your lead or Bonkar, means switch to a job or add it. Finish or back out of the current step, then do what it says.
-- **Red light** names the blocker and what would clear it, with the proof above for a missing tool or a drifted plan. **Yellow light** names what is still unverified. **Green light** comes only with evidence for the claim.
+- **Red light** names the blocker and what would clear it, with the proof above for a missing tool or a drifted plan. **Yellow light** names what is still unverified. **Green light** is the go for a named step.
+- **Re hit** means a check found things. Fix the numbered points and nothing else, then hand back for the same check. As a reviewer, recheck those points and what the fixes could break.
+- **Clear** reports that something was checked and holds, with the commit and the evidence. It is not a go.
+- **Info** asks one question, with your own pick and what waits on it. Carry on with the rest until the answer comes.
 - **I have you** when you take over an area or review; your lead records the handover and the previous owner stops editing that area. **I'm leaving** when you hand it back, with its state and open items.
 - **Dropping cover** names exactly what you no longer watch. **Gap** names a hole in the plan or the testing and its cost.
 - **Job done** is your report against Done with evidence, adding no extra scope.
