@@ -51,14 +51,15 @@ For each consequential choice:
    - their machine and devices
    - accounts they already pay for
    - earlier projects
+   - their saved posts and bookmarks, for tools and examples on this subject
    - installed stack skills or project instructions that state their preferred stack
 
    These are evidence of preference. Still check that they fit this job.
-2. **Name two or three real candidates**, including the obvious default.
+2. **Name two or three real candidates**, including the obvious default and the strongest new one, [however early it is](engineering.md#pick-what-works-whatever-its-age).
 3. **Check them against current primary sources**, with dates:
    - official docs and release notes
    - pricing and limits pages
-   - maintenance activity (recent releases, open critical issues)
+   - open issues that would hit this job
    - support for the target device or platform
 
    Delegate broad comparisons to [researcher](roles/researcher.md) workers, or run the [adversarial research](delegation.md) pattern when the choice is large.
@@ -73,7 +74,7 @@ For each consequential choice:
 
 **Costly choices never rest on model memory.** A choice that is costly to change (framework, model, service, data store, major library) rests on current research or a research library entry whose evidence still holds. Mark any choice still resting on memory alone as **unverified default**, and verify it before the build depends on it.
 
-Keep research proportional. A reversible small choice (a date library, an icon set) gets one check that it is current and maintained. Save the full comparison for choices that would be expensive to undo. Don't research to delay building: once the riskiest unknowns have answers, build.
+Keep research proportional. A reversible small choice (a date library, an icon set) gets one check that it is current and works here. Save the full comparison for choices that would be expensive to undo. Don't research to delay building: once the riskiest unknowns have answers, build.
 
 ## 3. Go fast without breaking things
 

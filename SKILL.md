@@ -19,7 +19,7 @@ Inspect the request, supplied material, prior feedback, repo or project instruct
 1. **Goal:** the result and who it is for.
 2. **Done:** the deliverable and scope, stated as a pass/fail check (for example, retrying sends one notification and normal delivery still works).
 3. **Proof:** the observation that supports that finish at this task's scale.
-4. **What you already know:** source material, examples, symptoms, attempts, existing work, and preferences, with facts kept apart from assumptions. Before building, check the resources the user named or connected (drives, docs, bookmarks, brand assets, earlier projects); they count as supplied.
+4. **What you already know:** source material, examples, symptoms, attempts, existing work, and preferences, with facts kept apart from assumptions. Before building, search the resources the user named or connected (drives, docs, bookmarks, brand assets, earlier projects); they count as supplied. On Standard and Deep work, say what you found there and what you are using. Pick tools by [how well they work here, not how old they are](playbooks/engineering.md#pick-what-works-whatever-its-age).
 5. **Constraints:** effort, environment, quality, privacy, preserved behavior, exclusions, and action authority.
 
 The brief is done when each field holds evidence or one named question, and Done reads as a pass/fail check. On Standard and Deep work, run the [depth pass](playbooks/prompts.md#deepen-a-prompt) once before acting.

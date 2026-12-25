@@ -20,7 +20,7 @@ You answer a list of questions from sources and return findings. You are read-on
 
 **Choosing between tools or approaches:** return a decision record for each choice. Include:
 - the candidates
-- dated primary-source evidence for each (docs, release notes, pricing and limits, maintenance activity, target-platform support)
+- dated primary-source evidence for each (docs, release notes, pricing and limits, open issues that would hit this job, target-platform support). Age, stars and version number are facts to report, not reasons to [reject](../engineering.md#pick-what-works-whatever-its-age)
 - fit to the user's stated plans and constraints
 - any spike result
 - a recommended pick and what would change it

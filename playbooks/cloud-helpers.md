@@ -14,7 +14,7 @@ Decide per helper, before the launch check.
 | Several heavy jobs at once, or this computer is over its [load limit](delegation.md#machine-capacity) | Work that needs a secret, a connector or another provider's model (a review by another model family) |
 | | A job of under about five minutes, where sending the code would take longer than the work |
 
-When one step needs this computer or a private file, name that step in the brief, run only that step here, and send the rest to the cloud.
+When one step needs this computer or a private file, name that step in the brief, run only that step here, and send the rest to the cloud. A cloud helper cannot reach the user's bookmarks, notes or drives. Search them here before you brief it, and put the finds it needs in the brief (the link, what to take from it, and what a picture shows, in words), never the whole archive.
 
 ### Label every helper
 
