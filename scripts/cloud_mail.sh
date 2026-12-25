@@ -14,6 +14,7 @@
 #        Minutes named in a state note ("full suite, about 40 min") lengthen STALE for that helper.
 #        Only mail from the NAMEs is printed, so two watchers in one batch do not take each other's.
 #        Mail you send to a finished helper reopens it: its old state stops counting until it sets a new one.
+#        After ask, blocked or failed, only mail newer than that state does.
 #   cloud_mail.sh REPO BATCH ME status              print every state, the age of each, and who has unread mail for ME
 #   cloud_mail.sh REPO BATCH ME about NAME SESSION TITLE
 #        record who a helper is, for a status page. Run it from the project. Writes about/NAME on your own branch, one
@@ -24,7 +25,7 @@
 # REPO is a clone of the shared repo. MAIL_POLL sets seconds between checks, MAIL_REMOTE the remote name.
 # Exit codes: 0 news, 3 timeout, 4 shared repo unreachable, 5 done refused, 8 push refused, 64 usage.
 set -euo pipefail
-usage(){ sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 64; }
+usage(){ sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'; exit 64; }
 
 self_test(){
   local d me out rc; me="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"; d=$(mktemp -d); trap "rm -rf '$d'" EXIT; export MAIL_POLL=1
@@ -62,6 +63,10 @@ self_test(){
   out=$(m a send b 'types moved'); case $out in *"no call"*) ok "a missing call is pointed out";; *) bad call "$out";; esac
   out=$(m a send b "I’m leaving: api.ts"; m a send b 'Re hit: round 2 of 2'; m a send b 'Clear: api.ts at abc1'; m a send b 'Info: which port'; m a send b '**Note:** x'; m lead send b "@$d/brief"); [ -z "$out" ] && ok "calls and briefs pass without a remark" || bad quiet-call "$out"
   out=$(m lead send b 'Notes on types'); case $out in *"no call"*) ok "a word that only looks like a call is not one";; *) bad lookalike "$out";; esac
+  for w in ask blocked failed; do m lead send "s$w" "@$d/brief"; sleep 1; m "a" send lead 'Info: x' >/dev/null; git clone -q -b main "$d/hub.git" "$d/s$w"; m "s$w" state $w stuck; out=$(m lead watch 3 60 "s$w") || true
+    case $out in *"s$w $w stuck"*) ok "$w is reported though older mail is unread";; *) bad "unread-$w" "$out";; esac; done
+  m lead send sask 'Info: use 8080'; rc=0; out=$(m lead watch 2 60 sask) || rc=$?; [ $rc = 3 ] && ok "an answered question is not reported again" || bad answered "$rc $out"
+  for n in '2 hours=120' 'about 1.5 h=90' '1 hour 30 min=90' '40min=40' '10 min, then 25 minutes=25' '30 minor fixes, 12 hits='; do [ "$(sed -n '/^minutes()/,/^}/p' "$me" | { cat; printf 'minutes "$1"\n'; } | bash -s -- "${n%=*}")" = "${n##*=}" ] || bad times "$n"; done; ok "hours and minutes in a note are read"
   git init -q "$d/my app"; git -C "$d/my app" commit -q --allow-empty -m x; git -C "$d/my app" worktree add -q "$d/tree-7" 2>/dev/null
   (cd "$d/tree-7" && T3CODE_THREAD_ID=th-1 "$me" "$d/lead" t lead about b cse_1 'Old name' && T3CODE_THREAD_ID=th-1 "$me" "$d/lead" t lead about b cse_2 "$(printf 'Fix: dates\nsession: fake')")
   out=$(git -C "$d/hub.git" show mail/t/lead:about/b); [ "$out" = "$(printf 'title: Fix: dates session: fake\nsession: cse_2\nproject: my app\nthread: th-1')" ] && ok "a record says who a helper is, and the last one counts" || bad about "$out"
@@ -100,7 +105,14 @@ missed(){ # success when NAME had not read all of our mail at its last state; ol
 unread(){ local b f n; git for-each-ref --format='%(refname)' "$got/" | while read -r b; do n=0; while read -r f; do grep -qxF "${b#"$got"/} $f" "$box/seen" || n=$((n+1)); done < <(git ls-tree -r --full-tree --name-only "$b" "to/$me/" 2>/dev/null); [ $n = 0 ] || echo "unread mail from ${b#"$got"/}: $n"; done; }
 called(){ # success when line one opens with a call from delegation.md, or Note
   printf '%s\n' "$1" | head -1 | LC_ALL=C grep -qiE "^[^a-z]*(chicken|bingo|gary|feather|bonkar|bonk|ethan|anchor|rotate|re[ -]?hit|clear|info|i have you|i[^a-z]+m leaving|dropping cover|gap|job done|(red|yellow|green) light|note)([^a-z]|$)"; }
-minutes(){ printf '%s\n' "$1" | head -1 | grep -oE '[0-9]+ ?min' | grep -oE '[0-9]+' | sort -n | tail -1 || true; } # longest time a note names
+minutes(){ # longest time a note names on line one, in minutes; "1 hour 30 min" counts as 90
+  printf '%s\n' "$1" | head -1 | awk '{ s=tolower($0) " "; best=0; hour=0
+    while (match(s, /[0-9]+(\.[0-9]+)?[ -]?(hours?|hrs?|h|minutes?|mins?)[^a-z]/)) {
+      gap=substr(s, 1, RSTART-1); hit=substr(s, RSTART, RLENGTH); s=substr(s, RSTART+RLENGTH); n=hit+0
+      if (hit ~ /[0-9][ -]?h/) { n=n*60; hour=n } else { if (hour && gap ~ /^( |and)*$/) n+=hour; hour=0 }
+      if (n>best) best=n }
+    if (best) printf "%d\n", best }'
+}
 
 case $cmd in
   send) [ $# = 2 ] || usage; t=$2; case $t in @*) t=$(cat "${t#@}");; esac
@@ -121,7 +133,7 @@ thread: $T3CODE_THREAD_ID}";;
     while :; do pull; mail && exit 0; [ $SECONDS -ge $end ] && { echo TIMEOUT; exit 3; }; sleep "${MAIL_POLL:-5}"; done;;
   watch) [ $# -ge 3 ] || usage; end=$((SECONDS+$1)) stale=$2 start=$(date +%s) settle=; shift 2
     while :; do pull; hit=0 left= fresh=; mail "$@" && hit=1
-      for h in "$@"; do s=$(state_of "$h"); if [ -n "$s" ]; then t=${s%% *} w=${s#* }; else t=$start w='never started'; fi; k=; l=$(git log -1 --format=%ct "$own" -- ":(top)to/$h/" 2>/dev/null || true); l=${l:-0}; ! missed "$h" "$l" "$t" || { [ "$l" -le "$t" ] || t=$l; w="no new state since your mail"; }
+      for h in "$@"; do s=$(state_of "$h"); if [ -n "$s" ]; then t=${s%% *} w=${s#* }; else t=$start w='never started'; fi; k=; l=$(git log -1 --format=%ct "$own" -- ":(top)to/$h/" 2>/dev/null || true); l=${l:-0}; case $w in done*) ! missed "$h" "$l" "$t" || { [ "$l" -le "$t" ] || t=$l; w="no new state since your mail"; };; *) [ "$l" -le "$t" ] || { t=$l; w="no new state since your mail"; };; esac
         lim=$stale; m=$(minutes "$w"); [ -z "$m" ] || [ "$m" -gt 240 ] || [ $((m*60+600)) -le "$lim" ] || lim=$((m*60+600))
         case $w in done*) grep -qxF "$h done $t" "$box/told" || fresh="$fresh $h"; continue;; ask*|blocked*|failed*) k="$h $w"; id="$h ${s%% *} ${w%%[!a-z]*}";;
           *) [ $(( $(date +%s)-t )) -gt "$lim" ] && { k="$h quiet since: $w"; id="$h quiet $t $(( ($(date +%s)-t)/(lim+1) ))"; };; esac
