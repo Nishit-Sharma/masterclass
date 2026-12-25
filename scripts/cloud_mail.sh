@@ -19,13 +19,15 @@
 #   cloud_mail.sh REPO BATCH ME about NAME SESSION TITLE
 #        record who a helper is, for a status page. Run it from the project. Writes about/NAME on your own branch, one
 #        "word: value" per line: title, session, project (its main folder), and thread when the host names one.
-#        Run it again to replace the record.
+#        Run it again to replace the record. A leading [cloud] or [local: ...] and a leading "NAME:" are dropped.
+#   cloud_mail.sh REPO BATCH ME about batch TITLE
+#        the plain title of the whole batch. Writes the file "batch" on your own branch: title, project, thread.
 #   cloud_mail.sh --self-test
 #
 # REPO is a clone of the shared repo. MAIL_POLL sets seconds between checks, MAIL_REMOTE the remote name.
 # Exit codes: 0 news, 3 timeout, 4 shared repo unreachable, 5 done refused, 8 push refused, 64 usage.
 set -euo pipefail
-usage(){ sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'; exit 64; }
+usage(){ sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'; exit 64; }
 
 self_test(){
   local d me out rc; me="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"; d=$(mktemp -d); trap "rm -rf '$d'" EXIT; export MAIL_POLL=1
@@ -61,6 +63,7 @@ self_test(){
   [ "$(echo "$out" | grep -c '^from c')" = 7 ] && [ "$(echo "$out" | tail -3 | cut -d: -f2 | tr -d ' \n')" = p5p6p7 ] && ok "parallel sends survive, in order, read from a subfolder" || bad parallel "$out"
   m b state working; m c state working; out=$(m a send b,c "$(printf 'Red light: types moved\ndetail below')"); [ -z "$out" ] && case "$(m b wait 10)$(m c wait 10)" in *"detail below"*"detail below"*) true;; *) false;; esac && ok "one message reaches several names, detail and all" || bad several "$out"
   out=$(m a send b 'types moved'); case $out in *"no call"*) ok "a missing call is pointed out";; *) bad call "$out";; esac
+  m lead about batch 'Self test'
   out=$(m a send b "I’m leaving: api.ts"; m a send b 'Re hit: round 2 of 2'; m a send b 'Clear: api.ts at abc1'; m a send b 'Info: which port'; m a send b '**Note:** x'; m lead send b "@$d/brief"); [ -z "$out" ] && ok "calls and briefs pass without a remark" || bad quiet-call "$out"
   out=$(m lead send b 'Notes on types'); case $out in *"no call"*) ok "a word that only looks like a call is not one";; *) bad lookalike "$out";; esac
   for w in ask blocked failed; do m lead send "s$w" "@$d/brief"; sleep 1; m "a" send lead 'Info: x' >/dev/null; git clone -q -b main "$d/hub.git" "$d/s$w"; m "s$w" state $w stuck; out=$(m lead watch 3 60 "s$w") || true
@@ -71,6 +74,12 @@ self_test(){
   (cd "$d/tree-7" && T3CODE_THREAD_ID=th-1 "$me" "$d/lead" t lead about b cse_1 'Old name' && T3CODE_THREAD_ID=th-1 "$me" "$d/lead" t lead about b cse_2 "$(printf 'Fix: dates\nsession: fake')")
   out=$(git -C "$d/hub.git" show mail/t/lead:about/b); [ "$out" = "$(printf 'title: Fix: dates session: fake\nsession: cse_2\nproject: my app\nthread: th-1')" ] && ok "a record says who a helper is, and the last one counts" || bad about "$out"
   (cd "$d" && env -u T3CODE_THREAD_ID "$me" "$d/lead" t lead about c cse_3 'No project'); out=$(git -C "$d/hub.git" show mail/t/lead:about/c); [ "$out" = "$(printf 'title: No project\nsession: cse_3')" ] && ok "unknown project and thread are left out" || bad about-bare "$out"
+  (cd "$d/tree-7" && T3CODE_THREAD_ID=th-1 "$me" "$d/lead" t lead about batch '[cloud] Mail review'); out=$(git -C "$d/hub.git" show mail/t/lead:batch); [ "$out" = "$(printf 'title: Mail review\nproject: my app\nthread: th-1')" ] && ok "a batch has its own title" || bad about-batch "$out"
+  m lead about n1 cse_5 '[local: needs the app] n1: Check sign-in'; out=$(git -C "$d/hub.git" show mail/t/lead:about/n1 | head -1); [ "$out" = 'title: Check sign-in' ] && ok "labels and codes are dropped from a title" || bad about-plain "$out"
+  rc=0; m lead about n1 cse_5 '[cloud] ' 2>/dev/null >&2 || rc=$?; [ $rc = 64 ] && ok "an empty title is refused" || bad about-empty "$rc"
+  out=$(m lead watch 1 60 n1 n2 2>&1) || true; case $out in *"NO TITLE YET: n2."*) ok "a helper without a title is pointed out";; *) bad untitled "$out";; esac
+  out=$(m lead watch 1 60 n1 n2 2>&1) || true; case $out in *"NO TITLE"*) bad untitled-twice "$out";; *) ok "and only once";; esac
+  out=$("$me" "$d/lead" t2 lead send n1 "@$d/brief"; "$me" "$d/lead" t2 lead about batch 'Second'; "$me" "$d/lead" t2 lead send n1 "@$d/brief"); [ "$(printf '%s\n' "$out" | grep -c 'NO BATCH TITLE')" = 1 ] && ok "a batch without a title is pointed out" || bad untitled-batch "$out"
   rc=0; m lead about ../state cse_4 x 2>/dev/null >&2 || rc=$?; [ $rc = 64 ] && ok "a name that is a path is refused" || bad about-path "$rc"
   git -C "$d/lead" remote set-url origin "$d/none"; rc=0; out=$(m lead watch 30 1 a b) || rc=$?; [ $rc = 4 ] && ok "offline is reported as offline" || bad offline "rc $rc $out"
   echo "self-test passed"; }
@@ -120,18 +129,22 @@ case $cmd in
     for h in $names; do git fetch -q "$remote" "+refs/heads/mail/$batch/$h:$got/$h" 2>/dev/null || true; s=$(state_of "$h"); case ${s#* } in done*) ended="$ended $h";; esac; pairs+=("to/$h/" "$t"); done
     put "${pairs[@]}"
     for h in $ended; do echo "$h HAS FINISHED and may not see this. Its lead has to wake it (cloud-helpers.md, Waking a helper) or start a fresh one."; done
+    [ -z "$brief" ] || git cat-file -e "$own:batch" 2>/dev/null || echo "NO BATCH TITLE YET. Name it from the project, so a status page can show it: cloud_mail.sh $PWD $batch $me about batch '<plain title>'"
     [ -n "$brief" ] || called "$t" || echo "SENT, but line one has no call. Start the next one with a call such as Red light: or I have you:, or Note: when none fits, and put detail below that line.";;
   state) case ${1:-} in working|ask|blocked|failed|done) w=$1; shift; t=$*; case $t in @*) t=$(cat "${t#@}");; esac
       if [ "$w" = done ]; then pull; if mail; then echo "NOT SET TO DONE: handle the mail above, then set the state again." >&2; exit 5; fi; fi; put state "$(date -u +%s) $w${t:+ $t}" read "$(cat "$box/seen")";; *) usage;; esac;;
-  about) [ $# = 3 ] || usage; case $1$2 in *[!A-Za-z0-9._-]*) usage;; esac; t=$(printf '%s' "$3" | tr -s '\n\r\t' '   ')
-    put "about/$1" "title: $t
-session: $2${project:+
+  about) case $#$1 in 2batch) at=batch s=;; 3*) at=about/$1 s=$2;; *) usage;; esac; case $1$s in *[!A-Za-z0-9._-]*) usage;; esac
+    t=$(printf '%s' "${!#}" | tr -s '\n\r\t' '   ' | sed -E 's/^ *\[(cloud|local)[^]]*\] *//'); t=${t#"$1: "}; [ -n "${t// /}" ] || usage
+    put "$at" "title: $t${s:+
+session: $s}${project:+
 project: $project}${T3CODE_THREAD_ID:+
 thread: $T3CODE_THREAD_ID}";;
   status) pull; now=$(date +%s); git for-each-ref --format='%(refname)' "$got/" | while read -r b; do n=${b#"$got"/}; s=$(state_of "$n"); [ -z "$s" ] || echo "$n ${s#* } ($(( now-${s%% *} ))s ago)"; done; unread;;
   wait) [ $# = 1 ] || usage; end=$((SECONDS+$1))
     while :; do pull; mail && exit 0; [ $SECONDS -ge $end ] && { echo TIMEOUT; exit 3; }; sleep "${MAIL_POLL:-5}"; done;;
   watch) [ $# -ge 3 ] || usage; end=$((SECONDS+$1)) stale=$2 start=$(date +%s) settle=; shift 2
+    n=; for h in "$@"; do git cat-file -e "$own:about/$h" 2>/dev/null || grep -qxF "$h untitled" "$box/told" || { n="$n $h"; echo "$h untitled" >>"$box/told"; }; done
+    [ -z "$n" ] || echo "NO TITLE YET:$n. Give each one from the project: cloud_mail.sh $PWD $batch $me about <name> <session ID> '<plain title>'" >&2
     while :; do pull; hit=0 left= fresh=; mail "$@" && hit=1
       for h in "$@"; do s=$(state_of "$h"); if [ -n "$s" ]; then t=${s%% *} w=${s#* }; else t=$start w='never started'; fi; k=; l=$(git log -1 --format=%ct "$own" -- ":(top)to/$h/" 2>/dev/null || true); l=${l:-0}; case $w in done*) ! missed "$h" "$l" "$t" || { [ "$l" -le "$t" ] || t=$l; w="no new state since your mail"; };; *) [ "$l" -le "$t" ] || { t=$l; w="no new state since your mail"; };; esac
         lim=$stale; m=$(minutes "$w"); [ -z "$m" ] || [ "$m" -gt 240 ] || [ $((m*60+600)) -le "$lim" ] || lim=$((m*60+600))
