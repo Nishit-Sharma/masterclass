@@ -64,7 +64,7 @@ Use the hub clone named in the profile, a batch name no earlier batch used, and 
    - permission for small fixes in a file whose owner has finished, when that saves another round
    - the roster pasted in (names, areas, owned paths), since a cloud helper cannot open the status map. They message each other by name through the mail script
 2. Send it as the helper's first mail: `cloud_mail.sh <hub clone> <batch> lead send <name> @<absolute path of the brief>`.
-3. Run the saved cloud task once per helper with the text `batch=<batch> name=<name>`, in the order [start limits](#start-limits) gives. The same task can run many helpers at once. Write each returned session ID on the status map, in a row that starts with `[cloud]`.
+3. Run the saved cloud task once per helper with the text `batch=<batch> name=<name>`, in the order [start limits](#start-limits) gives. The same task can run many helpers at once. Write each returned session ID on the status map, in a row that starts with `[cloud]`, then run `cloud_mail.sh <hub clone> <batch> lead about <name> <session ID> '<plain title>'` from the project, so a status page can show who the helper is. Every session has the same name on the provider's own site, so this record is the only place that tells them apart.
 4. Start one watcher for the whole batch as a background command, then end your turn: `cloud_mail.sh <hub clone> <batch> lead watch 7000 1500 <name> <name>`. Give the background command a longer time limit than the watch. Its exit wakes you. Nothing polls and waiting costs no tokens.
 
 ### Start limits

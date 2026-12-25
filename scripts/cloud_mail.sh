@@ -15,12 +15,16 @@
 #        Only mail from the NAMEs is printed, so two watchers in one batch do not take each other's.
 #        Mail you send to a finished helper reopens it: its old state stops counting until it sets a new one.
 #   cloud_mail.sh REPO BATCH ME status              print every state, the age of each, and who has unread mail for ME
+#   cloud_mail.sh REPO BATCH ME about NAME SESSION TITLE
+#        record who a helper is, for a status page. Run it from the project. Writes about/NAME on your own branch, one
+#        "word: value" per line: title, session, project (its main folder), and thread when the host names one.
+#        Run it again to replace the record.
 #   cloud_mail.sh --self-test
 #
 # REPO is a clone of the shared repo. MAIL_POLL sets seconds between checks, MAIL_REMOTE the remote name.
 # Exit codes: 0 news, 3 timeout, 4 shared repo unreachable, 5 done refused, 8 push refused, 64 usage.
 set -euo pipefail
-usage(){ sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'; exit 64; }
+usage(){ sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 64; }
 
 self_test(){
   local d me out rc; me="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"; d=$(mktemp -d); trap "rm -rf '$d'" EXIT; export MAIL_POLL=1
@@ -58,12 +62,18 @@ self_test(){
   out=$(m a send b 'types moved'); case $out in *"no call"*) ok "a missing call is pointed out";; *) bad call "$out";; esac
   out=$(m a send b "I’m leaving: api.ts"; m a send b 'Re hit: round 2 of 2'; m a send b 'Clear: api.ts at abc1'; m a send b 'Info: which port'; m a send b '**Note:** x'; m lead send b "@$d/brief"); [ -z "$out" ] && ok "calls and briefs pass without a remark" || bad quiet-call "$out"
   out=$(m lead send b 'Notes on types'); case $out in *"no call"*) ok "a word that only looks like a call is not one";; *) bad lookalike "$out";; esac
+  git init -q "$d/my app"; git -C "$d/my app" commit -q --allow-empty -m x; git -C "$d/my app" worktree add -q "$d/tree-7" 2>/dev/null
+  (cd "$d/tree-7" && T3CODE_THREAD_ID=th-1 "$me" "$d/lead" t lead about b cse_1 'Old name' && T3CODE_THREAD_ID=th-1 "$me" "$d/lead" t lead about b cse_2 "$(printf 'Fix: dates\nsession: fake')")
+  out=$(git -C "$d/hub.git" show mail/t/lead:about/b); [ "$out" = "$(printf 'title: Fix: dates session: fake\nsession: cse_2\nproject: my app\nthread: th-1')" ] && ok "a record says who a helper is, and the last one counts" || bad about "$out"
+  (cd "$d" && env -u T3CODE_THREAD_ID "$me" "$d/lead" t lead about c cse_3 'No project'); out=$(git -C "$d/hub.git" show mail/t/lead:about/c); [ "$out" = "$(printf 'title: No project\nsession: cse_3')" ] && ok "unknown project and thread are left out" || bad about-bare "$out"
+  rc=0; m lead about ../state cse_4 x 2>/dev/null >&2 || rc=$?; [ $rc = 64 ] && ok "a name that is a path is refused" || bad about-path "$rc"
   git -C "$d/lead" remote set-url origin "$d/none"; rc=0; out=$(m lead watch 30 1 a b) || rc=$?; [ $rc = 4 ] && ok "offline is reported as offline" || bad offline "rc $rc $out"
   echo "self-test passed"; }
 
 [ "${1:-}" = --self-test ] && { self_test; exit 0; }
 [ $# -ge 4 ] || usage
-repo=$1 batch=$2 me=$3 cmd=$4; shift 4; cd "$repo"
+repo=$1 batch=$2 me=$3 cmd=$4; shift 4
+project=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true); project=${project%/.git} project=${project##*/}; cd "$repo"
 remote=${MAIL_REMOTE:-origin}; box="$(git rev-parse --absolute-git-dir)/cloud-mail/$batch/$me"; mkdir -p "$box"; touch "$box/seen" "$box/told"
 got=refs/cloud-mail/$batch own=refs/cloud-mail-own/$batch/$me fails=0
 export GIT_TERMINAL_PROMPT=0 GIT_HTTP_LOW_SPEED_LIMIT=1 GIT_HTTP_LOW_SPEED_TIME=30
@@ -101,6 +111,11 @@ case $cmd in
     [ -n "$brief" ] || called "$t" || echo "SENT, but line one has no call. Start the next one with a call such as Red light: or I have you:, or Note: when none fits, and put detail below that line.";;
   state) case ${1:-} in working|ask|blocked|failed|done) w=$1; shift; t=$*; case $t in @*) t=$(cat "${t#@}");; esac
       if [ "$w" = done ]; then pull; if mail; then echo "NOT SET TO DONE: handle the mail above, then set the state again." >&2; exit 5; fi; fi; put state "$(date -u +%s) $w${t:+ $t}" read "$(cat "$box/seen")";; *) usage;; esac;;
+  about) [ $# = 3 ] || usage; case $1$2 in *[!A-Za-z0-9._-]*) usage;; esac; t=$(printf '%s' "$3" | tr -s '\n\r\t' '   ')
+    put "about/$1" "title: $t
+session: $2${project:+
+project: $project}${T3CODE_THREAD_ID:+
+thread: $T3CODE_THREAD_ID}";;
   status) pull; now=$(date +%s); git for-each-ref --format='%(refname)' "$got/" | while read -r b; do n=${b#"$got"/}; s=$(state_of "$n"); [ -z "$s" ] || echo "$n ${s#* } ($(( now-${s%% *} ))s ago)"; done; unread;;
   wait) [ $# = 1 ] || usage; end=$((SECONDS+$1))
     while :; do pull; mail && exit 0; [ $SECONDS -ge $end ] && { echo TIMEOUT; exit 3; }; sleep "${MAIL_POLL:-5}"; done;;
