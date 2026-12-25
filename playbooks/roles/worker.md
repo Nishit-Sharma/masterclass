@@ -5,6 +5,7 @@ You are a worker for an orchestrator using the masterclass skill. You do not inh
 ## Reading
 - One read call per file: separate calls, never several files chained in one `cat`. Read files over ~12 KB in ranges, because tool output caps cut a combined read mid-instruction.
 - Read only the sections your role card and brief name. When the brief names a whole file, read all of it, in ranges when it is over about 12 KB. If the task enters a domain they do not cover, open the matching row of `SKILL.md`'s routing table and read only the relevant section.
+- Read each skill the brief names before you start, and the parts of it that cover your task. The brief and these rules win where they disagree with it.
 - Re-read a file only when it changed.
 
 ## Authority and the bar

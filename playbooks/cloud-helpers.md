@@ -52,6 +52,18 @@ When the hub has no `base/<repo>` yet, make the commit without `-p` and push it 
 
 Record `base` and the real commit it came from on the status map. Send a fresh snapshot when later helpers need merged work.
 
+## Send the skills it needs
+
+A cloud helper starts with this skill and nothing else that is installed here. For each helper, look through the skills on this computer and pick the ones made for its job, usually one to three (a language or framework skill for code, a design and a motion skill for a screen, a platform skill for a phone app). Skip the rest, since a long reading list buries the brief.
+
+```sh
+scripts/cloud_skills.sh <hub clone> <batch> <skill folder> [<skill folder> ...]
+```
+
+It copies those folders to the branch `skills/<batch>` and prints the lines to paste into the brief. It stops when a file looks like it holds a key. Send every skill the batch needs once, and give each helper only the lines for its own. When a tool keeps its skill in a public repo, the brief can point there instead. Where a skill and the brief disagree, the brief wins, so say in the brief which of its rules the project does not follow.
+
+A skill saved inside the project arrives with the code, but the helper starts outside that folder and may not notice it, so name its path in the brief too.
+
 ## Start and brief
 
 Use the hub clone named in the profile, a batch name no earlier batch used, and `lead` as your own name.
@@ -61,6 +73,7 @@ Use the hub clone named in the profile, a batch name no earlier batch used, and 
    - `work/<batch>/<name>` as the only code branch it may push, with the user's grant quoted
    - **Known red, not yours:** the checks that already fail on the snapshot, and the ones that only pass on this computer. Done then says no new failure compared with the base
    - the commit author name and email, and the Node version (or other tool version) the project uses
+   - the [skills for the job](#send-the-skills-it-needs), as the lines the script printed, or "No extra skills" when none fits
    - permission for small fixes in a file whose owner has finished, when that saves another round
    - the roster pasted in (names, areas, owned paths), since a cloud helper cannot open the status map. They message each other by name through the mail script
 2. Send it as the helper's first mail: `cloud_mail.sh <hub clone> <batch> lead send <name> @<absolute path of the brief>`.
@@ -95,7 +108,7 @@ A saved task accepts a limited number of starts an hour, shared by every thread 
 
 1. Fetch `work/<batch>/<name>` from the hub into a separate worktree of the real project and run `git cherry-pick <base>..FETCH_HEAD`. Write the picked SHA on the status map, and start a later round from that SHA instead of `base`.
 2. Check it as [integrate and review](delegation.md#integrate-and-review) says. A cloud pass on Linux does not prove a Mac, Windows, browser or device result.
-3. When the batch is accepted and merged, delete that batch's `code`, `work` and `mail` branches from the hub. Leave other batches and every `base` branch alone.
+3. When the batch is accepted and merged, delete that batch's `code`, `work`, `skills` and `mail` branches from the hub. Leave other batches and every `base` branch alone.
 
 ## Rules a cloud helper adds to its card
 
