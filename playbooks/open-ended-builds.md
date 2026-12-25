@@ -51,11 +51,11 @@ For each consequential choice:
    - their machine and devices
    - accounts they already pay for
    - earlier projects
-   - their saved posts and bookmarks, for tools and examples on this subject
+   - their [new tools list](checkpoints.md#where-durable-facts-live) and recent saved posts, read newest first
    - installed stack skills or project instructions that state their preferred stack
 
    These are evidence of preference. Still check that they fit this job.
-2. **Name two or three real candidates**, including the obvious default and the strongest new one, [however early it is](engineering.md#pick-what-works-whatever-its-age).
+2. **Name two or three real candidates**, led by the strongest recent one, [however early it is](engineering.md#pick-what-works-whatever-its-age), with the obvious default as the fallback.
 3. **Check them against current primary sources**, with dates:
    - official docs and release notes
    - pricing and limits pages
