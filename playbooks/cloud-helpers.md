@@ -12,9 +12,20 @@ Decide per helper, before the launch check.
 |---|---|
 | Building, refactoring, tests, type checks, web research, reviewing a diff, writing | Anything that needs this computer: its apps and windows, simulators, a Mac or Windows build, a local database, private files, saved logins, a running dev server |
 | Several heavy jobs at once, or this computer is over its [load limit](delegation.md#machine-capacity) | Work that needs a secret, a connector or another provider's model (a review by another model family) |
-| | A short job that finishes sooner than sending the code would |
+| | A job of under about five minutes, where sending the code would take longer than the work |
 
 When one step needs this computer or a private file, name that step in the brief, run only that step here, and send the rest to the cloud.
+
+### Label every helper
+
+Start the title of each helper with where it runs, and write the same label in its row on the status map:
+
+- `[cloud] Fix export dates`
+- `[local: needs the simulator] Check the sign-in screen`
+
+A local label needs a reason from the right side of the table, from the exceptions below, or from the profile. If you cannot name one, start the helper in the cloud. "Faster to start here" and "already running local ones" are not reasons. The user can read the labels, and so can you: before each batch, look at the last few, and when they are local without a real reason, go back to the cloud. An Ethan or a site lead runs here because it starts the others, so its label is `[local: runs the batch]`. Let a helper that is already running here without a reason finish, mark its map row `[local: no reason]`, and send its follow-up work to the cloud. Where the host shows no title, the map row is enough. Keep the label out of `<name>`, which is used in branches and mail.
+
+### When to run locally instead
 
 Run locally, and say so in one plain line, when setup is missing (offer it in the same message), the host has no tool that starts cloud sessions, or the profile lists the project as local only. A refused start covers that one start, so handle it as [start limits](#start-limits) says and keep using the cloud. A locally run helper follows the usual capacity rules. Cloud helpers do not count toward the local worker cap.
 
@@ -51,7 +62,7 @@ Use the hub clone named in the profile, a batch name no earlier batch used, and 
    - permission for small fixes in a file whose owner has finished, when that saves another round
    - the roster pasted in (names, areas, owned paths), since a cloud helper cannot open the status map. They message each other by name through the mail script
 2. Send it as the helper's first mail: `cloud_mail.sh <hub clone> <batch> lead send <name> @<absolute path of the brief>`.
-3. Run the saved cloud task once per helper with the text `batch=<batch> name=<name>`, in the order [start limits](#start-limits) gives. The same task can run many helpers at once. Write each returned session ID on the status map.
+3. Run the saved cloud task once per helper with the text `batch=<batch> name=<name>`, in the order [start limits](#start-limits) gives. The same task can run many helpers at once. Write each returned session ID on the status map, in a row that starts with `[cloud]`.
 4. Start one watcher for the whole batch as a background command, then end your turn: `cloud_mail.sh <hub clone> <batch> lead watch 7000 1500 <name> <name>`. Give the background command a longer time limit than the watch. Its exit wakes you. Nothing polls and waiting costs no tokens.
 
 ### Start limits
