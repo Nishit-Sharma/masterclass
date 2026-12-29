@@ -27,3 +27,13 @@ If the target runtime cannot be made fresh or reached, stop that acceptance gate
 Exit evidence can be compact: `source identity → launch/build mode → process/device → URL/surface → observed marker → readiness/behavior result`, with log/capture pointers and limitations. On a later source/configuration edit, revisit affected links before reusing the old capture.
 
 This procedure does not authorize live-process injection, production restarts, installation, or changes to another task's resources.
+
+## Claude Code auto mode: a rule is ignored or expected work is blocked
+
+Checked against the official [auto mode configuration](https://code.claude.com/docs/en/auto-mode-config) and [permission modes](https://code.claude.com/docs/en/permission-modes) pages on 2026-12-29. Recheck them when behaviour differs. Changing these settings needs the user's yes.
+
+- **Put `autoMode` in the user's own settings** (`.claude/settings.json` in the home folder), managed settings or the `--settings` flag. An `autoMode` block in the project's `.claude/settings.json` or `.claude/settings.local.json` is ignored.
+- **Include `"$defaults"` in every `autoMode` list you set** (`environment`, `allow`, `soft_deny`, `hard_deny`). A list without it replaces the built-in entries.
+- **Protect project files with `permissions.deny`.** Most file edits in the working directory are approved before the classifier's rules are read, so an `autoMode` rule may never see them. `permissions.deny` applies first and also works from project settings.
+- **Turn a lasting limit into a rule.** One stated in chat can be lost when the history is summarised, so use `permissions.ask` or `permissions.deny`. Shell rules match the command as written: `Bash(git push *)` misses `git -C <dir> push`, which needs a PreToolUse hook.
+- **Debug from the effective state.** `claude auto-mode config` prints the rules in force and `claude auto-mode defaults` the built-in ones. In the terminal, `/permissions` lists recent blocks. Add a trusted destination to `environment`, and a routine action to `allow`.

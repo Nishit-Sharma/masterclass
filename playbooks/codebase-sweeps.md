@@ -12,7 +12,7 @@ The rules here apply to every sweep. The sweeps live in three files: this one fo
 | every change breaks something else, the same fix is needed in many places, the same kind of bug keeps coming back | [Untangle](#untangle) |
 | messy or AI-written junk code | [Slop audit](#slop-audit) |
 | slow, flaky or pointless tests | [Test purge](#test-purge) |
-| "find bugs in this", money, orders or data went wrong once and nobody knows why | [Bug hunt](#bug-hunt) |
+| "find bugs in this", something was charged, sent or saved twice, money, orders or data went wrong once and nobody knows why | [Bug hunt](#bug-hunt) |
 | too many open issues or PRs | [Backlog clear-out](#backlog-clear-out) |
 | agents struggle in this repo, AGENTS.md or CLAUDE.md is a mess or ignored, tokens or plan limits run out fast | [Agent-ready repo](#agent-ready-repo) |
 | agents keep making the same mistake, "I keep telling them the same thing" | [Mistakes into evals](#mistakes-into-evals) |
@@ -32,6 +32,7 @@ The rules here apply to every sweep. The sweeps live in three files: this one fo
 
 - **Asked for:** start it. The ask covers the audit and one PR per win. State the target and what will wait for the user in one short message, then begin. A sweep that shows a list first says so in its own steps.
 - **Noticed:** when other work shows one of these signs with a number behind it (CI took 14 minutes, a third of the test failures were false), finish the work, then offer the sweep in one line. Offer each sweep once per project.
+- **No sweep fits, or the user asks what else to improve:** read the two or three nearest sweeps for their shape (real history, a number first, someone who tries to kill each idea, one PR per win, a stop rule). Write up to five new ones in that shape for this project's weakest areas, each backed by evidence from the project. Show them in one line each and run the one the user picks.
 - **"Clean up everything" or "use up my spare limits":** go in this order, since the early ones make the later ones cheaper: lighter work, faster tools, test purge, faster CI, slop audit, untangle, bug hunt, speed sprint, screen shake-out, cost and waiting, backlog clear-out, agent-ready repo, mistakes into evals. Finish one before starting the next. When one waits for the user, save its question and go on to the next. End by the plan's reset time when the user is using up spare limits.
 
 ## Rules for every sweep
@@ -114,6 +115,14 @@ Tag `TEST PURGE`, in one PR.
 
 Tag `BUG HUNT`. Finds bugs that normal tests miss: two things at the same time, a retry after a lost answer, a crash halfway, a clock that moves, a number at its limit. The user's own code comes first, their packages second. A question ("any bugs in the payments?") ends at the report with the fixes offered. An ask to find and fix goes through every step.
 
+**Fire every write twice.** Do this first when the app has write endpoints, webhooks or jobs. It is mechanical, so it covers all of them and the 5-place limit below does not apply.
+- Build the list from the code, and make the test fail when a write on it has no case.
+- For each one, take from the product what a repeat should do, since two identical notes can be right and two identical charges are not.
+- On test data, hold two identical calls at one barrier and release them together, then send one again after the first finishes. Compare saved records and outside effects (emails, charges), not only the replies.
+- Anything that duplicates or breaks goes through steps 6 and 7. Report what the test caught.
+
+**Then hunt in depth:**
+
 1. **Pick at most 5 places** by harm times doubt. Harm: money, sign-in, lost or mixed-up data, messages sent twice. Doubt: two writers, retries, queues, sync, uploads, dates, many conditions, or a past bug fix in the same file. Tell the user each place in one line, with what they would lose if it breaks.
 2. **Take each rule from a source**, and note it: the docs, a test, a code comment, the provider's own guide, or the owner. Write it as one plain sentence, such as "one paid checkout makes one order". Never make a rule up. When nothing settles it, ask the user one plain question and work on another place meanwhile.
 3. **Model the real code.** Follow [model checking](state-and-boundaries.md#model-check-risky-state-logic-by-default). Import the project's own functions, since a copy only tests the copy. Make each stretch of work between two waits its own step. Let the model repeat a message, lose an answer, crash between steps, run on two devices and move the clock, wherever that can really happen. Include every limit in the code with the values on both sides. For a function with no waiting, try many generated inputs. With no checker available, write tests that force each order of steps, and say so in the report.
@@ -177,7 +186,7 @@ Look first and change nothing until the user picks. No PRs here.
 1. **Record** free disk space, memory in use and the busiest processes. List processes by name, not with their full commands, because commands can hold keys.
 2. **The biggest things on disk:** when space is short, list the largest files and folders first, with what made them and when they were last used. Name caches and downloads that can be fetched again.
 3. **Agent leftovers:** old sessions, worktrees, helper branches, test servers and browsers still running. Check who started each one. A session or server that belongs to running work stays. Worktrees follow [reclaim disk](strategy-and-ops.md#reclaim-disk-from-worktrees).
-4. **Forgotten software:** background processes, login items and scheduled jobs. Trace each to the app or package that installed it and when that app was last opened. Call one suspicious only with a reason, such as an unknown maker, a missing parent app or an odd location.
+4. **Forgotten software:** background processes, login items and scheduled jobs. Trace each to the app or package that installed it and when that app was last opened. Call one suspicious only with a reason, such as an unknown maker, a missing parent app or an odd location. Rank the ones that always run by memory and wake-ups while idle, and offer to remove, or run on demand, the worst before suggesting a lighter replacement or a rewrite. Judge a replacement by the wait the user feels as well, since a smaller program can still open more slowly.
 5. **Agent setup:** every skill, connected tool, hook and instruction file, for each agent app.
    - Search for keys and passwords in plain text. Report the file and the kind of key, never the value. An exposed key gets replaced, since deleting the line does not make it safe.
    - List instructions older than 4 months, and check each against how things work today. Age is a reason to look, not a reason to delete.
