@@ -18,7 +18,7 @@ Use only routes that passed [setup](#set-up-once). On a shared remote machine, g
 
 **Private is not a reason to stay here.** The hub is the user's own private repo and they agreed to it at setup, so private code, design files, pictures and notes a helper needs may go there and to any provider approved for the project. Passwords, keys, sign-in cookies and real customers' records stay out; use made-up ones.
 
-When one step needs this computer, name that step in the brief, run only that step here, and send the rest to the cloud. What cannot go runs here at normal speed. A cloud helper cannot reach the user's bookmarks, notes or drives. Search them here before you brief it, and put the finds it needs in the brief (the link, what to take from it, and what a picture shows, in words), never the whole archive.
+When one step needs this computer, name that step in the brief, run only that step here, and send the rest to the cloud. A local label covers that step, not everything the helper runs. Where a project's tests mix both, have its test command send them to the cloud by default and keep a short named list here. What cannot go runs here at normal speed. A cloud helper cannot reach the user's bookmarks, notes or drives. Search them here before you brief it, and put the finds it needs in the brief (the link, what to take from it, and what a picture shows, in words), never the whole archive.
 
 ### Label every helper
 

@@ -29,6 +29,9 @@ The single source for what may happen without asking. Workers take theirs from [
 - **Outside services:** before sending repository content or user data to an outside model or service the project does not already use (a cross-family reviewer, an LLM judge, a benchmark), tell the user what leaves and to whom, and scan the exact outgoing text for secrets and private paths.
 - **Environment and secrets:** read one environment variable or config value by name, and check that a secret is set without printing it; never print the whole environment, `git config --list`, or process listings with full arguments. A break-in check may save the full listing to a file, as [security](security.md#6-is-this-machine-broken-into) describes.
 - **Destructive commands:** before a force-push, history rewrite, database drop, truncate or reset, cloud resource destroy, delete outside the task's scratch space, or discard of uncommitted work, check `git status` and confirm the grant covers that exact target; judge each command in a chain separately.
+- **Bulk actions on a screen** (delete, send, archive): read the exact IDs and get the OK for those. Reselect only them, stop unless the selected count matches, and check that the dialog names the same action. Confirm, then verify from a fresh read.
+- **Auto mode:** when Claude Code's auto mode ignores a rule or blocks expected work, read [auto mode](runtime-preflight.md#claude-code-auto-mode-a-rule-is-ignored-or-expected-work-is-blocked).
+- **Tool servers:** when a server you start can be limited to named tools, name only the ones the job needs.
 - **The user's browser:** when driving it, work only in tabs you opened or they named, and never read out or record their other tabs.
 
 ## Preserve the method when the tool changes
