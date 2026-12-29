@@ -9,13 +9,15 @@
     reading_log.py table LOG [LOG ...]             print the final table
     reading_log.py --self-test
 
-`next` hides three words in each part: top, middle and bottom. Join them with dashes and pass them to the
-following `next` as --seen. A part counts only then, so output cut by a filter or a size limit is not counted.
-When a part arrives cut, run `next` again with a smaller --chars.
+`next` hides numbered words in each part: at the top, the exact middle, the bottom, the end of every long line and
+at least once per 1,000 characters. Join them all in order with dashes and pass them to the following `next` as
+--seen. A part counts only then, so output cut by a filter or a size limit is not counted. When a word is missing,
+the part arrived cut: run `next` again with a smaller --chars. A cut of less than 1,000 characters that lies away
+from the middle and hits no word can go unnoticed.
 
 Measured here: text size and what was printed, real picture size, video length (needs ffprobe, else --length).
 Taken on your word: the size a picture was shown at, and the video seconds you looked at. This cannot see
-whether you understood anything, whether you filtered a part and picked out its three words, or a source nobody
+whether you understood anything, whether you filtered a part and picked out its words, or a source nobody
 registered, so compare the count with your list. Save web pages, posts and PDFs as text files first; the share is
 then of that file. A source that changed after it was registered starts again at 0%.
 
@@ -192,6 +194,57 @@ def add(log, sources):
     return f'{new} added, {len(data["items"])} registered'
 
 
+STEP = 1000
+
+
+def with_words(text, note=''):
+    """The text with numbered words in it, and the code they make. Any cut through the exact middle of the output, by
+    characters or by lines, takes a word with it, and so does any cut of STEP characters."""
+    rows, at, ends, starts = text.splitlines(True), 0, set(), []
+    for row in rows:
+        starts.append(at)
+        at += len(row)
+        if len(row) > STEP:
+            ends.add(at - 1 if row.endswith('\n') else at)
+    total = note.count('\n') + len(rows) + 4                          # top, middle and bottom word, and the last line
+    alone = starts[min(len(rows) - 1, max(0, total // 2 - note.count('\n') - 1))]    # a word on the middle line
+    fixed, last = [], 0
+    for spot in sorted({0, alone, len(text)} | ends):
+        while spot - last > STEP - 60:
+            step = last + STEP - 60
+            gap = max(text.rfind(' ', step - 40, step), text.rfind('\n', step - 40, step))
+            last = gap if gap > 0 else step
+            fixed.append(last)
+        fixed.append(spot)
+        last = spot
+    words = [random.choice(WORDS) for _ in range(len(fixed) + 1)]
+    end = f'Next: --seen with all {len(words)} words, in order, joined by dashes'
+
+    def render(middle):
+        """The output with one more word at `middle`, and how far that word and the nearest one are from the output's own middle."""
+        out, before, spans, mine = note, 0, [], 0
+        for number, (spot, inside) in enumerate(sorted([(s, False) for s in fixed] + [(middle, True)]), 1):
+            out += text[before:spot]
+            if spot == len(text) and not inside and not out.endswith('\n'):
+                out += '\n'
+            mark = f'[word {number} of {len(words)}: {words[number - 1]}]'
+            spans.append(len(out) + len(mark) // 2)
+            mine = spans[-1] if inside else mine
+            out += mark + ('\n' if not inside and spot in (0, alone, len(text)) else '')
+            before = spot
+        out += end
+        return out, len(out) // 2 - mine, min(abs(len(out) // 2 - centre) for centre in spans)
+    middle, tried = len(text) // 2, []
+    for _ in range(8):
+        tried.append((*render(middle), middle))
+        if tried[-1][2] < 3:
+            break
+        middle = min(max(0, middle + tried[-1][1]), len(text))
+    else:                                                             # another word sits in the way: look around it
+        tried += [(*render(m), m) for m in range(max(0, middle - 60), min(len(text), middle + 60))]
+    return min(tried, key=lambda t: t[2])[0], '-'.join(words)
+
+
 def next_part(log, seen=None, chars=12000):
     if not 200 <= chars <= 50000:
         raise Wrong('--chars takes 200 to 50000')
@@ -224,16 +277,14 @@ def next_part(log, seen=None, chars=12000):
         save(log, data)
         left = sum(1 for i in data['items'].values() if share(i) < 1)
         return note + f'All text is read. {left} other source(s) still open.' if left else note + 'Finished: all read.'
-    code = random.sample(WORDS, 3)
-    data['open'] = {'code': '-'.join(code), 'parts': parts}
-    save(log, data)
     text = ''
     for path, a, b in parts:
         body = Path(path).read_bytes().decode('utf-8')
         text += f'\n=== {path} characters {a} to {b} of {len(body)} ===\n{body[a:b]}\n'
-    middle = text.find('\n', len(text) // 2)
-    text = text[:middle] + f'\n[middle word: {code[1]}]' + text[middle:]
-    return f'{note}[top word: {code[0]}]{text}[bottom word: {code[2]}]\nNext: --seen TOP-MIDDLE-BOTTOM'
+    out, code = with_words(text, note)
+    data['open'] = {'code': code, 'parts': parts}
+    save(log, data)
+    return out
 
 
 def find(data, source, kind):
@@ -338,7 +389,7 @@ class Test(unittest.TestCase):
         self.dir.cleanup()
 
     def code(self, out):
-        return '-'.join(re.findall(r'\[(?:top|middle|bottom) word: (\w+)\]', out))
+        return '-'.join(re.findall(r'\[(?:top |middle |bottom )?word(?: \d+ of \d+)?: (\w+)\]', out))
 
     def texts(self):
         folder = self.root / 'sources'
@@ -384,6 +435,35 @@ class Test(unittest.TestCase):
         path.write_text('new text', encoding='utf-8')
         self.assertIn('changed since', table([self.log])[0])
         self.assertFalse(table([self.log])[1])
+
+    def test_no_cut_counts_whatever_the_shape(self):
+        lines = 'a short line of text\n'
+        shapes = {'one line': 'words in one long line ' * 480, 'no spaces': 'x' * 9000,
+                  'few long lines': ('some words here ' * 200 + '\n') * 3, 'long last': lines * 20 + 'long end ' * 900,
+                  'long first': 'long start ' * 700 + '\n' + lines * 40, 'short lines': lines * 450, 'tiny': 'one\ntwo\n',
+                  'blank middle': 'words of a part ' * 90 + '\n' * 30 + 'words of a part ' * 90}
+        pick = random.Random(7)
+        for shape, body in shapes.items():
+            path = self.root / 'shape.txt'
+            path.write_text(body, encoding='utf-8')
+            if self.log.exists():
+                self.log.unlink()
+            add(self.log, [str(path)])
+            out = next_part(self.log)
+            whole, rows, size = load(self.log)['open']['code'], out.splitlines(True), len(out)
+            self.assertEqual(self.code(out), whole, shape)
+            cuts = {f'middle {n} characters': out[:(size - n) // 2] + out[(size + n) // 2:]
+                    for n in (30, 60, 200, 1000, size // 2, size - 400) if 0 < n < size}
+            cuts.update({f'middle {n} lines': ''.join(rows[:(len(rows) - n) // 2] + rows[(len(rows) + n + 1) // 2:])
+                         for n in (2, 5, len(rows) // 2) if 0 < n < len(rows) - 2})
+            if len(body) > 3000:
+                cuts['ends of long lines'] = ''.join(r if len(r) < 1300 else r[:1200] + '\n' for r in rows)
+                for _ in range(40):
+                    at = pick.randrange(size - 1100)
+                    cuts[f'1100 characters from {at}'] = out[:at] + out[at + 1100:]
+            for cut, left in cuts.items():
+                if left != out:
+                    self.assertNotEqual(self.code(left), whole, f'{shape}: {cut}')
 
     def test_pictures(self):
         path = self.root / 'p.png'

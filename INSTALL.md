@@ -42,7 +42,7 @@ Each prints a one-line result and explains with `--help` what it measures and wh
 - `python3 scripts/reading_log.py` opens the sources of a review and records how much of each was shown. A source counts as read only at 100%.
 - `python3 scripts/wait_check.py MAP` reads a status map before a lead waits or reports a block. `--template` prints the table it needs.
 - `python3 scripts/launch_check.py FILE` finds a missing `worker.md` line, Done, Proof or list of who else is working in a helper's brief.
-- `python3 scripts/sync_check.py --against REV --files DIR --reasons FILE` lists each sentence that publishing DIR would lose, and stops until each has a reason. Run it before you publish your own edits to this skill.
+- `python3 scripts/sync_check.py --against REV --files DIR --reasons FILE` lists each sentence that publishing DIR would lose, and stops until each has a reason. Run it before you publish your own edits to this skill. In a git checkout it leaves out files git ignores; in any other folder every file counts, so take backup copies out first.
 
 ### Optional: check every helper launch in Claude Code
 

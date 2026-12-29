@@ -8,8 +8,11 @@
 First read the real state of every open helper, review, job and check rerun with your own tools, and write it in
 the map. MAP is any Markdown file holding a table with these columns, in any order:
     Name        who or what you wait for
-    State       starting, running, waiting, blocked, stopped, or finished. Write "finished, read" once you have
-                opened the result. Rows marked "to launch", "later", "lead" or "closed" are skipped.
+    State       starting, running, waiting, blocked, stopped, or finished. Once you have opened the result, write
+                "finished, read" and nothing more (a status word before it and a past time after it are fine:
+                "finished, PARTIAL, read at 14:05"). Any other wording counts as unread. Rows whose whole state is
+                "to launch", "not started", "planned", "later", "lead", "closed" or "cancelled" are skipped.
+                An empty state is an error.
     Last sign   when you last saw it make progress: 14:05, 2:05 PM or 2026-01-31 14:05 (your local time)
     Next look   when you will look again, same forms. Something must really wake you then
 and, when they help:
@@ -18,6 +21,7 @@ and, when they help:
                 stopped, 60 for the rest
     Log         its log file. Its time counts as a sign of life unless its last lines only repeat
     Report      the result file. When it is there and the row is not marked read, it counts as finished
+    Started     when this round started. A Report older than that belongs to an earlier round and is ignored
 --saw takes a state you have just read, counts as a sign from now, and leaves the map unchanged.
 
 A row fails when it finished unread, has neither a wake-up nor a next look, has a next look that passed or comes
@@ -39,13 +43,15 @@ import unittest
 from pathlib import Path
 
 NEEDED = ('name', 'state', 'last sign', 'next look')
-SKIP = re.compile(r'^\W*(?:to launch|not started|planned|later|lead|closed|cancelled)\b|^\W*$', re.I)
-READ = re.compile(r'(?<!not )(?<!to be )\bread\b', re.I)
+SKIP = {'to launch', 'not started', 'planned', 'later', 'lead', 'closed', 'cancelled'}
+READ = re.compile(r'(?:finished|done|completed?|passed|failed|merged)(?:, *(?:pass|issues|blocked|partial|passed|failed|merged))?'
+                  r', *read(?: +(?:at +)?(\d[\d: T-]*(?:[AP]M)?))?', re.I)
 ENDED = re.compile(r'^\W*(?:finished|done|complete|completed|passed|failed|merged|partial|pass|issues)\b', re.I)
 STUCK = re.compile(r'^\W*(?:blocked|stopped|paused|limit|out of)\b', re.I)
 OPEN = re.compile(r'^\W*(?:starting|started|running|waiting|queued|working|reviewing|pending)\b', re.I)
 REFUSAL = re.compile(r'queue full|rate.?limit|too many requests|overloaded|quota|over capacity|try again|unavailable|'
                      r'\b(?:429|503|529)\b|refused|limit reached', re.I)
+PASSED = re.compile(r'(?<!not )\bok\b|\bpass(?:ed)?\b|\bsuccess(?:ful)?\b|[✓✔]', re.I)
 TEMPLATE = '''| Name | State | Last sign | Next look | Wake-up | Limit | Log | Report |
 |---|---|---|---|---|---|---|---|
 |  | running | 14:05 | 14:20 |  |  |  |  |'''
@@ -98,7 +104,7 @@ def rows(text):
 
 
 def repeats(path):
-    """The line a log keeps ending on, or None. Numbers are ignored, so a changing time does not hide it."""
+    """The line a log keeps ending on, or None. Numbers are ignored, so a changing time does not hide it. Tests that passed are no refusal."""
     with open(path, 'rb') as handle:
         handle.seek(0, 2)
         handle.seek(max(0, handle.tell() - 20000))
@@ -106,8 +112,22 @@ def repeats(path):
     plain = [re.sub(r'\d+', '#', l) for l in lines]
     if len(plain) >= 3 and len(set(plain[-3:])) == 1:
         return lines[-1][:100]
-    refused = [l for l in lines[-6:] if REFUSAL.search(l)]
-    return refused[-1][:100] if len(refused) >= 3 else None
+    refused = {}
+    for line in lines[-6:]:
+        if REFUSAL.search(line) and not PASSED.search(line):
+            refused.setdefault(re.sub(r'\w*\d\w*', '#', line), []).append(line)
+    return next((same[-1][:100] for same in refused.values() if len(same) >= 3), None)
+
+
+def is_read(state, now):
+    """True only for the plain mark "finished, read". A time after it must have passed, or it is still a plan."""
+    match = READ.fullmatch(state)
+    if not match:
+        return False
+    try:
+        return not match[1] or clock(match[1], now) <= now + datetime.timedelta(minutes=2)
+    except Wrong:
+        return False
 
 
 def check(text, base, now, saw=None):
@@ -115,11 +135,18 @@ def check(text, base, now, saw=None):
     saw = dict(saw or {})
     bad, told, open_rows = [], [], 0
     for row in rows(text):
+        if not any(cell.strip('-–— ') for cell in row.values()):
+            continue
         name = row['name'].strip('*` ')
-        state, sign = row['state'], None
+        state, sign = row.get('state', ''), None
+        if not name:
+            raise Wrong('a row has no name')
         if name in saw:
             state, sign = saw.pop(name), now
-        if SKIP.search(state) or ENDED.search(state) and READ.search(state):
+        state = re.sub(r'[*`_]', '', state).strip(' .')
+        if not state.strip('-–— '):
+            raise Wrong(f'{name}: the state is empty. Read its real state and write it down')
+        if state.lower() in SKIP or is_read(state, now):
             continue
         open_rows += 1
 
@@ -128,12 +155,15 @@ def check(text, base, now, saw=None):
             return Path(base, Path(value).expanduser()) if value.strip('-– ') else None
         report, log = path('report'), path('log')
         if ENDED.search(state):
-            bad.append(f'{name}: finished and unread. Open its result, act on it, then mark it "finished, read"')
+            bad.append(f'{name}: finished and unread. Open its result, act on it, then mark it exactly "finished, read"')
             continue
         if not (OPEN.search(state) or STUCK.search(state)):
             raise Wrong(f'{name}: state "{state}" is not one this check knows (see --help)')
-        if report and report.is_file():
-            bad.append(f'{name}: marked "{state}", but its report is there. Open it')
+        started = clock(row.get('started', ''), now)
+        if report and report.is_file() and not (
+                started and datetime.datetime.fromtimestamp(report.stat().st_mtime) < started):
+            bad.append(f'{name}: marked "{state}", but its report is there. Open it. If it belongs to an earlier round, '
+                       'write when this round began in a Started column')
             continue
         limit = row.get('limit', '').strip()
         if limit.strip('-– ') and not re.match(r'\d+', limit):
@@ -143,7 +173,7 @@ def check(text, base, now, saw=None):
         look = clock(row['next look'], now)
         if log and log.is_file():
             again = repeats(log)
-            if again and REFUSAL.search(again):
+            if again and REFUSAL.search(again) and not PASSED.search(again):
                 bad.append(f'{name}: its log keeps repeating "{again}". Stop it or switch, and say so')
                 continue
             if not again:
@@ -235,6 +265,41 @@ class Test(unittest.TestCase):
         self.assertIn('silent', self.look('| r | blocked on credits | 13:20 | 14:10 | | | | |')[0][0])
         self.assertEqual(self.look('| r | blocked on credits | 13:55 | 14:10 | | | | |')[0], [])
         self.assertIn('unread', self.look('| r | blocked | 13:55 | 14:10 | | | | |', saw={'r': 'finished'})[0][0])
+
+    def test_only_an_explicit_read_mark_counts(self):
+        for state in ('finished, to read', 'finished, need to read', 'finished, will read later', 'finished, read it next',
+                      'finished, read by tomorrow', 'finished, read at next wake', 'finished, read at 15:00',
+                      'finished, read?', 'finished, half read', 'finished; I have not yet read it', 'finished read'):
+            self.assertIn('unread', ' '.join(self.look(f'| a | {state} | 13:58 | 14:20 | | | | |')[0]), state)
+        for state in ('finished, read', '**Finished**, read.', 'finished, PARTIAL, read', 'done, read at 13:59'):
+            self.assertEqual(self.look(f'| a | {state} | 13:58 | | | | | |'), ([], [], 0), state)
+
+    def test_rows_that_are_unclear_are_not_skipped(self):
+        for state in ('', '-', 'later: open its result', 'closed? ask', 'lead must look at the result'):
+            with self.assertRaises(Wrong, msg=state):
+                self.look(f'| a | {state} | 13:58 | 14:20 | | | | |')
+        with self.assertRaises(Wrong):
+            self.look('| | finished | 13:58 | 14:20 | | | | |')
+        self.assertEqual(self.look('| b | to launch | | | | | | |', '| | | | | | | | |'), ([], [], 0))
+
+    def test_report_of_an_earlier_round(self):
+        (self.root / 'r.md').write_text('STATUS: ISSUES')
+        os.utime(self.root / 'r.md', ((self.NOW - datetime.timedelta(minutes=30)).timestamp(),) * 2)
+        head = '| Name | State | Last sign | Next look | Started | Report |\n|---|---|---|---|---|---|\n'
+        row = head + '| review 2 | running | 13:55 | 14:20 | {} | r.md |'
+        self.assertEqual(check(row.format('13:45'), self.root, self.NOW)[0], [])
+        for started in ('13:20', ''):
+            self.assertIn('report is there', check(row.format(started), self.root, self.NOW)[0][0])
+
+    def test_passing_tests_are_not_refusals(self):
+        row = '| t | running | 13:58 | 14:10 | | | job.log | |'
+        for text in ('test_quota ok\ntest_rate_limit ok\ntest_429 ok\ntest_unavailable ok\n', 'test_quota\ntest_rate_limit\ntest_429\ntest_unavailable\n',
+                     'PASSED test_429\nPASSED test_503\nPASSED test_529\n'):
+            self.log(text, self.NOW)
+            self.assertEqual(self.look(row)[0], [], text)
+        for text in ('retry in 30 s\n'.join(f'req_{n}f{n}: 429 queue full\n' for n in range(4)), 'not ok: queue full\n' * 3):
+            self.log(text, self.NOW)
+            self.assertIn('keeps repeating', ' '.join(self.look(row)[0]), text)
 
     def test_midnight_and_maps_it_cannot_read(self):
         late = datetime.datetime(2026, 1, 31, 23, 55)

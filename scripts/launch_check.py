@@ -8,13 +8,18 @@
 It joins the launch text with the files the text names (.md or .txt, one step deep, the skill's own playbooks
 left out) and fails when any of these is missing:
     the worker.md line     a path ending in roles/worker.md, or worker.md beside it
-    Done                   a heading or label such as "4. **Done, all three:**", also Acceptance, Targets, Pass when
-    Proof                  a label such as "**Proof.**", also Evidence, Must fail, Checks, Return, Report
-    who else is working    the map or roster named, a "Who else is working" line, or "Nobody else"
-The reviewer, verifier and ethan cards say themselves what to hand back, so a launch that names one of them needs
-only the worker.md line and who else is working. It also fails when a brief named by its full path does not exist.
+    Done                   a heading or label such as "4. **Done, all three:**", also Acceptance, Targets, Pass when,
+                           Success criteria. At the start of a line, small letters and a colon do too
+    Proof                  a label such as "**Proof.**", also Evidence, Must fail, Checks, Return, Report,
+                           or an order that names the file: "Report out/r1.md"
+    who else is working    the map or roster named, a "Who else is working" line, "Nobody else" or "You are alone"
+The reviewer, verifier and ethan cards say themselves what to hand back, so a launch whose read line names one of
+them after worker.md needs only the worker.md line and who else is working. It also fails when a brief named by its
+full path does not exist.
 
-It sees that the parts are there, not that they are good: an empty "Done:" passes. Read the brief yourself.
+It sees that the parts are there, not that they are good: an empty "Done:" passes. Any file the text names can supply
+a part, so an old notes file with a Done heading hides a brief without one, and a map that is named but missing
+passes. Read the brief yourself.
 
 As a hook it looks only at launches from a session that has used masterclass, so other work is left alone
 (--always checks every launch). These pass unchecked: web-fetch, Explore, Plan and guide agents, forks (they
@@ -35,13 +40,29 @@ from pathlib import Path
 LOOKUPS = {'web-fetch', 'explore', 'plan', 'claude-code-guide', 'statusline-setup', 'fork'}
 NAMED = re.compile(r'''(?<![\w/.~:-])((?:~|\.{0,2})/?[\w@%+=.-]+(?:/[\w@%+=.-]+)*\.(?:md|txt))\b''')
 FOLDER = re.compile(r'(?<![\w/.~:-])((?:~|/)[\w@%+=./-]+)')
-OWN_REPORT = re.compile(r'\bworker\.md\b[^\n]{0,250}\b(?:reviewer|verifier|ethan)\.md')
-LABEL = r'(?m)(?:^[ \t>#*_\-\d.)|]*|\*\*|(?<=[.!?:;] ))'
+READ_LINE = re.compile(r'(?m)(?:^[ \t>#*_\-\d.)`]*|[.!?:] )Read\b[^\n]*?\bworker\.md\b')
+OWN_REPORT = re.compile(READ_LINE.pattern + r'`?(?:,? (?:then |and )?\S+\.md`?)*?,? (?:then |and )?[^\s,;]*\b'
+                                            r'(?:reviewer|verifier|ethan)\.md\b(?!\')')
+
+
+def label(names, also=''):
+    """A heading or label: bold, or any case at the start of a line, or a capital inside a line."""
+    start = r'^[ \t>#*_\-\d.)|]*'
+    tail = r'(?! (?:with|by|so far|already|back)\b)(?:[^\n.:*]{0,50}[:*]|\.|[ \t]*$)'
+    return re.compile('(?m)' + '|'.join([
+        rf'\*\*(?i:{names})\b[^\n*]{{0,120}}\*\*',
+        rf'(?:{start}|\*\*|(?<=[.!?:;] ))(?:{names}|{names.upper()})\b{tail}',
+        rf'{start}(?i:{names})(?i: when| means| if)?(?:[,(][^\n.:*]{{0,50}})?[ \t]*[:*]',
+        rf'^#+[ \t]*(?i:{names})[ \t]*$'] + ([also] if also else [])))
+
+
 PARTS = [
     ('the worker.md line', re.compile(r'\bworker\.md\b')),
-    ('Done', re.compile(LABEL + r'(?:Done|DONE|Definition of done|Acceptance|ACCEPTANCE|Targets?|TARGETS?|Pass when)\b(?:[^\n.:*]{0,50}[:.*]|[ \t]*$)')),
-    ('Proof', re.compile(LABEL + r'(?:Proof|PROOF|Evidence|EVIDENCE|Must fail|Checks?|CHECKS?|Return|RETURN|Report|REPORT)\b(?:[^\n.:*]{0,50}[:.*]|[ \t]*$)')),
+    ('Done', label('Done|Definition of done|Acceptance(?: criteria)?|Success criteria|Targets?|Pass when')),
+    ('Proof', label('Proof|Evidence|Must fail|Checks?|Return|Report',
+                    r'(?:^[ \t>#*_\-\d.)|]*|(?<=[.!?:;,] ))(?i:report) [^\s,;]*/[\w-]+\.md\b')),
     ('who else is working', re.compile(r'who else|nobody else|no one else|\broster\b|(?<![\w-])map(?:-[\w-]+)?\.md\b|status map|'
+                                       r"\byou(?:'re| are| work)(?: working)? alone\b|"
                                        r'message (?:them|each other|the others) directly', re.I)),
 ]
 
@@ -70,6 +91,15 @@ def named_files(text, base):
     return found, lost
 
 
+def hands_back_by_card(files):
+    """True when the read line that applies names a card that says itself what to hand back. The launch text's own
+    read line wins; without one, the line must open a named file."""
+    if READ_LINE.search(files[0]):
+        return bool(OWN_REPORT.search(files[0]))
+    openings = ('\n'.join([l for l in f.splitlines() if l.strip()][:3]) for f in files[1:])
+    return any(OWN_REPORT.search(o) for o in openings)
+
+
 def problems(text, base='.'):
     found, lost = named_files(text, base)
     whole = [text]
@@ -79,8 +109,8 @@ def problems(text, base='.'):
                 whole.append(path.read_text(encoding='utf-8', errors='replace'))
         except OSError:
             pass
+    covered = ('Done', 'Proof') if hands_back_by_card(whole) else ()
     whole = '\n'.join(whole)
-    covered = ('Done', 'Proof') if OWN_REPORT.search(whole) else ()
     return [name for name, pattern in PARTS if name not in covered and not pattern.search(whole)] +\
          [f'the brief {p} (no such file)' for p in lost]
 
@@ -156,6 +186,31 @@ class Test(unittest.TestCase):
         text = 'Read /m/playbooks/roles/worker.md, then /m/playbooks/roles/reviewer.md. Review commit abc. Nobody else.'
         self.assertEqual(problems(text), [])
         self.assertEqual(problems(text.replace('Nobody else.', '')), ['who else is working'])
+
+    def test_card_counts_only_in_the_read_line(self):
+        read = 'Read /m/playbooks/roles/worker.md, then /m/playbooks/roles/{}.md, one read each. Nobody else.'
+        for card in ('reviewer', 'verifier', 'ethan'):
+            self.assertEqual(problems(read.format(card)), [])
+        for text in (read.format('implementer') + ' Fix what the one with reviewer.md found.',
+                     'Mend the lamps as worker.md and the card reviewer.md would like. Nobody else.'):
+            self.assertEqual(problems(text), ['Done', 'Proof'])
+        (self.root / 'old.md').write_text('Notes\n\na\n\nb\n\n' + read.format('reviewer'), encoding='utf-8')
+        self.assertEqual(problems(read.format('implementer') + f' See {self.root}/old.md.'), ['Done', 'Proof'])
+        (self.root / 'r1.md').write_text(read.format('reviewer') + '\nReview it.', encoding='utf-8')
+        self.assertEqual(problems(f'Your brief is {self.root}/r1.md.'), [])
+
+    def test_labels_and_prose(self):
+        base = 'Read /m/playbooks/roles/worker.md, then roles/implementer.md. '
+        for text in ('Nobody else.\n**Done, in this order; push after each. Then stop.**\n1. x\nReport out/r1.md, 25 lines.',
+                     'You are alone.\ndone when:\n- it works\nproof: a picture', 'Nobody else.\n- done: it works\n- proof: a run',
+                     'Nobody else.\nSuccess criteria: it works\n## proof\na run', 'Nobody else.\nsuccess criteria:\n1. x\nmust fail: y'):
+            self.assertEqual(problems(base + text), [], text)
+        for text in ('Nobody else.\ndone with the first half. The proof is in the pudding.', 'Nobody else. It is done: ask for proof.',
+                     'Nobody else.\nDone with the audit: go on.\nReport back to me when it is over.',
+                     'Nobody else.\nReport to me, not to the lead. Read the old report out/r0.md first.',
+                     'Nobody else.\nwhen all is\ndone I will check the\nproof myself.'):
+            self.assertEqual(problems(base + text), ['Done', 'Proof'], text)
+        self.assertEqual(problems(base + 'Leave the server alone.\nDone: x\nProof: y'), ['who else is working'])
 
     def test_map_names(self):
         for name, missing in (('MAP-b3.md', 0), ('work/map.md', 0), ('M4-maps.md', 1), ('sitemap.md', 1)):

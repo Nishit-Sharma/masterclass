@@ -13,6 +13,9 @@ same command again:
     decision: moved       moved and reworded     where: the same
     decision: dropped     left out on purpose    why: the reason
 
+When DIR is the top of a git checkout, files git ignores are left out, and files not in git yet count and are named in
+the result. In any other folder every file counts, so take backup copies out of it first.
+
 FILE is only added to, and answers stay valid for as long as the same sentence is missing. Keep it out of DIR.
 
 Checked here: the words under "where" (four or more) really stand in DIR. Taken on your word: that they mean the
@@ -61,9 +64,22 @@ def old_files(repo, rev):
     return out
 
 
+def listed(folder, *which):
+    """Files git lists in this folder, or None when it is not the top of a checkout."""
+    try:
+        top = git(folder, 'rev-parse', '--show-toplevel').decode('utf-8', 'replace').rstrip('\n')
+    except Wrong:
+        return None
+    if Path(top).resolve() != Path(folder).resolve():
+        return None
+    names = git(folder, 'ls-files', '-z', '--exclude-standard', *which).decode('utf-8', 'surrogateescape')
+    return sorted({Path(folder) / name for name in names.split('\0') if name})
+
+
 def new_files(folder, skip):
     out = {}
-    for path in sorted(Path(folder).rglob('*')):
+    paths = listed(folder, '--cached', '--others')
+    for path in sorted(Path(folder).rglob('*')) if paths is None else paths:
         name = path.relative_to(folder)
         if name.parts[0] == '.git' or 'node_modules' in name.parts or not path.is_file() or path.resolve() == skip:
             continue
@@ -263,6 +279,22 @@ class Test(unittest.TestCase):
         self.edit('a.md', 'Ask before', 'Never ask before')
         self.assertEqual(len(self.run_check()[1]), 1)
 
+    def test_a_copy_git_ignores_does_not_count(self):
+        (self.repo / '.gitignore').write_text('backup/\n', encoding='utf-8')
+        (self.repo / 'backup').mkdir()
+        (self.repo / 'backup' / 'a.md').write_text(self.OLD['a.md'], encoding='utf-8')
+        self.edit('a.md', ' Ask before you delete\n  anything shared.', '')
+        self.assertEqual(len(self.run_check()[1]), 1)
+        (self.repo / 'new.md').write_text('Ask before you delete anything shared.\n', encoding='utf-8')
+        self.assertEqual(self.run_check()[1], [])                    # a new file that is not committed yet
+
+    def test_a_folder_without_git(self):
+        out = self.root / 'installed'
+        out.mkdir()
+        for name, text in self.OLD.items():
+            (out / name).write_text(text, encoding='utf-8')
+        self.assertEqual(compare(self.repo, 'HEAD', out, self.reasons), ([], []))
+
     def test_deleted_files_and_bad_input(self):
         (self.repo / 'run.sh').unlink()
         self.assertIn('the file run.sh', self.run_check()[1][0])
@@ -281,11 +313,15 @@ def main():
     args = parser.parse_args()
     try:
         lost, still = compare(args.repo, args.against, args.files or args.repo, args.reasons)
+        loose = [p for p in listed(args.files or args.repo, '--others') or [] if p.suffix.lower() in TEXT
+                 and p.resolve() != args.reasons.resolve()]
     except (Wrong, OSError) as error:
         print(error, file=sys.stderr)
         return 2
     for line in still:
         print(line)
+    if loose:
+        print('Counted, but not in git yet: ' + ', '.join(p.name for p in loose))
     if still:
         print(f'FAIL: {len(still)} of {len(lost)} lost sentences have no valid reason. Fill in {args.reasons}')
     else:
