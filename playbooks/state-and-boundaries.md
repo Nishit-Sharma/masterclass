@@ -4,7 +4,7 @@
 
 Use for tangled flags, async flows, retry/cancellation bugs, or a requested state audit. Scope the subsystem first; an app-wide audit inventories candidates before choosing a migration.
 
-1. Trace where related flags/status values are read and written. Group values governing the same user lifecycle; enumerate reachable combinations from real transitions, not every mathematical combination.
+1. Trace where related flags/status values are read and written. Group values governing the same user lifecycle; enumerate reachable combinations from real transitions, not every mathematical combination. In React, look first at data fetched inside an effect, an effect that sets several state values, several effects in one component, and many refs written by hand. These are leads, so read each file before calling it a problem.
 2. Write a state/event table or diagram. Each edge names its guard, state change, side effect, and code location. Distinguish implemented behavior from desired behavior and missing evidence.
 3. Identify impossible combinations, duplicated transitions, late callbacks after cancellation, retries, and recovery paths. Ask each stateful feature the same questions in the same order, so a missing answer stands out. What happens when the user cancels, starts something else or leaves; when focus, network or session is lost; when the page or process closes; when the target is deleted, locked or changed elsewhere; and when the input device changes midway? State the invariants and what users observe when one breaks.
 4. Rank candidate fixes by user experience, maintenance cost, and how reliably another agent can understand/change the system. An explicit reducer or transition function earns its place when it removes ambiguity; a framework installation is not the goal.
@@ -64,7 +64,7 @@ Make a retried or interrupted command, migration step or loop converge: read the
 
 Before syncing managed files or configuration between a source store and a live target, establish which side is authoritative and inspect any automatic publish, commit, or apply hooks that fire on write. Keep unmanage (stop tracking while preserving the target), restore (overwrite the target from the source), and delete (remove the target) as distinct operations, and name which one you are running.
 
-Give every outbound call a timeout, and retry at one layer only so attempts do not multiply. Retry a read after a network failure, 408, 429 or 5xx, up to about three times, with growing random waits and any `Retry-After` obeyed. Treat other 4xx answers as final. For a write, a network failure, 408 or 5xx leaves the outcome unknown, so look it up, or resend with the same idempotency key.
+Give every outbound call a timeout, and retry at one layer only so attempts do not multiply. Retry a read after a network failure, 408, 429 or 5xx, up to about three times, with growing random waits and any `Retry-After` obeyed. Cap the total time, and count every retry against the same rate and concurrency limits as a first call. When a read still fails, return a result that says it failed, so no caller takes it for "nothing found". Check what the cache does with failures, since some store them by default, and keep them out. Treat other 4xx answers as final. For a write, a network failure, 408 or 5xx leaves the outcome unknown, so look it up, or resend with the same idempotency key.
 
 ## Diagnose co-change instead of chasing symptoms
 

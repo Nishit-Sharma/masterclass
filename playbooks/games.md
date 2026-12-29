@@ -59,6 +59,7 @@ Shrink a capture to about 160 px wide in grey. The place the player should go is
 
 - Expose one debug object with the player's state, a ready signal, draw calls, triangles and queued loading jobs. Add named test scenes that load a place and camera.
 - Record inputs with the seed. When a score can win a prize or a place on a shared board, send those inputs with the build number and let the server replay them and set the score. For a bug, replay the exact inputs that caused it before and after the fix. When an input did nothing, find what swallowed it (a menu, a pause, a cooldown).
+- Test shader maths by calling the same shader functions from a small test shader that writes each result into a pixel of a floating-point image. Read the pixels back and compare them with a separate calculation in ordinary code. A software renderer can run this on a machine with no graphics card.
 - Run separate journey tests through the real controls.
 - Take what the player sees, what they collide with and what hurts them from the same source, and make all three ready together. Keep the old piece visible until every replacement piece is ready.
 - In very large worlds, draw relative to the camera, since positions far from the origin jitter.
