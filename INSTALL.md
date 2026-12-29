@@ -31,5 +31,40 @@ These use Python 3's standard library only:
 - `scripts/cloud_mail.sh --self-test` and `scripts/cloud_skills.sh --self-test` test the cloud helper mail and the sending of skills on made-up local repos (need Bash and git).
 - `python3 scripts/known_bugs.py --self-test` and `python3 scripts/makers.py --self-test` test the package bug check and the makers finder without going online.
 - `python3 scripts/ready_frontier.py --self-test` tests dependency and resource readiness; pass a plan JSON to inspect its frontier without launching work.
+- `python3 scripts/reading_log.py --self-test`, `python3 scripts/wait_check.py --self-test`, `python3 scripts/launch_check.py --self-test` and `python3 scripts/sync_check.py --self-test` test the four checks below.
 
 They check the package, not how well a model follows it. Keep the licence notices in [licenses/](licenses) with the folder.
+
+## Checks agents run while they work
+
+Each prints a one-line result and explains with `--help` what it measures and what it takes on the agent's word. Exit code 0 means go on, 1 means act first, 2 means it was used wrongly. They need Python 3 and use no network.
+
+- `python3 scripts/reading_log.py` opens the sources of a review and records how much of each was shown. A source counts as read only at 100%.
+- `python3 scripts/wait_check.py MAP` reads a status map before a lead waits or reports a block. `--template` prints the table it needs.
+- `python3 scripts/launch_check.py FILE` finds a missing `worker.md` line, Done, Proof or list of who else is working in a helper's brief.
+- `python3 scripts/sync_check.py --against REV --files DIR --reasons FILE` lists each sentence that publishing DIR would lose, and stops until each has a reason. Run it before you publish your own edits to this skill.
+
+### Optional: check every helper launch in Claude Code
+
+`launch_check.py --hook` can stop an incomplete launch before it starts. It looks only at sessions that have used masterclass, and lets lookup agents such as Explore and web-fetch through. To turn it on, merge this into the `hooks` part of `.claude/settings.json` in your home folder, with the path of your installed copy:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Agent|Task|mcp__.*__delegate_task)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/skills/masterclass/scripts/launch_check.py\"; [ ! -f \"$f\" ] || python3 \"$f\" --hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Keep the `[ ! -f` part: without it, a moved or missing script would stop every launch. Remove the block to turn it off. Other hosts can run `launch_check.py FILE` before a launch instead.
