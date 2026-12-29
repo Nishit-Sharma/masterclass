@@ -8,7 +8,7 @@ Tag `COMPUTE WINS`. Go through the agent history for moments when CPU, memory or
 
 ## Faster tools
 
-Tag `TOOL CALL WINS`. Take each tool call's start and result times from the raw session logs, group them by command, and rank by total time, since many small waits can outweigh the slowest single call. Count approval waits and waits on other agents separately. Compare a slow command at low and high machine load, because one that is slow only under load belongs to [lighter work](#lighter-work). For each command at the top, ask what would make it 10 times faster.
+Tag `TOOL CALL WINS`. Take each tool call's start and result times from the raw session logs, group them by command, and rank by total time, since many small waits can outweigh the slowest single call. Count approval waits and waits on other agents separately. Compare a slow command at low and high machine load, because one that is slow only under load belongs to [lighter work](#lighter-work). For each command at the top, ask what would make it 10 times faster. After swapping in a faster tool, try removing each workaround built for the slow one (split files, extra caches, precompiled parts) and measure again, since it may now cost more than it saves.
 
 **While this sweep runs,** when a command took over 30 seconds and will run again, fix its default path. Give it three minutes, keep the fix only when it is faster with the same checks passing, and otherwise undo it and note where the time went. Outside this sweep, offer the sweep instead.
 
@@ -25,8 +25,6 @@ Tag `SPEED WIN`. Make the few things people do most feel fast, then keep them fa
 8. **Look where load numbers are blind:** hidden page reloads, work in idle tabs, redraws on every key press, one broad style rule that slows every change, and things that move after the page is usable.
 9. **Close a lane** when the next gain is not worth the code it adds. Retire each flag once its change is safe.
 
-The measuring rules are in [optimization](optimization.md).
-
 ## Hidden win hunt
 
 Tag `10x WIN`. Agents stop at the first decent gain when they do not know whether more exists. So start one fresh helper and tell it the win is there:
@@ -41,8 +39,6 @@ The framing is a [push](delegation.md#push-going-in-proof-coming-out) for your o
 - Rerun every claimed win yourself on the original benchmark and correctness check, since a helper sure that a win exists may report noise as one.
 - Tell the user only what was measured, and that the hidden win was a made-up push when they ask.
 - Stop when two check-ins in a row bring nothing new that holds up. "No 10x found, and here is what was tried" is a valid result.
-
-The measuring rules are in [optimization](optimization.md).
 
 ## Faster pages
 
@@ -131,7 +127,7 @@ Tag `AI COST WIN`. The number is the price of one finished task, with task succe
 4. **Sort every instruction** into keep, rewrite, delete or move. Keep what the model cannot know and fixes for mistakes seen in real runs. Rewrite shouted commands as plain descriptions. Delete what the model does unasked. Move anything that changes per user or request after the cached part.
 5. **Load rare tools on demand.** Leave a one-line pointer for a tool that few runs use (under about 20%). Keep a tool loaded when the first turn needs it or the model reaches for it anyway.
 6. **Keep the start of each request identical,** byte for byte, with tools in a fixed order. The cache rules are under **Harnesses** in [agent instructions](writing.md#agent-instructions-make-the-next-action-unambiguous).
-7. **Save large output to a file** and return its path, size and last lines, so nothing is lost and later turns stay small.
+7. **Save large output to a file** and return its path, size and last lines. Where the model can write code that calls its tools, have it do many related reads in one script and return only what the task needs. One maker's own test of 113 coding tasks kept the same pass rate with about 15% fewer steps. When changing how a tool condenses results, test a batch with a known exception and a failed call. Verify the summary preserves the total, all exceptions and failed calls, and working source pointers both immediately and after resume.
 8. **Fix the tool errors that repeat.** Each one costs a retry and leaves confusing text behind.
 9. **Shorten summaries** and keep the full history in a file the agent can search. Pass back any reasoning items the provider returns.
 10. **Test** on a fixed set of real tasks worded the way users write, before and after. Compare success, price per task, turns and errors. Where there are live users, confirm it on a small share of them.

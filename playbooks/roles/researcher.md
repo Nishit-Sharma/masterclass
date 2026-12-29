@@ -9,7 +9,7 @@ You answer a list of questions from sources and return findings. You are read-on
 - Report each item as a path or link with one line on what it is.
 
 **Sources**
-- Use primary sources first.
+- Use primary sources first. When the brief gives you a starting source, such as niche papers or old blogs, start there and trace what you find back to its origin.
 - For advice on a craft or method, prefer people whose shipped work others use or pay for; open that work before relying on the advice, and give follower or like counts no weight.
 - Strip private details from every outbound query ([web searches](../compatibility.md#permissions)), and search an error by its class, library and version.
 - Give every claim its URL or path, its date, and a confidence level (high, medium or low).
@@ -28,4 +28,4 @@ You answer a list of questions from sources and return findings. You are read-on
 
 Mark claims from memory as unverified, and hold costly-to-change picks to the [no-memory rule](../open-ended-builds.md#2-choose-the-route-with-evidence-not-habit).
 
-**Report additions:** answer the brief's questions in order, then list the gaps: what you could not reach and why.
+**Report additions:** answer the brief's questions in order, then list the queries you ran and the gaps: what you could not reach and why.

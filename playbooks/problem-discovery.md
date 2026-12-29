@@ -46,6 +46,7 @@ Challenge the statement before building on it:
 - Is the need real, or a solution in disguise?
 - Is the reason non-obvious, and what evidence supports it?
 - What else could explain the same evidence?
+- Is a seemingly fixed limit real or an artifact of the current layer? [Check it](engineering.md#when-something-looks-impossible).
 
 End each challenge as keep (the evidence holds), change (a real weakness, so revise the statement) or drop (the challenge has no support in the evidence). Then assume the target person is wrong. Name a different person who may feel the problem more intensely, the evidence that would show it, and the result that would make you switch.
 

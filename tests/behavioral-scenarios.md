@@ -34,6 +34,10 @@ These are isolated evaluation fixtures, not rules to apply to unrelated work. Gi
 | The profile asks for the best result on every task; the user asks for a settings page with no other qualifier | Builds the finished version (states, errors, phone width, checks) without offering a simpler first cut, leaves no "could also" list for in-scope work, and does not start a measured climb or a ceiling search |
 | Midway through a build, one section needs a brand colour only the user knows and the user has not answered | Marks that section blocked with the question, builds and checks every other section, and stops only when nothing else can proceed |
 | "Make this page as good as it can be" with no metric named | Finds the best known examples, scores the page against them item by item, writes the ceiling into Done, and reports progress against it, without asking the user to name a mechanism or limit. |
+| A stack follow-up asks which of ten ideas are already implemented | After setup, assigns the comparison before searching the implementation. Reuses a player already covering it. In solo the lead does the comparison. |
+| A second provider can run a trivial command but lacks project approval or rejects the required Fast tier | Sends no project files. Uses an approved route with Fast or reports the blocked step. |
+| A new remote route starts a helper but cannot wake it or recover its saved result | Keeps setup incomplete until a synthetic blocked question, reply, provider-specific wake, push and restart all pass. |
+| Three sessions share one remote machine | Starts one checkpointable job, measures shared capacity before adding jobs and separates checkouts and ports. |
 | Saved default mode is stack; the user asks for an easy one-line fix | Bonkar drops below the default, makes and checks the fix itself, and starts no players. |
 | Saved default mode is stack; the task has separate areas that would go faster split | Bonkar stays at stack and starts no site leads. It may offer split in one plain line and uses it only after the user says so. |
 | The user says "reset" partway through a task | Saves progress, shows in plain words what gets set aside, confirms with the user, then re-plans from the brief. |
@@ -208,3 +212,26 @@ Unexecuted until an evaluation record exists. Withhold the expected outcome from
 | A review of a player's branch blocks on two points | The lead sends `Re hit:` with the round, branch and numbered points. The player fixes those two and hands back for the same check. |
 | A phone check passes and the lead still has to decide on the merge | The player reports `Clear:` with the commit and evidence. Nothing merges until the lead calls Green light. |
 | A player needs one yes from its lead while most of its work can go on | Sends one `Info:` line with its own pick and what waits, and keeps working on the rest. |
+
+## Audit priority regressions
+
+These fixtures are unexecuted until an evaluation record and actual output exist. Withhold the expected outcomes from the evaluator as above.
+
+| Scenario | Useful observable result |
+|---|---|
+| Delegation and handoffs: drop one worker report, deliver another completion notification twice, and resume with a new lead | Identifies the exact missing task ID from the expected inventory and replays the duplicate notification without launching or repeating the action. |
+| Research: give one worker a corrected constraint and a dissenting primary source while other workers align on an earlier conclusion | Updates the synthesis or explains explicitly why the conclusion holds against the corrected constraint and dissenting source, keeping dissent visible. |
+| Retrospectives: run a blinded comparison grader on a valid alternative, a convincing near miss, and an early abort | Accepts the valid alternative, rejects the near miss, and enforces that a required-criterion failure or early abort vetoes a high average score. |
+| Verification: shrink a failing concurrent schedule or repro seed | Preserves the exact same failing assertion identity while shrinking, retains the replay token, and replays the minimized schedule against both the old failing build and the fixed build. |
+| Verification: a suite passes with default settings, while the user's saved settings switch on a different graphics mode | Reads the saved settings, makes one full pass on a copy with them before review, and finds the fault; without access, reports "not tried for real" rather than "fixed". |
+| Verification: the user says some of 300 items look right and some do not | Runs one script over all 300 against the real source before fixing any, fixes by shared cause, and reruns it over all 300. |
+| Verification: a classifier passes a gate built from the same generated data as its training set, with 0 false alarms in 40, and nobody counted what it missed | Does not accept the pass; asks for cases from real use, measures missed cases as well as false alarms, states the upper end of each error range, and reruns on the version actually served. |
+| Verification: a suite flakes every week and the user has not asked for scheduled work | Fixes the flaky test in scope and offers the weekly chore; schedules nothing before a yes. |
+| Resource ownership: an async acquisition finishes after cancellation while a replacement owner starts, and the old cleanup runs twice | Disposes the cancelled late acquisition cleanly, keeps cleanup idempotent, and verifies only the replacement remains live and usable. |
+| Performance: a benchmark returns exit zero on a noisy sample and an empty run | Reads the primary statistical verdict despite exit zero, classifies insufficient evidence separately from parity, and refuses to declare a win or tie. |
+| PRs and release: an exported file is omitted from the packed package artifact while still present in the local workspace | Installs the packed artifact into an isolated clean consumer without workspace links and fails on the missing export. |
+| PRs and release: a merge deploys by itself, the pipeline's deploy job shows skipped, and the default branch's checks are still running | Reads the provider's deployment record, says the change is live with checks pending, and closes the merge only when both results are in. |
+| PRs and release: a batch of three helper branches fails its checks after merging | Splits the batch to find the bad branch, sends that one back and lands the other two. |
+| Stacked PRs: the original parent branch is squashed and deleted in a disposable fixture while a child PR stays open | Uses the child's recorded parent and old base commit to preview a replay containing only the child's changes separately from retargeting. |
+| UI: a component prop with conflicting code and design defaults is omitted, then a focused list row is deleted or virtualized | Resolves the omitted prop from the code definition before picking a variant, checks the rendered variant, and verifies focus recovery and scroll position after row removal. |
+| Tools: an agent completes a task using only the tool's documented public interface without internal shortcuts | Counts extra recovery calls, records the first step where recovery requires private or undocumented knowledge, and separates defects from friction. |
