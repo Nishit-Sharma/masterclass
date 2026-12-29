@@ -24,7 +24,7 @@ The benchmark, correctness check and gate the loop climbs stay outside your edit
 - an empty or random answer scores no better than chance
 - two identical builds differ by no more than noise
 
-Fix a missed anchor before the first trial, and drop a benchmark that is flaky or does not track the user-visible result. Before a model judge scores candidates, drop any that fail a plain check for sense, and look for high scorers a person would reject. Keep one check the loop never optimizes against (held-out cases or one held-out workload, a second judge, or the user's blind pick), and accept a gain only when that check improves too. Prefer one general mechanism that lifts many cases over fixes aimed at single cases, and revert work whose changes name specific eval cases. Beside any score that drops suppressed, excluded or won't-fix items, report the strict score that counts them.
+Fix a missed anchor before the first trial, and drop a benchmark that is flaky or does not track the user-visible result. When a person has to feel or hear the gain (latency, smoothness, sound), first ask whether they can tell the two versions apart, in hidden A or B trials whose number and pass mark you set before the first one. Ask which is better only after they can. Before a model judge scores candidates, drop any that fail a plain check for sense, and look for high scorers a person would reject. Keep one check the loop never optimizes against (held-out cases or one held-out workload, a second judge, or the user's blind pick), and accept a gain only when that check improves too. Prefer one general mechanism that lifts many cases over fixes aimed at single cases, and revert work whose changes name specific eval cases. Beside any score that drops suppressed, excluded or won't-fix items, report the strict score that counts them.
 
 ## Climb with an idea ledger
 
@@ -40,12 +40,13 @@ On the first plateau or several rejects in a row, work through these before call
 - how the best known implementation or published method does it
 - near-misses combined, and the source re-read
 - what you would try with ten times the time and access, built in its cheapest form
+- a [fresh start](optimization.md#try-cheaper-mechanisms-first) from the best version, at the point that section names
 - other numbers that could be measured and climbed
 
 For open creative work (a deck, a film, a page, a scene), push the helper that builds it:
 - Tell it the feeling to leave people with, that you trust its taste, and that the method is its choice. State only the facts and limits it must keep.
 - Ask for a recording of the finished piece in use, since making one forces it to go through the whole thing.
-- When it says it is finished, ask for a version 5 to 10 times better. It first names what a demanding stranger would call ordinary, then rebuilds that part.
+- When it says it is finished, ask for a version 5 to 10 times better. It first names what a demanding stranger would call ordinary, then rebuilds that part. For a film, the [taste tests](product-launch.md#4-make-it-in-rounds-the-user-can-steer) find it.
 - Compare old and new without saying which is which, and keep the winner. Two of these rounds are usually enough. Tell the user the cost before a run that could use a large share of their plan.
 
 The push stays between you and the helper. Report to the user only what the comparison showed.
