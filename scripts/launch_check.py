@@ -41,7 +41,7 @@ PARTS = [
     ('the worker.md line', re.compile(r'\bworker\.md\b')),
     ('Done', re.compile(LABEL + r'(?:Done|DONE|Definition of done|Acceptance|ACCEPTANCE|Targets?|TARGETS?|Pass when)\b(?:[^\n.:*]{0,50}[:.*]|[ \t]*$)')),
     ('Proof', re.compile(LABEL + r'(?:Proof|PROOF|Evidence|EVIDENCE|Must fail|Checks?|CHECKS?|Return|RETURN|Report|REPORT)\b(?:[^\n.:*]{0,50}[:.*]|[ \t]*$)')),
-    ('who else is working', re.compile(r'who else|nobody else|no one else|\broster\b|\bmap\.md\b|status map|'
+    ('who else is working', re.compile(r'who else|nobody else|no one else|\broster\b|(?<![\w-])map(?:-[\w-]+)?\.md\b|status map|'
                                        r'message (?:them|each other|the others) directly', re.I)),
 ]
 
@@ -156,6 +156,10 @@ class Test(unittest.TestCase):
         text = 'Read /m/playbooks/roles/worker.md, then /m/playbooks/roles/reviewer.md. Review commit abc. Nobody else.'
         self.assertEqual(problems(text), [])
         self.assertEqual(problems(text.replace('Nobody else.', '')), ['who else is working'])
+
+    def test_map_names(self):
+        for name, missing in (('MAP-b3.md', 0), ('work/map.md', 0), ('M4-maps.md', 1), ('sitemap.md', 1)):
+            self.assertEqual(len(problems(self.GOOD.replace('Who else is working: MAP.md', name))), missing, name)
 
     def test_brief_path_is_followed(self):
         self.assertEqual(problems(f'You are k1. Your brief is {self.root}/k1.md. Follow it.'), [])
