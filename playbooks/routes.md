@@ -6,6 +6,8 @@ Scale research to the question and the consequence of being wrong. A Light factu
 
 Keep facts, inference, options, and uncertainties distinguishable. Compare viable options against the user's actual constraints; recommend one when asked and explain what evidence would change it. Cite material claims with usable source pointers. A source count is coverage information, not proof of correctness.
 
+**When asked to cover a whole collection**, list the in-scope items by stable ID, including links and attachments separately from their parent. For each, record what you inspected and a finding or reason to skip. Mark samples, blocked reads and missing results explicitly. Match returned IDs against the list after delegation, even if the totals agree. Reassign or inspect missing items from failed workers within the original scope and permissions. Claim full coverage only when every required item has inspection evidence.
+
 Start with the decision or question, not a keyword dump. Turn it into 3–5 non-overlapping, falsifiable subquestions: what is true, what varies by version/context, what would rule an option out, and what missing fact could reverse the recommendation. For broad topics where parallel research workers are available, assign each track a distinct angle, time frame, and bounded search budget (roughly 8–12 lookups), cancel stalled stragglers rather than blocking the synthesis, and return partial verified findings plus explicit gaps instead of looping. Use search for discovery and read the actual source for claims. A snippet is a lead. A vendor page supports what the vendor promises; it does not establish independent performance or reliability.
 
 Choose angles from this list, keeping those the decision turns on:

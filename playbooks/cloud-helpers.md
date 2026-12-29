@@ -1,12 +1,14 @@
 # Cloud helpers
 
-A **cloud helper** is a helper that runs in its own cloud session on the user's existing plan, so its installs, builds and tests do not load this computer. In stack and split, cloud is the default place for helpers once [setup](#set-up-once) is recorded in the profile. The lead (Bonkar, an Ethan or a site lead) stays on this computer and starts, answers and checks them. Each helper gets its own cloud machine, so heavy jobs do not share processors.
+A **cloud helper** is a helper that runs in its own cloud session on the user's existing plan, so its installs, builds and tests do not load this computer. In stack and split, cloud is the default place for helpers once [setup](#set-up-once) is recorded in the profile. The lead (Bonkar, an Ethan or a site lead) stays on this computer and starts, answers and checks them. Check whether sessions get separate machines or share a host.
 
 Everything passes through one private git repo, the **hub**. Code goes in on `code/<project>/<batch>`, work comes back on `work/<batch>/<name>`, and messages and states live on `mail/<batch>/<name>`. [`scripts/cloud_mail.sh`](../scripts/cloud_mail.sh) handles the mail; run it with no arguments for its commands.
 
 ## Where each helper runs
 
-Decide per helper, before the launch check.
+Before uploading anything, choose a provider and host authorized for this project, these inputs and the cost. Approval for one provider stays there. Require the user's requested tier on that route. If it is unavailable, use an authorized route that supports it or mark that step blocked.
+
+Use only routes that passed [setup](#set-up-once). On a shared remote machine, give each helper a separate checkout and ports, start one checkpointable job and increase concurrency only within measured CPU, memory, disk and runtime limits. Count all jobs on that machine together.
 
 | Run it in the cloud | Run it on this computer |
 |---|---|
@@ -14,7 +16,7 @@ Decide per helper, before the launch check.
 | Several heavy jobs at once, or this computer is over its [load limit](delegation.md#machine-capacity) | Work that needs a secret, a connector or another provider's model (a review by another model family) |
 | | A job of under about five minutes, where sending the code would take longer than the work |
 
-**Private is not a reason to stay here.** The hub is the user's own private repo and they agreed to it at setup, so private code, design files, pictures and notes a helper needs may go there. Passwords, keys, sign-in cookies and real customers' records stay out; use made-up ones.
+**Private is not a reason to stay here.** The hub is the user's own private repo and they agreed to it at setup, so private code, design files, pictures and notes a helper needs may go there and to any provider approved for the project. Passwords, keys, sign-in cookies and real customers' records stay out; use made-up ones.
 
 When one step needs this computer, name that step in the brief, run only that step here, and send the rest to the cloud. What cannot go runs here at normal speed. A cloud helper cannot reach the user's bookmarks, notes or drives. Search them here before you brief it, and put the finds it needs in the brief (the link, what to take from it, and what a picture shows, in words), never the whole archive.
 
@@ -31,7 +33,7 @@ A local label needs a reason from the right side of the table, from the exceptio
 
 Run locally, and say so in one plain line, when setup is missing (offer it in the same message), the host has no tool that starts cloud sessions, or the profile lists the project as local only. A refused start covers that one start, so handle it as [start limits](#start-limits) says and keep using the cloud. A locally run helper follows the usual capacity rules. Cloud helpers do not count toward the local worker cap.
 
-**The lead decides how many run at once.** Launch one for each part of the work that can finish on its own, without asking the user for a number. A number the user has given wins. The machines cost nothing extra. The model work inside them spends the plan like any local helper, so when a provider reports a usage limit, stop starting new ones and follow [plan limits](delegation.md#plan-limits).
+**The lead decides how many run at once.** Launch one for each part of the work that can finish on its own, without asking the user for a number. A number the user has given wins. The model work inside them spends the plan like any local helper, so when a provider reports a usage limit, stop starting new ones and follow [plan limits](delegation.md#plan-limits).
 
 ## Send the code
 
@@ -77,7 +79,7 @@ Use the hub clone named in the profile, a batch name no earlier batch used, and 
    - permission for small fixes in a file whose owner has finished, when that saves another round
    - the roster pasted in (names, areas, owned paths), since a cloud helper cannot open the status map. They message each other by name through the mail script
 2. Name the batch once, from the project, in words the user would use: `cloud_mail.sh <hub clone> <batch> lead about batch 'Mail review'`. Then send the brief as the helper's first mail: `cloud_mail.sh <hub clone> <batch> lead send <name> @<absolute path of the brief>`.
-3. Run the saved cloud task once per helper with the text `batch=<batch> name=<name>`, in the order [start limits](#start-limits) gives. The same task can run many helpers at once. Write each returned session ID on the status map, in a row that starts with `[cloud]`, then run `cloud_mail.sh <hub clone> <batch> lead about <name> <session ID> '<plain title>'` from the project, so a status page can show who the helper is. A plain title says what the helper is doing in a few everyday words, such as `Fix export dates`, with no code, helper name or `[cloud]` in it. Do it for every helper, including replacements. Every session has the same name on the provider's own site, so this record is the only place that tells them apart.
+3. Use the recorded launch method once per helper with the text `batch=<batch> name=<name>`, in the order [start limits](#start-limits) gives. The same task can run many helpers at once. Write each returned session ID on the status map, in a row that starts with `[cloud]`, then run `cloud_mail.sh <hub clone> <batch> lead about <name> <session ID> '<plain title>'` from the project, so a status page can show who the helper is. A plain title says what the helper is doing in a few everyday words, such as `Fix export dates`, with no code, helper name or `[cloud]` in it. Do it for every helper, including replacements. Every session has the same name on the provider's own site, so this record is the only place that tells them apart.
 4. Start one watcher for the whole batch as a background command, then end your turn: `cloud_mail.sh <hub clone> <batch> lead watch 7000 1500 <name> <name>`. Give the background command a longer time limit than the watch. Its exit wakes you. Nothing polls and waiting costs no tokens.
 
 ### Start limits
@@ -102,7 +104,7 @@ A saved task accepts a limited number of starts an hour, shared by every thread 
 | `TIMEOUT` | run `status`, then restart the watcher |
 
 - **Fresh helper:** give it a new name, so it does not get the old one's mail and state. Restart the watcher with the names still running plus the new one. Bring back finished work that does not depend on the failed part.
-- **Waking a helper that ended its turn:** `claude -p "Read your mail" --cloud <session ID>`. Send its mail first. It takes seconds, and its files and installed tools are still there, so wake the same helper for fixes and later rounds of its own work. Use a fresh one for independent review, for unrelated work, or once its history has been summarized twice. Mail to a finished helper reopens it for the watcher, but only the wake makes the helper read it.
+- **Waking a helper that ended its turn:** send mail first, then use the tested resume method for that session (Claude only: `claude -p "Read your mail" --cloud <session ID>`). For a paused shared machine, resume the host first. Wake the same helper for fixes and later rounds of its own work, since its files and installed tools are still there. If the session is gone, start a fresh helper from the saved branch and checkpoint. Use a fresh one for independent review, for unrelated work, or once its history has been summarized twice. Mail to a finished helper reopens it for the watcher, but only the wake makes the helper read it.
 
 ## Bring the work back
 
@@ -116,7 +118,7 @@ A saved task accepts a limited number of starts an hour, shared by every thread 
 - Push after every finished step. The machine can restart, pause or be wiped, and only pushed work is sure to survive. After a restart, check what finished before rerunning anything.
 - Run `wait 1` for new mail before any run longer than five minutes and after each push.
 - Set your state before any long command, with the expected minutes in the note. Run anything longer than the tool's time limit in the background with its exit code written to a file, and stay in your turn waiting on that file, since an idle machine can be paused mid run. Leave a core free, such as three test workers on a four core machine.
-- Run the checks your change can affect. The lead runs the full suite on the merged result, so run it here only when the brief asks. The machine is Linux and you are root, so tests about file permissions, desktop paths or Mac features can fail for that reason alone. When a Mac project's tests fail on a missing `/private/tmp`, create it and run them again. Run a failing test on the untouched code too before calling it yours, and list the ones that fail on both.
+- Run the checks your change can affect. The lead runs the full suite on the merged result, so run it here only when the brief asks. Check the OS and user. On Linux as root, tests about file permissions, desktop paths or Mac features can fail for that reason alone. When a Mac project's tests fail on a missing `/private/tmp`, create it and run them again. Run a failing test on the untouched code too before calling it yours, and list the ones that fail on both.
 - When Playwright cannot find its browser and the download is blocked, use the one already installed. List `/opt/pw-browsers`, make a folder such as `/tmp/pwb` with a link at the exact path under it that the error names, pointing to the installed browser of the same kind, and run the tests with `PLAYWRIGHT_BROWSERS_PATH=/tmp/pwb`. The version can differ from the project's, so say so in the report and leave exact screenshot comparisons to the lead.
 - Use the same [calls](delegation.md#calls) in mail. Line one is the call in about 40 words. Cloud helpers share no files, so detail the receiver needs goes below that line in the same mail, under a page. Send one message to several helpers at once with `send a,b,c`. Write to the lead only to ask, or for a Red light only it can clear, because each message wakes it.
 - After `ask` or `blocked`, stay in the turn and keep running `wait 540` for up to 30 minutes, since a helper that ended its turn does not see new mail.
@@ -130,12 +132,12 @@ Offer this the first time stack or split would use it, in plain words: helpers r
 
 1. **Create the hub**, an empty private repo with a one-line README. Clone it to a lasting folder.
 2. **Give the cloud access to that repo only.** The user does this click. For Claude, it is the [Claude GitHub App](https://github.com/apps/claude/installations/new) with "Only select repositories" and the hub picked. Avoid routes that hand over a personal GitHub token, since that opens every repo the token reaches.
-3. **Create one saved cloud task** with the hub as its source. In Claude Code that is a scheduled task with no schedule, started with the run action. Give it:
+3. **Configure the provider's launch and resume methods** with the hub as the source and private connectors disabled. In Claude Code create a scheduled task with no schedule, started with the run action. Give it:
    - no connectors (`clear_mcp_connections: true`)
    - `disallowed_tools` with `mcp__*` plus one `mcp__plugin_<plugin>_<server>__*` entry for each account plugin that brings tools, plus the resource readers (`ListMcpResourcesTool`, `ReadMcpResourceTool`, `ReadMcpResourceDirTool`), `ListConnectors`, `SearchMcpRegistry` and `PushNotification`, which would ping the user's phone for every helper. An allowed-tools list restricts nothing, and account plugins such as mail load even with no connectors attached.
    - the standing prompt below
-4. **Test it** with two helpers and made-up content. Each asks the other a question, pushes a work branch, looks for mail, chat and drive tools with the tool search, and reports what it found. Pass means both answers arrived, the watcher woke you, and no private tool was visible.
-5. **Record in the profile:** hub address and clone path, task ID, test date, and any project that stays local.
+4. **Test each new or changed route** with a synthetic assignment from the hub. Have the helper report blocked, verify the watcher wakes the lead, reply and wake the helper. Confirm it reads the reply, pushes a result and recovers it after a session restart. Before parallel use, have two helpers exchange a question each and verify both replies and work branches. Check that neither can reach private mail, chat or drive tools. A successful launch alone leaves setup incomplete.
+5. **Record in the profile:** provider, host and isolation, approved scope, verified tier, launch and wake methods, hub address and clone path, task ID if any, test date and local-only projects.
 
 Standing prompt for the task:
 

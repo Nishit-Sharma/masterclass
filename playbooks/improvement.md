@@ -27,6 +27,7 @@ Select from actual project surfaces rather than treating “improvement” as a 
 | Weak or misleading green checks | Identify the contract and introduce a credible wrong behavior on an isolated copy. |
 | Slow app or expensive feedback loop | Measure the user wait or CI phases before selecting an optimization. |
 | Auth, persistence, migration, or external effects | Map affected trust/data boundaries and recovery requirements; use applicable security or platform methods. |
+| A command-line tool, script or API that agents use | Before changing it, [try one real task through its documented interface](retrospective.md#evidence-led-retrospective) and count the extra calls recovery takes. |
 | Documentation, teaching, or agent instructions | Check audience task, source coverage, worked examples, navigation and observable completion. More prohibitions alone are not better guidance. |
 | Opportunity rather than a defect | Look for it in repository evidence such as unfinished intent (stubs, half-wired flags, open TODOs), behavior the docs promise and the code lacks, lopsided surfaces (create without delete, export without import), and the capability existing pieces make cheap next. Explain who benefits, what changes, and the cheapest useful probe. Keep speculative features separate from repairs. |
 

@@ -2,7 +2,11 @@
 
 Use when the user asks for reflection or for workflow improvement. When the user has asked for ongoing improvement of delegated work, retro about one worker run in five, failed or friction-heavy runs first, and decide yourself which findings to pursue rather than handing back the whole list. Bound the source set: sessions, dates, project, query, and included/excluded artifacts. Inspect relevant original user turns and tool/result pairs rather than treating an assistant summary as proof. Distinguish a confirmed failure, a user report, an untested claim, and a plausible cause. Report coverage and unavailable sources; a sample is not an exhaustive audit.
 
+Before changing a tool or workflow, use its documented interface for one real task through completion or the first blocker. Count extra recovery calls and record the first step where recovery requires undocumented or private knowledge. Separate defects, friction and behavior to preserve.
+
 For each candidate record: event and source pointer, observed impact, mechanism, existing safeguard, proposed prevention, and a regression scenario. Read existing checks and CI before inventing another check. Determine whether the check was absent, not run, or running against the wrong artifact.
+
+When revisiting advice, compare the action it recommends with an actual run. Call it covered only when a run or a focused probe shows the current process catches the same failure. Mark missing evidence unverified. If the process misses, [trace why](#trace-failure-to-the-missing-mechanism).
 
 ## Choose the strongest fix
 
@@ -35,15 +39,18 @@ For a blinded comparison of instruction variants:
 
 - Hide the test from candidates: no eval, test, judge, rubric or benchmark in any path or prompt they see, an organic user request, no mention of other candidates, and no request to list what they applied. Judge rule-following from the files they opened and the output, not self-report.
 - Fix the variants, tasks, checks, exclusion rule and promotion threshold before running, against an unmodified control on the same task and model. Pilot the baseline once for ceiling or floor effects. Use a 3–6 item rubric only where checks cannot decide.
+- Before scoring, decide which checks judge an event even if later corrected and which judge the final state. Test the grader against hand-labeled valid alternatives, near misses, abstentions, early exits and corrected errors. Keep each step's score. A failed or missing required step fails the run regardless of the average.
 - Count every assigned run, dropouts included, before slicing to the runs that complied. Gaps inside the spread are inconclusive.
 - Compare variants task by task, list which tasks flipped between pass and fail, and rerun each flipped task before crediting the change.
 - The judge sees sanitized labels and scores both sets in one pass; for pairwise judging, swap the order across two passes, count flips as ties, and check whether winners are just longer.
 - Read every output yourself; disagreement with the judge means bias or an ambiguous rubric. For prose or judgment, give the user blinded baseline-versus-variant pairs.
 - Keep operational, security and policy guardrails until enforcing code exists and passes, and delete the prose once the check that replaced it passes.
 
+**Optional experiment on evaluation wording.** If you suspect the test setting changes behavior, you may run a separate paired trial within budget. Give fresh sessions the same held-out task, once as ordinary work and once explicitly labeled as an evaluation. Keep the model, tools, limits and hidden checks identical. Repeat any difference before reporting it. Keep these trials out of promotion scores and draw no conclusion about motive.
+
 ## Evaluate a skill
 
-- **Cases:** build them from shipped before-and-after examples, hold some back with their expected results hidden from whoever edits the skill, and run every case without the skill as a baseline. Add at least one neighboring legitimate task when a new strong default might overreach.
+- **Cases:** build them from shipped before-and-after examples, hold some back with their expected results hidden from whoever edits the skill, and run every case without the skill as a baseline. Add at least one neighboring legitimate task when a new strong default might overreach. For a claim that practice improved a skill, test an unfamiliar related task, then repeat the original to check retention. Score the two separately.
 - **Runs:** give a fresh evaluator the skill, a realistic request and raw inputs, withholding the expected response and the author's diagnosis. Ask for the actual requested artifact, not a recitation of the skill, and review outcome and side effects afterward. Run the baseline from an empty folder with no inherited instruction files, memory or installed skills, and label any run that could not avoid them as possibly contaminated.
 - **Scoring:** score separately whether the agent loaded the right reference and whether it followed it, and whether the result is correct apart from whether it matches what shipped, since shipped work can be flawed.
 - **Paid runs:** before a paid eval, write the decision each outcome triggers, planted decoys and a spend cap; dry-run it free, then run a priced pilot the user approves. Trust a judge only after it agrees with hand labels, comes from another model family, and catches a planted broken case. Keep briefs, outputs and reviews in a durable project folder so a later retrospective can audit them.
@@ -51,7 +58,7 @@ For a blinded comparison of instruction variants:
 
 ## Mine a session for skill edits
 
-Look for user corrections, commands and quirks discovered the hard way, context the user supplied that could have been fetched, checks skipped or run on the wrong artifact, and skills that should have triggered. Keep a finding only if it will hold in six months, changes what a future agent does, and routes to an existing skill that does not already say it; drop drifting details (hashes, versions, counts), tune the trigger of a skill that should have fired, and send anything a check could enforce to a backlog. Present accepted, rejected (with reason) and backlog items, wait for approval, and fix a misbehaving skill in its own change, not inside feature work.
+Look for user corrections, commands and quirks discovered the hard way, context the user supplied that could have been fetched, checks skipped or run on the wrong artifact, and skills that should have triggered. Keep a finding only if it will hold in six months, changes what a future agent does, and routes to an existing skill that does not already say it; drop drifting details (hashes, versions, counts), tune the trigger of a skill that should have fired, and send anything a check could enforce to a backlog. Keep rejected suggestions with the reason and the evidence that would warrant reopening them. Present accepted, rejected and backlog items, wait for approval, and fix a misbehaving skill in its own change, not inside feature work.
 
 ## Discipline gates for skill or instruction changes
 

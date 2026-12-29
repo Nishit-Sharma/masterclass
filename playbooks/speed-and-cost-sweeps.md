@@ -131,7 +131,7 @@ Tag `AI COST WIN`. The number is the price of one finished task, with task succe
 4. **Sort every instruction** into keep, rewrite, delete or move. Keep what the model cannot know and fixes for mistakes seen in real runs. Rewrite shouted commands as plain descriptions. Delete what the model does unasked. Move anything that changes per user or request after the cached part.
 5. **Load rare tools on demand.** Leave a one-line pointer for a tool that few runs use (under about 20%). Keep a tool loaded when the first turn needs it or the model reaches for it anyway.
 6. **Keep the start of each request identical,** byte for byte, with tools in a fixed order. The cache rules are under **Harnesses** in [agent instructions](writing.md#agent-instructions-make-the-next-action-unambiguous).
-7. **Save large output to a file** and return its path, size and last lines, so nothing is lost and later turns stay small.
+7. **Save large output to a file** and return its path, size and last lines. When changing how a tool condenses results, test a batch with a known exception and a failed call. Verify the summary preserves the total, all exceptions and failed calls, and working source pointers both immediately and after resume.
 8. **Fix the tool errors that repeat.** Each one costs a retry and leaves confusing text behind.
 9. **Shorten summaries** and keep the full history in a file the agent can search. Pass back any reasoning items the provider returns.
 10. **Test** on a fixed set of real tasks worded the way users write, before and after. Compare success, price per task, turns and errors. Where there are live users, confirm it on a small share of them.
