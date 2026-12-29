@@ -40,6 +40,8 @@ Use the smallest authorized input through the actual entry point, transport, aut
 
 If a boundary is inaccessible, finish independent work and record exactly what is blocked, why, who can unblock it and the next permitted check. A simulated service or pasted device transcript tests only the substitute path. Ask early for setup that blocks the real slice; elapsed time and local success do not satisfy that gate.
 
+The early slice proves the route. The finished work still needs its own [full pass on the real path](verification-methods.md#try-it-for-real-before-review) before review.
+
 **The slice is complete when** its required real boundaries have observed evidence on the target setup. Otherwise report local progress and keep the product gate open.
 
 ## Lifecycle and returned-data invariants
@@ -87,7 +89,7 @@ For deployments, migrations or persistent-data changes with material recovery ri
 
 Before publishing a package or changing its build, pack it and install the packed file in an empty project outside the repository. Import every declared entry in each format it ships, type check a small consumer, and run the tests against the built output. Tests inside the repository miss absent files, wrong export paths and broken types.
 
-Delivery names the verified scope, actual launch/setup result, checks and their dates/revisions, limitations and unresolved required gates. Perform authorized launch/setup steps before claiming that outcome; if launching would exceed authority, report the exact pending action instead. A usable launch command without an observed launch is setup documentation, not launch evidence. Report remaining manual user steps plainly. Passing counts support the covered checks; readiness requires the agreed journey evidence. Describe residual uncertainty rather than promising no bugs.
+Delivery names the verified scope, actual launch/setup result, checks and their dates/revisions, limitations and unresolved required gates. When you hand someone a build to try, list each promised part it lacks before they start. Perform authorized launch/setup steps before claiming that outcome; if launching would exceed authority, report the exact pending action instead. A usable launch command without an observed launch is setup documentation, not launch evidence. Report remaining manual user steps plainly. Passing counts cover only their own checks; readiness needs the agreed journey evidence. State what is still uncertain rather than promising no bugs.
 
 Keep the handoff actionable: what the user can do now, on which setup and mode; which required path remains unproved; the exact next permitted check and its owner. For example, “The local fixture journey passes, including restart restore; the live provider route is pending account login” is more useful than “everything works except deployment.” An optional improvement is not a blocker; an untested required boundary is not an optional follow-up.
 
