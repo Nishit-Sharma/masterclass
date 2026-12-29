@@ -118,7 +118,7 @@ Tag `BUG HUNT`. Finds bugs that normal tests miss: two things at the same time, 
 **Fire every write twice.** Do this first when the app has write endpoints, webhooks or jobs. It is mechanical, so it covers all of them and the 5-place limit below does not apply.
 - Build the list from the code, and make the test fail when a write on it has no case.
 - For each one, take from the product what a repeat should do, since two identical notes can be right and two identical charges are not.
-- On test data, hold two identical calls at one barrier and release them together, then send one again after the first finishes. Compare saved records and outside effects (emails, charges), not only the replies.
+- On test data, with outside services faked or in test mode, hold two identical calls at one barrier and release them together, then send one again after the first finishes. Compare saved records and outside effects (emails, charges), not only the replies.
 - Anything that duplicates or breaks goes through steps 6 and 7. Report what the test caught.
 
 **Then hunt in depth:**
