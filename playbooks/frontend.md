@@ -302,7 +302,7 @@ You see what you meant to build. A stranger sees the screen. Every new page, new
 5. Fix every fault it found that the pictures bear out, rerun the page check, and send new pictures to a new reviewer. **Three rounds at most.** After the third, stop polishing: change the idea, or show the user the page with its scores and what is still weak.
 
 ```text
-You have never seen this before. Use only the pictures in <folder>. Open every one.
+Lookup only: change nothing. You have never seen this before. Use only the pictures in <folder>. Open every one.
 1. In one sentence: what is this, who is it for, and what idea is its look built on? If you can't tell, say so.
 2. Score 1 to 10, naming the picture that proves each score. Start at 6, which means tidy but could be any template.
    7 is clearly made for this subject. 8 is composed on every screen, phone included.
