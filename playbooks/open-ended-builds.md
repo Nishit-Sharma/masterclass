@@ -26,7 +26,7 @@ Then show one screen in plain language:
 - Your recommended route (from section 2), in one line each.
 - At most three questions, each answered by picking from two or three choices.
 
-Get one yes, or apply the stated defaults if they say "just go". This yes is the first-plan approval the [approval rule](compatibility.md#permissions) asks for; when the work lands in an existing project, build the plan with the [design step](engineering.md#inspect-and-design) first. Pin the result as the brief in the project's agent instructions file and in the [checkpoint](checkpoints.md). This is the idea lock. A handoff spec from another session is draft scope; show the one-screen summary above for it and get a yes before building the optional integrations it lists.
+Start at once on the parts that can be undone, and wait for a yes only on what the [approval rule](compatibility.md#permissions) keeps for the user; "just go" accepts the stated defaults. When the work lands in an existing project, build the plan with the [design step](engineering.md#inspect-and-design) first. Pin the result as the brief in the project's agent instructions file and in the [checkpoint](checkpoints.md). This is the idea lock. A handoff spec from another session is draft scope; show the one-screen summary above for it, and leave the optional integrations it lists until the user asks for them.
 
 Treat each later message as a change to the pinned brief, not a new project. Restate it in three parts: what changes, what is reversed, and what is queued as a separate ask. Apply the change at the next safe point unless they say stop.
 
@@ -55,7 +55,7 @@ For each consequential choice:
    - installed stack skills or project instructions that state their preferred stack
 
    These are evidence of preference. Still check that they fit this job.
-2. **Name two or three real candidates**, led by the strongest recent one, [however early it is](engineering.md#pick-what-works-whatever-its-age), with the obvious default as the fallback.
+2. **Name two or three real candidates**, led by what the user already runs when it can do the job, tried and measured, then the strongest recent one, [however early it is](engineering.md#pick-what-works-whatever-its-age), with the obvious default as the fallback.
 3. **Check them against current primary sources**, with dates:
    - official docs and release notes
    - pricing and limits pages

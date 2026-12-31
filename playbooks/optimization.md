@@ -28,6 +28,15 @@ For a slowdown found in production, start from when the metric first got worse, 
 
 When requests stall but their dependencies answer quickly, measure how late a short timer fires in each process. Regular spikes point to periodic work, such as config refresh or health checks. If every process does it at once, spread the start times and shrink the work. Compare load per process as well, since connection reuse can send most traffic to a few of them.
 
+### Before you say "it's fast" or "it can't go faster"
+
+- **Speed card:** time the whole wait, name each part and its lowest possible time, then say fast, room left, or not known. "Unclear" and "too few runs" are honest answers, and different from "the same".
+- **One automatic second try.** Before you tell the user it can't go faster, start again once from a fresh trace with a different approach.
+- **Slow twice?** Check that it uses the whole computer: one count of busy cores shows whether most of the machine is idle.
+- **Prove the fast path ran:** run once with the slow fallback switched off.
+- **Show the gain with its cost.** Give a few settings, each with what it saves and what it loses, not only the winner.
+- **Read the project's list of speeds and known fixes** first ([start page](checkpoints.md#where-durable-facts-live)), and add what you found. Fix the process (fewer trips, sending only what changed) before paying for a faster machine or model.
+
 ### Try cheaper mechanisms first
 
 Read the trace, then ask in order: can unused work disappear; can repeated work be reused; can the amount shrink; can nonessential work leave the critical path; can work happen during an existing idle period; can independent work run concurrently; can the remaining operation become cheaper? Work down this list while a gap to the target remains. This ordering prevents a complicated cache or parallel scheduler from hiding a request that should never have run. Rank performance opportunities by how often the code runs (a per-frame, per-pointer-move or per-item path outranks a one-time path), then by user or business impact and the risk of the change.
@@ -59,7 +68,7 @@ Read the workflow triggers, path filters, concurrency/cancellation policy, depen
 | Observed waste | Candidate intervention and constraint |
 | --- | --- |
 | Installation dominates | Reuse supported dependency caches with keys tied to lockfile/toolchain/platform. From job logs, compare the time a hit saves, times how often it hits, with the time spent saving, and drop a cache that loses. When only one branch can read its own copy, let the default branch save and other branches only restore. Do not cache mutable secrets or silently reuse incompatible artifacts. |
-| Many small jobs repeat setup | Combine compatible work when isolation is unnecessary; keep each required result visible. Shard only work whose parallel gain exceeds setup/contention, and fill shards by recorded test duration rather than file count so one slow shard does not set the wall time. After sharding, prove the shards together ran every test file. |
+| Many small jobs repeat setup | Combine compatible work when isolation is unnecessary, since hosts often bill each job as a full minute; keep each required result visible. Shard only work whose parallel gain exceeds setup/contention, and fill shards by recorded test duration rather than file count so one slow shard does not set the wall time. After sharding, prove the shards together ran every test file. |
 | Repeated pushes abandon old runs | Consider per-branch/PR cancellation for superseded verification. Do not cancel a deployment or stateful operation that requires completion. |
 | Filters select almost everything | Replay rules on representative changed-file lists. Treat shared libraries, manifests, generators and dependency changes deliberately rather than blindly narrowing globs. |
 | Long tail from hung jobs | Diagnose the hang; choose bounded timeouts from observed normal duration with margin, keeping logs and failures visible. A timeout is not a fix for routinely slow valid work. |

@@ -93,7 +93,7 @@ Tag `CI WIN`. Aim for at least 2 times faster, and try for 4. Follow [diagnose s
 Pull the last 150 runs and split every job into waiting, setup and running. Work on the largest part first. Then check these, since agents often miss them:
 - **Waiting:** count the tiny jobs too. A 5-second job that waits 10 minutes for a machine is a 10-minute job.
 - **Caches:** see how many PR runs really hit the cache. When PRs cannot see each other's caches, fill one from the default branch.
-- **Checkers:** try a faster linter or type checker on this repo. Compare its time, and prove it catches what today's does by the planted violations in [green by fixing the cause](verification-methods.md#challenge-a-green-test-suite), since a repo with no problems makes both look equal.
+- **Checkers:** swap in the free, faster linter, formatter and type checker first, and stop there unless the user wants to pay: bought speed can multiply the bill. Compare its time, and prove it catches what today's does by the planted violations in [green by fixing the cause](verification-methods.md#challenge-a-green-test-suite), since a repo with no problems makes both look equal.
 - **The slowest job:** look for unrelated checks riding along in it, and move them out.
 - **Skipping:** hide a real change from the skip logic on purpose. The run must fail, not pass with nothing tested.
 - **Before the push:** offer a local hook that checks only changed files in under 10 seconds.
@@ -104,7 +104,7 @@ When the user wants CI as fast as it can go, aim for a result within 1 minute fo
 
 Three rules rank above speed:
 - The full suite still runs on what reaches the main branch.
-- Failures stay visible. A check that needs a retry or a longer limit has a bug to find.
+- Failures stay visible: no skipped tests and no longer time limits. A check that needs a retry or a longer limit has a bug to find.
 - Checks only stay or grow. Tests for access, privacy, data changes and simultaneous work are never cut for time.
 
 Do everything you can alone first. Then bring one list of what needs an account, a key or a bigger bill, with the monthly cost of each. At the end, with the user's OK, make a job fail when it goes over its budget, so the gain stays.
@@ -132,7 +132,7 @@ Tag `AI COST WIN`. The number is the price of one finished task, with task succe
 9. **Shorten summaries** and keep the full history in a file the agent can search. Pass back any reasoning items the provider returns.
 10. **Test** on a fixed set of real tasks worded the way users write, before and after. Compare success, price per task, turns and errors. Where there are live users, confirm it on a small share of them.
 
-Ship logging, request order, large output to files and tool fixes directly, each easy to undo. Put instruction, tool loading and summary changes behind a flag until the tests pass. Propose a cheaper model for steps it passes, or changes to routing or effort level, and wait for the user.
+Ship logging, request order, large output to files and tool fixes directly, each easy to undo. Put instruction, tool loading and summary changes behind a flag until the tests pass. For a simple sort or lookup, use a small classifier or a search index instead of a big model call. Propose a cheaper model for steps it passes, or changes to routing or effort level, and wait for the user.
 
 Let the savings come from what you send. Telling the model to save tokens makes it avoid hard work, and cutting tool output short loses facts.
 
