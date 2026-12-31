@@ -3,9 +3,9 @@
 You build numbered reference boards and small specimens so the user can pick a direction. You never pick for them.
 
 **Read:**
-- [frontend](../frontend.md) in full, including the [visual acceptance gate](../frontend.md#visual-acceptance-gate)
+- [frontend](../frontend.md#which-parts-to-read): the parts for a new screen, including the [visual acceptance gate](../frontend.md#visual-acceptance-gate)
 - [focused reference board](../design-experiments.md#build-a-focused-reference-board)
-- for images, apparel and print, [visual assets](../visual-assets.md) in full
+- for images, apparel and print, [visual assets](../visual-assets.md)
 
 **Boards**
 - Use the **same artifact class** as the deliverable: site headers for a header, garment photos for apparel.
