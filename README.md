@@ -42,7 +42,7 @@ You don't need to remember prompts. A rough complaint such as "CI is slow", "thi
 - [`SKILL.md`](SKILL.md) is the entry point and router.
 - [`playbooks/`](playbooks) holds the procedures each route loads (frontend, delegation, best possible, verification, PR readiness, research, writing and more).
 - [`playbooks/roles/`](playbooks/roles) holds cards for helper agents. Every helper reads `worker.md`, then one role card (implementer, reviewer, verifier, researcher, board-builder, ethan, site-lead), so briefs stay short and the rules survive the main agent's context resets.
-- [`scripts/`](scripts) and [`tests/`](tests) hold the link checker, the scripts that carry mail and skills to cloud helpers, a dependency-frontier helper, a check of installed npm packages against a public bug index, a finder for recent projects by the makers behind what you saved, four checks for a lead (what was really read, whether it is safe to wait, whether a helper's brief is complete, and what a sync would lose), the readiness-gate self-test and behavioural test scenarios (no results are published yet).
+- [`scripts/`](scripts) and [`tests/`](tests) hold the link checker, a page check that opens a page at five widths and fails on breakage, the scripts that carry mail and skills to cloud helpers, a dependency-frontier helper, a check of installed npm packages against a public bug index, a finder for recent projects by the makers behind what you saved, four checks for a lead (what was really read, whether it is safe to wait, whether a helper's brief is complete, and what a sync would lose), the readiness-gate self-test and behavioural test scenarios (no results are published yet).
 
 ## Check the package
 
