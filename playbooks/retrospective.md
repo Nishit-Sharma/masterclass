@@ -26,7 +26,7 @@ After repeated visual or taste corrections, distill concrete anti-patterns and c
 - Generalize to the **component class level**: not one instance, and not an over-broad universal ban.
 - **Mark every inferred why** as inferred, for the user to confirm.
 - Prefer a lint rule or token restriction over prose when the pattern is matchable in code.
-- **Write down what the user said, propose what you inferred.** A correction they gave goes straight into the project's `DESIGN.md` or agent instructions (which must point to `DESIGN.md`). An inferred rule, a project skill or a lint setting waits for their yes.
+- **Write down what the user said, propose what you inferred.** A correction they gave goes straight into the project's `DESIGN.md` or agent instructions (which must point to `DESIGN.md`). A lint rule or test that enforces it goes in with the fix. A rule you inferred, or a new project skill, waits for their yes.
 
 ## Stop mistakes agents keep repeating in one repository
 
