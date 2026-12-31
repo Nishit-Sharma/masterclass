@@ -6,7 +6,7 @@ The [visual acceptance gate](frontend.md#visual-acceptance-gate) applies in full
 
 ## 1. Ask the user-owned facts first
 
-A cold start cannot discover these, and each one missed costs a full rejected round. Start from the user's kept designs for this brand as the gate describes, and restate their saved method (inputs and their roles, one prompt per concept) as the plan for new work. If a found file is missing or only a placeholder, say what it can support and continue with reversible reference work while asking. Then ask the rest in one message, with a recommended default for each:
+Start from the user's kept designs for this brand as the gate describes, and restate their saved method (inputs and their roles, one prompt per concept) as the plan for new work. Then ask the rest in one message, with a recommended default for each:
 
 - **Brand hierarchy and marks:** which name is primary, which logo/mascot must appear, and on which pieces (default: the official logo on every piece).
 - **Aesthetic lane:** two or three named examples the user likes (brands, shops, drops), and what to avoid.
@@ -14,7 +14,15 @@ A cold start cannot discover these, and each one missed costs a full rejected ro
 - **Platform and target:** the print-on-demand or shop platform, the exact shop/account to write to (prefer a test shop), and whether drafts must stay private.
 - **Roles:** which model or tool designs, which generates images, which reviews, if the user has preferences.
 
-Read the platform's current upload spec and capability per product before building any pipeline or fanning out workers: which placements (front, back, sleeve, all-over), sizes and print methods each blank actually allows. Brief only placements the product supports; a design for a placement the vendor cannot print is a wasted round. If it accepts a raster at a given size, deliver that; don't build vector or print-separation steps the platform doesn't need.
+Read the platform's current upload spec and capability per product before building any pipeline or fanning out workers: which placements (front, back, sleeve, all-over), sizes and print methods each blank actually allows. Brief only placements the product supports; a design for a placement the vendor cannot print is a wasted round. If it accepts a raster at a given size, deliver that.
+
+### Merch at full strength
+
+Open the installed `apparel-design` before the first concept, for its genre sheets, print-file checks and true-scale mockups. With or without it, a lead piece passes these or is "ok" at best:
+
+- **It reads from across a room.** One hero, the name or one figure, stands 3 to 5 in tall. A name of eight letters or more is at least 2.8 in tall and spans half the garment's width. Shrink the mockup to 160 px wide and write down what you can still read.
+- **It fails if it would work for any other group with only the name swapped.** Start from a printed thing in the group's own world (a ticket, a label, a sign), zoom in on the part people know it by, and carry its print effect all the way.
+- **It is placed in inches from the collar,** not centred on a canvas: left chest 3 to 4 in wide, full back 11 to 14 in wide, both starting 2.5 to 4 in down.
 
 ## 2. Approve references before designing
 
@@ -22,9 +30,9 @@ Run the gate's numbered board with the deliverable's artifact class (apparel pro
 
 ## 3. Keep generated images from reading as AI-made
 
-- **Use the user's references directly first:** when the user supplied images that fit the role, crop, scale, tint, mask or blend them before generating anything. Script-processed stand-ins (public-domain images pushed through filters to imitate a reference) count as generated and get the same checks.
+- **Use the user's references directly first:** when the user supplied images that fit the role, crop, scale, tint, mask or blend them before generating anything. Stand-ins made by filtering other images count as generated.
 - **Official kits before generation:** when the owner publishes usable art (a fan kit, press kit, brand kit or asset pack whose terms allow the use), build from those pieces as published before generating new art, and say which pieces came from where.
-- **Generate from images, not text alone:** pass the approved reference images to the generator as style inputs, each with its role in the prompt. Text-only prompts are for exploring subjects, never for matching a style the user picked. With references attached, say in one sentence what each contributes and spend the rest of the prompt on the content and what leads. Describing the look again in words competes with the picture.
+- **Generate from images, not text alone:** pass the approved reference images to the generator as style inputs, each with its role in the prompt. Text-only prompts are for exploring subjects, never for matching a style the user picked. Say in one sentence what each contributes and spend the rest of the prompt on the content. Describing the look again in words competes with the picture.
 - **Check for AI tells before showing:** put each output at full size beside its reference, and fix or drop it if it shows any of these:
   - even, unbroken line weight;
   - plastic or airbrushed shading, or a soft glow with no light source;
@@ -35,26 +43,26 @@ Run the gate's numbered board with the deliverable's artifact class (apparel pro
   - colour that matches no real printing or paint process;
   - captions, jokes or slogans that appear nowhere in the references.
 - **Finish toward the real medium:** process the keeper toward the medium the reference uses (line screen or halftone, grain, misregistration, a limited ink palette, or a vector trace for flat art), then recheck it beside the reference.
-- **Report the gap:** show each piece with its reference and the differences still visible. "Looks good" is not a check, and neither is a matching number such as blank area or element count. A reviewer who did not make the piece compares it with the reference at full size before the user sees it.
+- **Report the gap:** show each piece with its reference and the differences still visible. A reviewer who did not make the piece compares it with the reference at full size before the user sees it.
 - **Pause on a new reference:** when the user changes the guiding reference, stop the image batches that depend on the old one, restate the new target in one line, and get the user's OK before generating more.
 
 ## 4. Generate with official assets and a written method
 
 - Use official files for brand marks (logo, mascot, wordmark); an authorized photo of the real blank or another approved reference may join them. List every input with a numbered role in the prompt.
 - For a new mark, build it from one fact about the brand (its initial, its main action, or two of its ideas fused), simplify it until it reads at favicon size in one colour, and show it on three real touchpoints (app icon, page header, one physical item) before refining. When a symbol adds no idea you can name in a sentence, ship the wordmark alone. A mascot keeps its face readable at 48 and 24 px, and each pose moves the whole body (a lean, a squash, feet off the ground) rather than one limb.
-- Write one structured prompt per concept: item, placement, approved reference numbers, required marks, palette, what to avoid.
+- Write one prompt per concept in labelled lines: use, item and placement, reference numbers with their roles, scene, framing, light, palette, exact words in quotes, must keep, avoid. Add no object, slogan or brand the user did not ask for. For an edit, write `change only X; keep Y unchanged`, repeat it every round and change one thing at a time. The installed `imagegen` has worked examples.
 - For a series, write one template prompt with fixed parts (subject and how it sits in the scene, light, type layout, colour, marks) and named slots, then vary only the slots. Give each subject class its physical rule, such as vehicles resting on the ground, and a default for an empty slot. When text must stay sharp or the words change often, build the template in code: measure the reference (grid, margins, type sizes and weights, what the eye hits first), build it empty in your own fonts with every word and image as a variable, render it beside the reference, list each visible difference, then fix and render again. For the same room, person or product across pictures, write one exact description of what stays fixed (sizes, where doors and windows are, camera height and angle, features) and paste it word for word each time, with the first approved picture attached. Check each result against that picture for anything that moved.
-- Render flat front/back boards per concept so the user judges the garment, not a styled scene.
-- For posters and print pieces, limit the palette to 2–3 inks plus paper, with one illustrated scene, one display word group, and one information band.
-- Before promising a format (transparent background, print resolution, exact size), generate one probe image and inspect it (alpha channel, pixel size). Generators often return source-size images or soft semi-transparent alpha; [compatibility](compatibility.md) covers probing a capability before committing to a route.
-- Photoreal scenes that read as AI-generated get rejected as "AI slop"; prefer real or licensed photography and official art, and flag any generated scene as generated.
+- Show each garment concept front and back on a photo of the real blank at true scale. Flat art on a gradient hides size mistakes, and a styled scene hides the garment.
+- Posters and print pieces: 2 to 3 inks plus paper, one illustrated scene, one display word group, one information band.
+- Before promising a format (transparent background, print resolution, exact size), generate one probe image and inspect it (alpha channel, pixel size). Generators often return source-size images or soft alpha ([probing a capability](compatibility.md)).
+- Prefer real or licensed photography to a generated photoreal scene; label generated ones.
 - Save the method (prompts, asset roles, settings) beside the outputs so a later run can reproduce what the user approved.
-- **1:1 adaptations of a reference piece:** before generating, list what must carry over (effect, typeface class, placement, word count, colour count) and what must change (brand words only). Use only words from a user-approved list, and keep the brand name whole on one line. Check each output against that list side by side with the reference.
+- **1:1 adaptations of a reference piece:** before generating, list what must carry over (effect, typeface class, placement, word count, colour count) and what must change (brand words only). Use only approved words and keep the brand name whole on one line. Check each output against that list side by side with the reference.
 
 ### 3D models
 
 - **Pick the method by shape.** Write code for anything you could measure with a ruler (furniture, machines, buildings). Use a model generator or a sculpted asset for faces, animals, cloth and other organic shapes, which come out of code looking like toys.
-- **Get flat references.** Use one image per side at the same scale, with no perspective and no shadows. When you generate them, approve the widest view first (the front for a figure with arms out, the side for a four-legged animal) and make the other sides from that image, because sides generated separately disagree on markings and proportions. Scale them to one height and check that eyes, shoulders and feet line up. Never make the reference from the model's own renders.
+- **Get flat references.** Use one image per side at the same scale, with no perspective and no shadows. When you generate them, approve the widest view first (the front for a figure with arms out, the side for a four-legged animal) and make the other sides from that image. Scale them to one height and check that eyes, shoulders and feet line up. Never make the reference from the model's own renders.
 - **Agree on numbers before geometry.** List every part with its size, position, colour and the part it attaches to, and get the user's OK on the list.
 - **Build one part at a time.** Render it from the reference's angle, compare the two side by side, and stop after three rounds of fixes to show the user the gap that remains.
 - **Test the whole route early.** Load a rough version into the real app before adding detail. Then take the hardest part all the way through (model, bake, export, view in the app) before repeating the steps on the rest.
@@ -72,5 +80,4 @@ Run the gate's numbered board with the deliverable's artifact class (apparel pro
 - **Calibrate before an unattended batch** (more than about ten pieces, overnight runs, or a worker fan-out): rate five varied pieces with the user, record an independent reviewer's calls on the same pieces before it sees the user's verdicts, and start only when at least four of five match. If they do not, give the reviewer the disagreements as examples and recalibrate on a fresh five. Without an independent reviewer, label the check as self-review and leave the batch pending. Deliver the batch as a shortlist awaiting the user's pick, with an indexed contact sheet of every candidate and verdict.
 - Visual review runs in a worker that returns verdicts and contact sheets ([keep the orchestrator thin](delegation.md#keep-the-orchestrator-thin)).
 - **Static UI asset slots:** when placing static visual assets into an interface, trace each required slot from a nonempty asset file through its code call site to its rendered visible bounds; keep dynamic or user-supplied imagery dynamic rather than freezing it as static files.
-- Produce and upload only items the user named.
-- Ask before the first upload, then upload drafts to the named target (see the external-write invariant in [SKILL.md](../SKILL.md)), then capture the platform's own mockups for the user's final review.
+- Produce and upload only items the user named. Ask before the first upload, send drafts to the named target, then show the platform's own mockups for the final review.
