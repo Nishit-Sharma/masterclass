@@ -49,7 +49,7 @@ Most plain-looking work has one cause: it never shows what it is about. An app f
 4. **Give it one treatment** and reuse it: the plain photo in one light, or two flat colours (`node <skill-root>/scripts/treat_photo.mjs IN OUT.png engrave|halftone|dither INK PAPER`). For an app, design the picture's other states too: live, asleep, offline, none yet.
 5. **Draw the page anyone would get,** in grey boxes: for an app, a title, a count, a stack of equal cards and a dashed "Add" box. Sketch two more that the picture leads, each with a different outline, and build one of those. If the boxes would suit a bakery, a law firm and a hospital, the outline is still the default.
 
-**Check it:** hide every word on the first screen. If a stranger could not say what it is for, go back to line 1. `page_check.mjs --needs-picture` prints how much of the first screen is picture and fails when a width has none.
+**Check it:** `page_check.mjs PAGE --needs-picture "what it shows"` fails a first screen with no picture and saves each one with its words hidden. Open those. If a stranger could not say what the page is for, go back to line 1. Waves, grids, glows, contour lines and textures are backgrounds, never the picture, whatever the brand is called: a car detailer needs a car. "No photos yet" is a reason to search, generate or draw one, not to go without.
 
 A dense tool people work in all day (a table, an editor, a console) may skip the lead picture when its own live content already is the thing they came for. Say so in one line. So may a project whose accepted design has none, and a brief that asks for no pictures.
 
@@ -286,7 +286,7 @@ Function and appearance are separate gates, checked in the order below on the fi
 
 - Exit 0 means nothing it looks for is broken, 1 means something is, 2 means it did not run. Never report 2 as a pass: say so and look by hand at those widths.
 - Run it on every route and theme you changed, after the last edit, and fix the cause rather than hiding it. A drawn product window may crop its words: name it with `--drawing`. Give each `--allow` a reason in the handoff.
-- On a new screen or page add `--needs-picture`: it fails when a first screen has no picture. Name a picture built from HTML with `--drawing`.
+- On a new screen or page add `--needs-picture "what it shows"`, and open the pictures it saves without words. Name a picture built from HTML with `--drawing`, and never a background.
 - It finds breakage, not ugliness. Then open every picture, phone captures at full size.
 - For a scripted tap-through of a local page, `design-taste-frontend` adds `scripts/look.mjs --task`.
 

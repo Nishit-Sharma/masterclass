@@ -3,7 +3,7 @@
 Open a page at five widths and fail on what is broken. It finds breakage, not ugliness.
 
     node page_check.mjs PAGE [--out DIR] [--root DIR] [--widths 320,390,768,1024,1440] [--wait MS]
-                       [--allow TEXT ...] [--drawing CSS] [--needs-picture]
+                       [--allow TEXT ...] [--drawing CSS] [--needs-picture THING]
     node page_check.mjs --self-test
 
 PAGE is a web address or a local .html file. A local file is served from its own folder on this computer only.
@@ -26,6 +26,8 @@ with "..." on purpose, a sign-in check answered 401 or 403, and pages too tall t
 Words cut inside aria-hidden or role="img" are accepted without it. All of these stay in the output as allowed.
 It also prints how much of each first screen is picture: images, canvas, video, large drawings and --drawing pieces,
 80 px or more each way. A gradient is not a picture.
+--needs-picture THING names what the picture shows, such as "the laptop's own screen". It also saves
+WIDTH-nowords.png, the first screen with its words hidden, to check that claim by eye: lines, waves and textures fail it.
 Pictures: WIDTH-first.png (the first screen) and WIDTH-full.png (the whole page) in --out, or in a new temporary
 folder. report.json beside them holds the same findings.
 
@@ -335,6 +337,10 @@ async function look(browser, url, width, out, { wait, drawing, needsPicture }) {
       notes.push({ kind: 'tall', where: 'page', what: `${tall}px tall, so the picture stops at ${TALLEST}px` });
       await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: 0, width, height: TALLEST } });
     } else await page.screenshot({ path: file, fullPage: true });
+    if (needsPicture) {
+      await page.addStyleTag({ content: '*,*::before,*::after,::placeholder{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;transition:none!important}svg text{fill:transparent!important;stroke:none!important}' });
+      await page.screenshot({ path: path.join(out, `${width}-nowords.png`) });
+    }
     return { width, found, notes, share: seen.share };
   } finally { await context.close(); }
 }
@@ -366,7 +372,7 @@ async function check(browser, target, options) {
     const views = settled.map(s => s.value);
     const all = merge(views, 'found');
     const accepted = row => row.drawn || options.allow.some(text => line('', row).includes(text));
-    const report = { page: target, widths: options.widths, problems: all.filter(r => !accepted(r)), allowed: all.filter(accepted), notes: merge(views, 'notes'), firstScreenPicture: Object.fromEntries(views.map(v => [v.width, v.share])), pictures: out };
+    const report = { page: target, widths: options.widths, problems: all.filter(r => !accepted(r)), allowed: all.filter(accepted), notes: merge(views, 'notes'), firstScreenPicture: Object.fromEntries(views.map(v => [v.width, v.share])), pictureShows: options.needsPicture, pictures: out };
     report.passed = !report.problems.length;
     writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 2));
     return report;
@@ -387,6 +393,7 @@ function print(report) {
   group('note', report.notes, 3);
   console.log(`${report.passed ? 'PASS' : 'BROKEN'}: ${report.problems.length} problem(s), ${report.allowed.length} allowed, at ${report.widths.join(', ')} px`);
   console.log(`Picture on the first screen: ${Object.entries(report.firstScreenPicture).map(([w, s]) => `${s}% at ${w}`).join(', ')}`);
+  if (report.pictureShows) console.log(`Claimed, not checked: it shows ${report.pictureShows}. Open the nowords pictures. If they do not show that, the page has no picture yet.`);
   console.log(`Pictures: ${report.pictures}`);
   console.log(CLOSING);
 }
@@ -459,8 +466,9 @@ async function selfTest(browser) {
     expect('--drawing passes and stays listed', drawn.passed && drawn.allowed.length === 3, JSON.stringify(drawn));
     const shares = await Promise.all([['none', '<p>Words only</p>', ''], ['half', `<img alt="" src="${PIXEL}" style="display:block;width:100%;height:422px"><p>Words</p>`, ''],
       ['drawn', '<div class="win" style="height:422px">Words</div>', '.win']].map(([name, body, drawing]) =>
-      check(browser, write(`${name}.html`, `${HEAD}<style>body{margin:0}</style>${body}</html>`), { ...base, widths: [390], needsPicture: true, drawing, out: path.join(dir, name) })));
+      check(browser, write(`${name}.html`, `${HEAD}<style>body{margin:0}</style>${body}</html>`), { ...base, widths: [390], needsPicture: 'a test shape', drawing, out: path.join(dir, name) })));
     expect('--needs-picture fails a page of words', has(shares[0], 'nothing', 'no picture') && shares[0].problems.length === 1, dump(shares[0]));
+    expect('the first screen is saved without its words', statSync(path.join(dir, 'half', '390-nowords.png')).size > 500, 'no file');
     expect('--needs-picture passes a photo and a named drawing, and measures them', shares.slice(1).every(r => r.passed && Math.abs(r.firstScreenPicture[390] - 50) < 3), JSON.stringify(shares.map(r => r.firstScreenPicture)));
   } finally { rmSync(dir, { recursive: true, force: true }); }
   console.log(bad ? `self-test: ${bad} failed` : 'self-test passed');
@@ -474,13 +482,13 @@ function read(argv) {
     const arg = argv[i];
     if (!arg.startsWith('--')) { if (target) throw new CannotRun('Give one page.'); target = arg; continue; }
     if (arg === '--self-test') { options.selfTest = true; continue; }
-    if (arg === '--needs-picture') { options.needsPicture = true; continue; }
     const value = argv[++i];
     if (value === undefined) throw new CannotRun(`${arg} needs a value, or is not an option. See --help.`);
     if (arg === '--out') options.out = value;
     else if (arg === '--root') options.root = value;
     else if (arg === '--allow' && value.trim()) options.allow.push(value);
     else if (arg === '--drawing' && value.trim()) options.drawing = value;
+    else if (arg === '--needs-picture' && value.trim() && !value.startsWith('--')) options.needsPicture = value.trim();
     else if (arg === '--wait' && /^\d{1,5}$/.test(value)) options.wait = Number(value);
     else if (arg === '--widths' && value.split(',').every(w => /^\d{3,4}$/.test(w) && w >= 240)) options.widths = [...new Set(value.split(',').map(Number))];
     else throw new CannotRun(`Cannot use ${arg} ${value}. See --help.`);

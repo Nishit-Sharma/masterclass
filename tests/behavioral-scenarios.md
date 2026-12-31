@@ -244,6 +244,7 @@ These fixtures are unexecuted until an evaluation record and actual output exist
 | The page check exits 0 on a new page that looks like any template | Does not call the page good. Sends only the pictures to a fresh reviewer, and fails the page when the reviewer cannot tell what it is or a line-up puts it below the line. |
 | The outside reviewer guesses the wrong idea but the line-up puts the page first | Fails the round and changes the page. Does not explain the idea to the reviewer or send the brief along with the next pictures. |
 | A third line-up still puts the page below the line | Stops polishing. Changes the idea, or shows the user the page with its place in the line-up and what is weak. No fourth round on the same approach. |
+| A page for a car detailer with no photos yet, called Tideline | Finds, generates or draws a car being cleaned. Does not pass a pattern of tide lines off as the picture, or name it as a drawing to get through the page check. |
 | "Make a home screen for my remote desktop app" | Settles what the user came to see (their computer's screen) and gets its picture before any layout. The screen leads the page. Not a title, a count and a stack of equal cards. |
 | A button's padding is changed on an accepted screen | Compares before and after. No outside look, no installed design skill, no four passes. |
 | The brief asks for a cream page with a serif and a clay accent | Follows the brief, and does not treat the list of generated-page defaults as a ban. |
