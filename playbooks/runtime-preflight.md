@@ -24,7 +24,7 @@ For conflicting tasks, prefer separate ports, state directories, fixture account
 
 If the target runtime cannot be made fresh or reached, stop that acceptance gate and report the exact mismatch. Continue independent static/fixture work, clearly labeled.
 
-Exit evidence can be compact: `source identity → launch/build mode → process/device → URL/surface → observed marker → readiness/behavior result`, with log/capture pointers and limitations. On a later source/configuration edit, revisit affected links before reusing the old capture.
+Compact exit evidence: `source identity → launch/build mode → process/device → URL/surface → observed marker → readiness/behavior result`, with log/capture pointers and limitations. On a later source/configuration edit, revisit affected links before reusing the old capture.
 
 This procedure does not authorize live-process injection, production restarts, installation, or changes to another task's resources.
 

@@ -1,6 +1,6 @@
 # Product sweeps
 
-Load with [codebase sweeps](codebase-sweeps.md), whose [rules](codebase-sweeps.md#rules-for-every-sweep) and tags apply to each of these. Read [frontend](frontend.md) before changing anything a user sees.
+Load with [codebase sweeps](codebase-sweeps.md), whose [rules](codebase-sweeps.md#rules-for-every-sweep) and tags apply to each of these. Read the [matching parts of frontend](frontend.md#which-parts-to-read) before changing anything a user sees.
 
 ## Screen shake-out
 

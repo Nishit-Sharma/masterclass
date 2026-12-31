@@ -1,6 +1,6 @@
 # Public pages: grammar, subject, imagery and showcase
 
-Load with [frontend](frontend.md) for a public, marketing, landing, company or product page (read to understand, believe, or act). Frontend's rules and sweep still apply; this file adds to them.
+Load with [frontend](frontend.md#which-parts-to-read) for a public, marketing, landing, company or product page (read to understand, believe, or act). Frontend's rules and sweep still apply; this file adds to them. Read each section here when you reach its step.
 
 ## Page grammar and heroes
 

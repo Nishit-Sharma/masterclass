@@ -22,7 +22,7 @@ Use this map to select acceptance journeys and locate features on later runs. Ke
 
 A useful row reads like an executable recipe: `Draft restore | open editor with a saved draft | change one sentence, save, close, reopen | the sentence appears once | failed save leaves edits available`. Give each row a stable ID and point to the command or steps.
 
-Sample at meaningful boundaries. For an empty-state copy edit, inspect that state and its neighboring action. For a new upload flow, follow selection, validation, transfer, processing, useful result, and failure/retry because those boundaries can fail independently. Where access differs between people, set each scoped action against user type, role, permission and data state, and generate the cases from that grid, so an untested combination shows as an empty cell. The inventory helps you choose coverage; a change does not have to exercise all of it.
+Sample at meaningful boundaries. For an empty-state copy edit, inspect that state and its neighboring action. For a new upload flow, follow selection, validation, transfer, processing, useful result, and failure/retry because those boundaries can fail independently. Where access differs between people, set each scoped action against user type, role, permission and data state, and generate the cases from that grid, so an untested combination shows as an empty cell.
 
 ### Use the same interruption questions across the scoped features
 
@@ -104,7 +104,7 @@ For rules with exact numbers, write the example into the request ("an order of $
 
 ## Challenge a green test suite
 
-Hashes and source comparisons establish artifact identity; repeating them cannot substitute for testing the user-visible result. Choose evidence that could actually contradict the requested outcome, rather than accumulating identity checks as proof of correctness. A run that executed zero tests is a failure. For a diff, list each changed behaviour with the test that would fail if it broke, then write the missing tests or name the gap.
+Choose evidence that could contradict the requested outcome; hashes and source comparisons only show which artifact it is. A run that executed zero tests is a failure. For a diff, list each changed behaviour with the test that would fail if it broke, then write the missing tests or name the gap.
 
 ### Choose an oracle and a boundary that can disagree
 

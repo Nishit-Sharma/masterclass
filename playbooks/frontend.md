@@ -30,8 +30,6 @@ Use this to design, build, redesign or review any visible interface.
 - **Strong defaults:** the craft rules below; apply them deliberately and depart with a concrete task reason.
 - **Experiments:** provisional or unaccepted values; label them provisional, never as existing system or user-approved.
 
-A rule list is a **mahlstick**: it steadies the brush but is not the painter. Ground taste in real references and rendered specimens, and inspect whether the surface actually works.
-
 ## 1. Inspect and make the brief checkable
 
 - Inspect actual screens, code, data, assets, and affected journeys; for broad work build a [behavior map](verification-methods.md#describe-the-product-to-discover-missing-behavior). Inspect rendered surfaces when accessible, since code alone hides hierarchy and density.
@@ -191,7 +189,7 @@ Decide what each state shows:
 
 ## 9. Critique the rendered work, then verify the journey
 
-Function and appearance are separate gates. Verify the served build matches final source, drive the actual journey, and inspect renders at **opening desktop viewport, scrolled below-the-fold desktop sections, intermediate widths, and narrow mobile (`~390×844`)**. Take full-page captures after scrolling through or with reveal motion disabled, so observer-gated sections are not captured blank. Verify on the URL and port the user actually views (check listening ports or ask once), or name your own URL in the reply. Observe real transitions (explicit properties, durations and easing within the [motion ranges](motion-and-interactions.md), never `transition: all`). Judge input responsiveness from a measured probe (Event Timing entries under 100 ms) rather than a screenshot, and judge a focus ring only after reaching the control with real Tab presses. When a shareable demo is requested, pair the working flow with a truthful visual proof artifact. On each verified route, the browser console and network log show no uncaught errors, failed requests or hydration warnings.
+Function and appearance are separate gates. Verify the served build matches final source, drive the actual journey, and inspect renders at **opening desktop viewport, scrolled below-the-fold desktop sections, intermediate widths, and narrow mobile (`~390×844`)**. Take full-page captures after scrolling through or with reveal motion disabled, so observer-gated sections are not captured blank. Verify on the URL and port the user actually views (check listening ports or ask once), or name your own URL in the reply. Observe real transitions (explicit properties, durations and easing within the [motion ranges](motion-and-interactions.md), never `transition: all`). Judge input responsiveness from a measured probe (Event Timing entries under 100 ms) rather than a screenshot, and judge a focus ring only after reaching the control with real Tab presses. On each verified route, the browser console and network log show no uncaught errors, failed requests or hydration warnings.
 
 **Press every control as every kind of user** (each role, signed out, first visit) and note what each one did. Keep the script that does the pressing in the project. Say which parts are real and which only look real (painted, sample data, a stub).
 

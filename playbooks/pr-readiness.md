@@ -34,9 +34,9 @@ Treat shipping as **layered defense with fast rollback**, not a single gate: loc
 - A change to prompts, system instructions, tool definitions, judges or the eval harness is a behaviour change, so run the eval suites that cover it before merge or report them unrun.
 - Before each push, scan the diff for secrets and stray files (logs, `.env` files, large binaries), and scan the PR title, body and attachments the same way, as for comments below.
 
-If the head changes during review or CI triage, retain prior findings as historical evidence and refresh affected current-state observations. Do not rerun failures from the old head or resolve its concerns as though nothing changed. When a design is replaced, cancel its queued and running reviews. Silence is not approval, and does not prove an announced review has finished.
+If the head changes during review or CI triage, retain prior findings as historical evidence and refresh affected current-state observations. Do not rerun failures from the old head or resolve its concerns as though nothing changed. When a design is replaced, cancel its queued and running reviews. Silence is not approval.
 
-Before declaring readiness, reconcile expected reviews with the current head. A reviewer who announced work, or reviewed an earlier head but not this one, is still expected; likewise, a review check observed on the earlier head remains expected before it registers on the new one. Its absence from a green check list means incomplete coverage, not a clean review. Within authorized monitoring and the user's budget, allow a bounded wait, then refresh the head/base, checks and feedback together. Continue permitted repairs while reviews are pending. If the budget ends with only a non-required expected review missing and every mandatory gate satisfied, report “cautiously ready: reviewer X reviewed <old SHA>, nothing yet on <current SHA>,” naming the wait/coverage limit, never plain “ready.” Required reviews or checks still missing mean waiting or blocked, even after the wait expires; a single snapshot with no monitoring authority reports the gap without pretending to have waited.
+Before declaring readiness, reconcile expected reviews with the current head. A reviewer who announced work, or reviewed only an earlier head, is still expected; a check missing from a green list means incomplete coverage. Allow a bounded wait within the user's budget, then refresh head, base, checks and feedback together, and carry on with permitted repairs meanwhile. If only an optional review is missing at the end, report "cautiously ready: reviewer X reviewed <old SHA>, nothing yet on <current SHA>", never plain "ready". A missing required review or check means waiting or blocked, however long you waited.
 
 ### UI screenshot requirement
 
@@ -58,7 +58,7 @@ Use safe fixture data. Share images only through an authorized host with access 
 
 ## Review and follow-through
 
-State what you inspected and which missing check, if any, could reverse your recommendation. Use stable finding IDs and concrete evidence so fixes map back to concerns. Count and bound review rounds by the [round limits](delegation.md#review-round-limits). Budget exhaustion is not approval. Independent opinions complement tests and actual behavior rather than vote them correct.
+State what you inspected and which missing check, if any, could reverse your recommendation. Use stable finding IDs and concrete evidence so fixes map back to concerns. Count and bound review rounds by the [round limits](delegation.md#review-round-limits). Budget exhaustion is not approval.
 
 ### Review on two axes
 

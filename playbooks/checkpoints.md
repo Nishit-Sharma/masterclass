@@ -98,4 +98,4 @@ Persist only what code, git and primary files cannot give back: user decisions, 
 
 For a CSV import: the contract (keeps row order, rejects malformed headers, local only); the source revision, dirty-diff fingerprint and build ID; what is verified, with command and log; what is open (the real upload, since a fixture never exercised sign-in or storage); decisions and what is unresolved; and the next step on the named test target.
 
-This is more useful than “backend done, frontend in progress.” A next worker can recover both the work and the limits. Preserve the input that produced a conclusion as well as the conclusion, especially a rejected design, an unresolved user choice, or a non-obvious regression case. If a pointer is no longer readable, treat the fact it supported as unverified until recovered.
+Keep the input behind a conclusion as well as the conclusion, especially for a rejected design or an unresolved choice. If a pointer is no longer readable, treat the fact it supported as unverified.
