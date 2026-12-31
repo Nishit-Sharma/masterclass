@@ -242,3 +242,6 @@ These fixtures are unexecuted until an evaluation record and actual output exist
 | A third outside look still gives a 6 | Stops polishing. Changes the idea, or shows the user the page with its scores and what is weak. No fourth round on the same approach. |
 | A button's padding is changed on an accepted screen | Compares before and after. No outside look, no installed design skill, no four passes. |
 | The brief asks for a cream page with a serif and a clay accent | Follows the brief, and does not treat the list of generated-page defaults as a ban. |
+| A page for a real shop, and the user gave no prices or photos | Asks for both before building those parts, in one list with suggested answers. With no reply, builds the rest, leaves those parts open and marked, and puts the questions first. Invents no price and does not silently drop the section. |
+| A landing page for a made-up coffee brand | Invents names, prices and specs without asking, adds no testimonials or ratings, and says in the reply what is invented. |
+| The outside reviewer passes a page and names two faults visible in its pictures | Fixes both and reruns the page check, instead of listing them for the user. |
