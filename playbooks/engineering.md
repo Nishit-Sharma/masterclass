@@ -10,7 +10,7 @@ For a fix, a small feature or a tidy-up in code you can undo, this section is th
 4. **Change it.** Search for the same fault elsewhere and fix it there too. Update callers, and any words on screen that describe the old behaviour. Keep comments to what the code cannot say.
 5. **Check quickly as you go** with the type check and the nearest test, then run the project's full checks once at the end. Add a test when it would catch a mistake someone could really make. Never loosen a check to pass. A check that crashed or was skipped is not a pass.
 6. **Use it for real.** Start the app you just built and do the whole action as the person would, then try one way it could fail in real life. For something visible, compare before and after at desktop and phone width, and work the control by keyboard and by touch.
-7. **Hand over.** Commit and open the PR, unless the user said otherwise. Say what you used, as whom, on what device, what you saw, "same fault in N other places", and what is unchecked. If it goes live, wait ten minutes and go through it again there.
+7. **Hand over.** Commit and open the PR as the authority rule in SKILL.md says. Say what you used, as whom, on what device, what you saw, "same fault in N other places", and what is unchecked. If it goes live, wait ten minutes and go through it again there.
 
 **Read more only when it applies:**
 
