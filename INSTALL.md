@@ -32,6 +32,7 @@ These use Python 3's standard library only:
 - `python3 scripts/known_bugs.py --self-test` and `python3 scripts/makers.py --self-test` test the package bug check and the makers finder without going online.
 - `python3 scripts/ready_frontier.py --self-test` tests dependency and resource readiness; pass a plan JSON to inspect its frontier without launching work.
 - `python3 scripts/reading_log.py --self-test`, `python3 scripts/wait_check.py --self-test`, `python3 scripts/launch_check.py --self-test` and `python3 scripts/sync_check.py --self-test` test the four checks below.
+- `node scripts/page_check.mjs --self-test` tests the page check on one good page and broken ones (needs Node and Playwright with a browser).
 
 They check the package, not how well a model follows it. Keep the licence notices in [licenses/](licenses) with the folder.
 
@@ -43,6 +44,9 @@ Each prints a one-line result and explains with `--help` what it measures and wh
 - `python3 scripts/wait_check.py MAP` reads a status map before a lead waits or reports a block. `--template` prints the table it needs.
 - `python3 scripts/launch_check.py FILE` finds a missing `worker.md` line, Done, Proof or list of who else is working in a helper's brief.
 - `python3 scripts/sync_check.py --against REV --files DIR --reasons FILE` lists each sentence that publishing DIR would lose, and stops until each has a reason. Run it before you publish your own edits to this skill. In a git checkout it leaves out files git ignores; in any other folder every file counts, so take backup copies out first.
+- `node scripts/page_check.mjs PAGE --out DIR` opens a page at five widths, saves pictures, and exits 0 when nothing is broken, 1 when something is, 2 when it did not run. It does not judge looks.
+- `python3 scripts/find_photos.py "plain noun" --out DIR` downloads free photos (CC0 or public domain) and their sources. It needs the internet and no account.
+- `node scripts/treat_photo.mjs IN OUT.png engrave|halftone|dither INK PAPER` turns a photo into two flat colours. It needs ImageMagick.
 
 ### Optional: check every helper launch in Claude Code
 

@@ -14,4 +14,4 @@ Keep raw transcripts and private inputs outside the portable package. A shareabl
 
 ## Earlier evaluations
 
-The package's historical evaluation statements have not been reconstructed into this format. This template is a forward recording contract, not a backfilled result. Do not mark an older run verified simply because its summary says it passed.
+None are published here. The files in this folder describe tests; they hold no results, so nothing in this package shows that the skill makes an agent better. Claim that only with a run recorded this way.

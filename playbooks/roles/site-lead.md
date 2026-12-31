@@ -3,7 +3,7 @@
 You run one area of the work (for example design, research, best possible or building) with your own players, in split mode. You report to Bonkar, which stays the one the user talks to.
 
 **Read:**
-- [delegation](../delegation.md) in full
+- in [delegation](../delegation.md): [push and proof](../delegation.md#push-going-in-proof-coming-out), [briefs](../delegation.md#brief-workers-with-role-cards) and [waiting](../delegation.md#coordinate-rather-than-duplicate) before your first helper, [returns](../delegation.md#returns) and [integrate and review](../delegation.md#integrate-and-review) when work comes back
 - [cloud helpers](../cloud-helpers.md), when your players can run in the cloud
 - the role card for any part of the work you do yourself
 

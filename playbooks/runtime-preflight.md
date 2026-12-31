@@ -12,7 +12,7 @@ Before accepting runtime evidence, identify the process and artifact actually un
 4. **Client:** verify the browser URL, proxy/base path, device app and backend mode. Check whether a service worker, cached asset, old tab or another installed app version is supplying the view. For a requested reasoning setting, check that the selected provider or relay exposes it and verify the effective value in the run record. Report it as unverified if absent.
 5. **Observed marker:** exercise a harmless existing version/build output or the specific changed behavior and match it to this artifact. Prefer an existing marker; add temporary instrumentation only within scope. A diagnostic marker must reach the tested surface, not merely print in a build log.
 
-For example, a page can load correctly at the expected URL while a background server still serves yesterday's production bundle. The new source and green tests then say nothing about the screenshot. Resolve the serving process, rebuild/restart the owned instance if needed, and observe a marker or changed behavior from the new bundle before taking acceptance captures.
+A page can load at the right URL while a background server still serves yesterday's bundle, so see a marker or changed behavior from the new build before taking acceptance captures.
 
 Inspect the project's launch/help output; if behavior differs from the docs, resolve the executable on the launcher's `PATH` and inspect that executable's help. Test/watch/reload behavior can change in CI or production mode. When hot reload is unavailable, explicitly rebuild/restart the owned instance and verify the new artifact before recapturing evidence. For a client and daemon, verify which instances picked up the change independently. When profiling memory, compare usage before, during and after capture to isolate profiler overhead. Use readiness polling with a deadline and a meaningful state, not an arbitrary sleep alone.
 
@@ -24,7 +24,7 @@ For conflicting tasks, prefer separate ports, state directories, fixture account
 
 If the target runtime cannot be made fresh or reached, stop that acceptance gate and report the exact mismatch. Continue independent static/fixture work, clearly labeled.
 
-Exit evidence can be compact: `source identity → launch/build mode → process/device → URL/surface → observed marker → readiness/behavior result`, with log/capture pointers and limitations. On a later source/configuration edit, revisit affected links before reusing the old capture.
+Compact exit evidence: `source identity → launch/build mode → process/device → URL/surface → observed marker → readiness/behavior result`, with log/capture pointers and limitations. On a later source/configuration edit, revisit affected links before reusing the old capture.
 
 This procedure does not authorize live-process injection, production restarts, installation, or changes to another task's resources.
 

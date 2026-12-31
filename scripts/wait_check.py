@@ -14,9 +14,10 @@ the map. MAP is any Markdown file holding a table with these columns, in any ord
                 "to launch", "not started", "planned", "later", "lead", "closed" or "cancelled" are skipped.
                 An empty state is an error.
     Last sign   when you last saw it make progress: 14:05, 2:05 PM or 2026-01-31 14:05 (your local time)
-    Next look   when you will look again, same forms. Something must really wake you then
+    Next look   when you will look again, same forms. Needed for every open row, and a timer must really wake you
+                then: a helper frozen on a permission prompt never sends its "finished" message
 and, when they help:
-    Wake-up     what wakes you when it finishes, such as "background task 12"
+    Wake-up     what else wakes you when it finishes, such as "background task 12"
     Limit       minutes it may stay silent. Without it: 15 for a job with a Log and for anything blocked or
                 stopped, 60 for the rest
     Log         its log file. Its time counts as a sign of life unless its last lines only repeat
@@ -24,12 +25,11 @@ and, when they help:
     Started     when this round started. A Report older than that belongs to an earlier round and is ignored
 --saw takes a state you have just read, counts as a sign from now, and leaves the map unchanged.
 
-A row fails when it finished unread, has neither a wake-up nor a next look, has a next look that passed or comes
-later than its limit, was silent past its limit, or has a log that repeats one refusal such as "queue full". A row
-with a Log always needs a next look, since a job that hangs never sends its wake-up.
+A row fails when it finished unread, has no next look, has a next look that passed or comes
+later than its limit, was silent past its limit, or has a log that repeats one refusal such as "queue full".
 
 Measured here: the clock, and the Log and Report files. Everything else is what you wrote. This cannot see a
-helper, a review or a cloud run, whether a wake-up is really armed, or a helper that is missing from the map.
+helper, a review or a cloud run, whether a timer is really armed, or a helper that is missing from the map.
 
 Exit codes: 0 safe to wait, 1 act first, 2 used wrongly or the map cannot be read.
 """
@@ -131,7 +131,7 @@ def is_read(state, now):
 
 
 def check(text, base, now, saw=None):
-    """Return (what to act on, names whose wake-up is only told, how many rows are waited for)."""
+    """Return (what to act on, looks whose timer is only told, how many rows are waited for)."""
     saw = dict(saw or {})
     bad, told, open_rows = [], [], 0
     for row in rows(text):
@@ -195,12 +195,11 @@ def check(text, base, now, saw=None):
         elif look and look > now + datetime.timedelta(minutes=limit):
             bad.append(f'{name}: next look at {look:%H:%M} is later than its limit of {limit} minutes. '
                        'Look sooner, or set a Limit that fits')
-        elif not look and log:
-            bad.append(f'{name}: a job with a log needs a next look within {limit} minutes')
-        elif not look and not wake:
-            bad.append(f'{name}: nothing will wake you. Set a next look or a wake-up')
         elif not look:
-            told.append(name)
+            bad.append(f'{name}: nothing will wake you if it freezes. Set a timer for a next look within {limit} minutes'
+                       + (', beside its wake-up' if wake else ''))
+        else:
+            told.append(f'{name} {look:%H:%M}')
     if saw:
         raise Wrong(f'not in the map: {", ".join(saw)}')
     return bad, told, open_rows
@@ -237,7 +236,7 @@ class Test(unittest.TestCase):
         self.assertLessEqual(minute, 15)
         self.assertIn('queue full', bad[0])
         self.log('fine\n', self.NOW)
-        self.assertIn('needs a next look', self.look(row.format('14:00', ''))[0][0])
+        self.assertIn('for a next look', self.look(row.format('14:00', ''))[0][0])
 
     def test_silent_job(self):
         self.log('step 1\nstep 2 of the build\n', self.NOW - datetime.timedelta(minutes=16))
@@ -256,7 +255,8 @@ class Test(unittest.TestCase):
 
     def test_nothing_wakes_the_lead(self):
         self.assertIn('nothing will wake', self.look('| a | running | 13:58 | | | | | |')[0][0])
-        self.assertEqual(self.look('| a | running | 13:58 | | host reports back | | | |'), ([], ['a'], 1))
+        self.assertIn('beside its wake-up', self.look('| a | running | 13:58 | | host reports back | | | |')[0][0])
+        self.assertEqual(self.look('| a | running | 13:58 | 14:20 | host reports back | | | |'), ([], ['a 14:20'], 1))
         self.assertIn('has passed', self.look('| a | running | 13:58 | 13:59 | | | | |')[0][0])
         self.assertIn('later than its limit', self.look('| a | running | 13:58 | 16:30 | | | | |')[0][0])
         self.assertEqual(self.look('| a | running | 13:58 | 16:30 | | 180 | | |')[0], [])
@@ -335,7 +335,7 @@ def main():
     for line in bad:
         print('- ' + line)
     if told:
-        print('Wake-up taken on your word: ' + ', '.join(told))
+        print('Timers taken on your word: ' + ', '.join(told))
     print(f'FAIL: act on {len(bad)} of {count} open rows before you wait' if bad else f'PASS: {count} open rows, safe to wait')
     return 1 if bad else 0
 

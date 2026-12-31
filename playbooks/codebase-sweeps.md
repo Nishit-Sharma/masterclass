@@ -33,7 +33,7 @@ The rules here apply to every sweep. The sweeps live in three files: this one fo
 - **Asked for:** start it. The ask covers the audit and one PR per win. State the target and what will wait for the user in one short message, then begin. A sweep that shows a list first says so in its own steps.
 - **Noticed:** when other work shows one of these signs with a number behind it (CI took 14 minutes, a third of the test failures were false), finish the work, then offer the sweep in one line. Offer each sweep once per project.
 - **No sweep fits, or the user asks what else to improve:** read the two or three nearest sweeps for their shape (real history, a number first, someone who tries to kill each idea, one PR per win, a stop rule). Write up to five new ones in that shape for this project's weakest areas, each backed by evidence from the project. Show them in one line each and run the one the user picks.
-- **"Clean up everything" or "use up my spare limits":** go in this order, since the early ones make the later ones cheaper: lighter work, faster tools, test purge, faster CI, slop audit, untangle, bug hunt, speed sprint, screen shake-out, cost and waiting, backlog clear-out, agent-ready repo, mistakes into evals. Finish one before starting the next. When one waits for the user, save its question and go on to the next. End by the plan's reset time when the user is using up spare limits.
+- **"Clean up everything" or "use up my spare limits":** go in this order, since the early ones make the later ones cheaper: lighter work, faster tools, faster CI, test purge, slop audit, untangle, bug hunt, speed sprint, screen shake-out, cost and waiting, backlog clear-out, agent-ready repo, mistakes into evals. Finish one before starting the next. When one waits for the user, save its question and go on to the next. End by the plan's reset time when the user is using up spare limits.
 
 ## Rules for every sweep
 
@@ -44,7 +44,7 @@ The rules here apply to every sweep. The sweeps live in three files: this one fo
 5. **Try to kill each idea.** Before anyone builds, a helper who did not suggest it tries to prove it wrong, unneeded or unsafe. Build only what survives.
 6. **One small PR per win,** each built by its own helper in its own worktree. Quote the push and PR grant in its brief. The helper hands back with CI pending. You then follow the PR until CI is green, and send failures and valid review comments back as a new brief. Replies on review threads wait for the user. Put the sweep's tag at the top of the description, then the before and after numbers, the size of the win and the risk (high, medium, low). The tag lets the user find, close or undo the whole set. Fixes that move each other's numbers, such as several image fixes on one page or changes to one endpoint, share one PR with one table. Keep no more PRs open than reviewers can clear.
 7. **Lower the risk before ranking.** Send each PR that is not low risk back to its owner once to make it safer where that keeps the win.
-8. **Merging** follows [permissions](compatibility.md#permissions). Once several low-risk wins are ready, ask once whether low-risk PRs in this sweep may merge when green. Anything on billing, sign-in, migrations or deleted data always waits.
+8. **Merging** follows the project's saved answer in [permissions](compatibility.md#permissions); with none, ask once when several low-risk wins are ready. Anything on billing, sign-in, migrations or deleted data always waits.
 9. **Go again.** When ideas run out, ask a fresh helper how else the number could drop. Stop after two rounds in a row with nothing worth shipping, or at the target when the user named it as the finish.
 10. **Report** what failed, was skipped or stays unverified first. Then give one list, biggest and safest wins first, with the total change, what was rejected and why, and what waits for the user.
 
@@ -90,7 +90,7 @@ Tag `SLOP`. When the user asked for a clean-up, build the changes that are certa
 5. **Report** the kinds of junk, where they are, how many lines can go, the risk of each group, and the real bugs found on the way. Then delete in small PRs, one group at a time, the certain ones first.
 
 **Lanes.** Give each lane one helper that reads the whole codebase, writes a blunt assessment of what is there now, and lists each finding with how sure it is. Read in parallel, then edit in this order, so later lanes work on less code:
-1. **Unused code:** run a detector for unused files, exports and packages, then prove each hit has no caller.
+1. **Unused code:** run a detector for unused files, exports and packages (`knip` for JavaScript and TypeScript), then prove each hit has no caller.
 2. **Old paths:** remove deprecated, legacy and fallback code, so each task has one way through.
 3. **Pointless error handling:** keep a catch, default or guard where outside input or a real failure needs it. Remove the ones that hide errors.
 4. **Repeated logic:** merge copies where the result is simpler. Leave two that only look alike.

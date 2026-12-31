@@ -1,6 +1,6 @@
 # Video and audio: editing, narration, music, captions
 
-Use when the task makes or edits video or sound. That covers launch films, demos, tutorials, social cuts, clips from long recordings, narration or voiceover, music, sound effects, and captions. For launch content, read [product launch](product-launch.md) first; this file covers the making. When the host has a dedicated video, voice, or captions skill or plugin installed, use it for the mechanics and keep this file's choices, rights, and checks.
+Use when the task makes or edits video or sound. That covers launch films, demos, tutorials, social cuts, clips from long recordings, narration or voiceover, music, sound effects, and captions. For launch content, read [product launch](product-launch.md) first; this file covers the making. Use an installed video, voice or captions skill for the mechanics and keep this file's choices, rights and checks. A film made from code opens `product-film` ([its three rules](#film-made-from-code)).
 
 **Done** means three things:
 - the user has a finished file that passes §5's checks
@@ -46,7 +46,7 @@ Only ask what the request and profile don't already answer, in one message:
 
 ## 2. Choose tools from current evidence
 
-Pick each tool the way [open-ended builds](open-ended-builds.md) §2 says: start from what the user has, compare two or three candidates against dated primary sources, and record the pick in the decision log. This field changes monthly. Between 2026-09 and 2026-12 a major video API and a TTS product both shut down, and leaderboards reshuffled. The table below is a starting list checked on **2026-12-13**. Re-check price, license, and availability before you rely on any entry, and always when money or public release is involved.
+Pick each tool the way [open-ended builds](open-ended-builds.md) §2 says: start from what the user has, installed skills included (such as `cinetic`), compare two or three candidates against dated primary sources, and record the pick in the decision log. This field changes monthly. The table below is a starting list checked on **2026-12-13**. Re-check price, license, and availability before you rely on any entry, and always when money or public release is involved.
 
 | Need | Starting candidates (checked 2026-12-13) | Watch for |
 |---|---|---|
@@ -98,8 +98,18 @@ Prefer tools an agent can run without anyone at the keyboard: ffmpeg, a code com
 
 ## 4. Pipeline
 
+### Film made from code
+
+Open the installed `product-film` first, for its timing kit, beat finder and still-frame and check scripts. With or without it:
+
+- **Each frame depends only on time.** No CSS transitions or keyframes, timers, current clock, or state carried between frames. A component that runs its own clock gets a copy driven by the frame.
+- **Something happens on every beat.** A bar where nothing moves reads as slow. Scenes change on bars, and a silent film gets a grid too (120 beats a minute).
+- **Style frames come first.** Show the beat sheet and three finished stills (the opening, one feature scene, the strongest moment) and get the user's yes before building the rest.
+
+### Steps
+
 1. **Lock the script and shot list** with the user before making any audio. As a rough guide, narration runs about 130–150 words a minute.
-2. **Capture the real footage** at 1080p or higher. When the agent records a web app, log where the cursor and clicks land so zooms can follow them. For a long recording with several tracks, keep one master clock. Same-room tracks sync by sound. Remote tracks share none, so set their offsets by hand and check them on a question and its answer. Cut on whole sentences, keep the last complete take, and render a two to three minute sample before the full edit.
+2. **Capture the real footage** at 1080p or higher. When the agent records a web app, show the pointer or touch, and log where clicks land so zooms can follow them. For a long recording with several tracks, keep one master clock. Same-room tracks sync by sound. Remote tracks share none, so set their offsets by hand and check them on a question and its answer. Cut on whole sentences, keep the last complete take, and render a two to three minute sample before the full edit.
 3. **For a generated presenter or product clip,** get the user's pick on the still frame (person, room, product in hand) before paying for motion. Give each clip one simple action, keep speaking, handling and turning the product in separate shots, and reuse the same approved references in every clip. Ask for clips with no text, logos or interface, and add those as separate layers in the compose step. When a clip borrows its action from a reference but shows a different subject, list each touch and movement and check the new subject can do it (the part exists, its current state allows it, and its weight and material would move that way). Rewrite the ones that fail, keeping the arm movement where possible, and look at those moments in the result. When a clip fails, name its three worst defects, change only the input behind the worst (start frame, motion, line length, or a switch to real footage) and regenerate.
 4. **Make the voice** one paragraph at a time, so one line can be fixed without redoing the rest. Keep the voice and settings IDs for re-renders.
 5. **Preserve word timings with the narration take**, either from the TTS or by aligning the script, and cue visual changes by phrase before encoding so visual revisions reuse the approved take without re-recording or re-synthesizing.
