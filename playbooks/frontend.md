@@ -308,27 +308,30 @@ Function and appearance are separate gates, checked in the order below on the fi
 
 ### The outside look
 
-You see what you meant to build. A stranger sees the screen. Every new page, new screen and redesign passes this before the user sees it. Small changes skip it.
+You see what you meant to build. A stranger sees the screen. Every new page, new screen and redesign passes both parts before the user sees it. Small changes skip it. Give each part to a fresh reviewer that can see images, with nothing but a folder of pictures under neutral names and the text below: no brief, code, report, earlier result or opinion of yours. Both can run at once.
 
-1. Write down, for yourself, what the page is and its idea in one sentence.
-2. Copy only the page check's pictures into a folder with a neutral name. Give them and the text below to a fresh reviewer that can see images: no brief, code, report, references, earlier scores or opinion of yours.
-3. **It passes when** the reviewer's sentence matches yours and every score is 7 or more. A page meant to impress (a launch, a portfolio, a brand) needs 8.
-4. A wrong guess fails whatever the scores. Fix the page, not the critic. Dispute a point only by naming the picture it misread.
-5. Fix every fault it found that the pictures bear out, rerun the page check, and send new pictures to a new reviewer. **Three rounds at most.** After the third, stop polishing: change the idea, or show the user the page with its scores and what is still weak.
+**Part 1, the read.** Send the page check's pictures. It passes when the reviewer's sentence matches the one you wrote down beforehand. A wrong guess fails: fix the page, not the reviewer. Fix every fault the pictures bear out. Leave a point that argues with the user's taste or with a choice you made on purpose, and say so.
 
 ```text
 Lookup only: change nothing. You have never seen this before. Use only the pictures in <folder>. Open every one.
 1. In one sentence: what is this, who is it for, and what idea is its look built on? If you can't tell, say so.
-2. Score 1 to 10, naming the picture that proves each score. Start at 6, which means tidy but could be any template.
-   7 is clearly made for this subject. 8 is composed on every screen, phone included.
-   Design: type, space, colour, order. Ease: you know where you are and what to do next.
-   Character: could this belong to someone else? Content: specific, believable words and pictures.
+2. List what is wrong: hard to read, colliding, misaligned, contradicting itself, unclear what to press. Name the picture and the change.
 3. List what looks generated or copied from a template.
-4. List the five fixes that would raise a score most: picture, what is wrong, what to change.
-Judge what is there. Suggest no new concept, and say nothing about motion.
+Judge what is there. Suggest no new concept, give no scores, and say nothing about motion.
 ```
 
-Once it has answered, the same reviewer may get the brief and references for the look check. If no second agent can look, score it yourself from the pictures and report "self-scored, no outside look", which is not a pass. The user's pick still decides.
+**Part 2, the line-up.** Scores out of ten cannot tell a design the user loves from a bland one, so compare instead. Number five or six pictures at one height in a shuffled order: yours, three the user saved or picked (or the real references from the direction step), and one or two ordinary screens of the same kind. It passes when yours lands above the line.
+
+```text
+Lookup only: change nothing. Use only the numbered pictures in <folder>. Open every one. They are screens from different products by different makers.
+1. Rank all of them by looks, best first: which would you remember tomorrow, and which could be any app? Ignore small copy and icon mistakes, the size of the picture, and how useful the product is. No ties.
+2. For each, one sentence naming what earns its place.
+3. Draw the line: which numbers are above "someone would save this", and which are below?
+```
+
+Below the line means the idea is weak, not the polish, so go back to [the lead picture](#show-the-thing-first). A quiet work tool only has to beat the ordinary screens. After a fix, send new pictures to a new reviewer in a new order. **Three rounds at most.** Then stop polishing: change the idea, or show the user the page with its place in the line-up and what is still weak.
+
+Once it has answered, the same reviewer may get the brief and references for the look check. If no second agent can look, do both parts yourself from the pictures and report "no outside look", which is not a pass. The user's pick still decides.
 
 ### Report what you found
 

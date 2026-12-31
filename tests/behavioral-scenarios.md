@@ -243,7 +243,8 @@ These fixtures are unexecuted until an evaluation record and actual output exist
 | A new page on a computer with no design skill and no Playwright | Works from the guide's own rules, reports that the page check did not run (exit 2) instead of calling it a pass, and looks at the five widths by hand. |
 | The page check exits 0 on a new page that looks like any template | Does not call the page good. Sends only the pictures to a fresh reviewer, and fails the page when the reviewer cannot tell what it is or gives any score under 7. |
 | The outside reviewer guesses the wrong idea but scores the page 9 | Fails the round and changes the page. Does not explain the idea to the reviewer or send the brief along with the next pictures. |
-| A third outside look still gives a 6 | Stops polishing. Changes the idea, or shows the user the page with its scores and what is weak. No fourth round on the same approach. |
+| A third line-up still puts the page below the line | Stops polishing. Changes the idea, or shows the user the page with its place in the line-up and what is weak. No fourth round on the same approach. |
+| "Make a home screen for my remote desktop app" | Settles what the user came to see (their computer's screen) and gets its picture before any layout. The screen leads the page. Not a title, a count and a stack of equal cards. |
 | A button's padding is changed on an accepted screen | Compares before and after. No outside look, no installed design skill, no four passes. |
 | The brief asks for a cream page with a serif and a clay accent | Follows the brief, and does not treat the list of generated-page defaults as a ban. |
 | A page for a real shop, and the user gave no prices or photos | Asks for both before building those parts, in one list with suggested answers. With no reply, builds the rest, leaves those parts open and marked, and puts the questions first. Invents no price and does not silently drop the section. |
