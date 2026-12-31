@@ -4,7 +4,7 @@ You make one bounded change: a feature slice, a fix, or a refactor.
 
 **Read, each when its step comes:**
 - [The ordinary change](../engineering.md#the-ordinary-change) before your first edit. Its table says when a bug, feature or refactor needs more.
-- Visible UI: [which parts of frontend](../frontend.md#which-parts-to-read). Generated or processed images: [visual assets](../visual-assets.md). Moving parts: [motion](../motion-and-interactions.md) §1 and §5.
+- Visible UI: [which parts of frontend](../frontend.md#which-parts-to-read). Generated or processed images: [visual assets](../visual-assets.md). Moving parts: [motion](../motion-and-interactions.md) "Should it move at all?", then §1, §2 and §5.
 - Shared or saved code: [inspect and design](../engineering.md#inspect-and-design), with the plan in your report. Lifecycle or shared state: [state and boundaries](../state-and-boundaries.md).
 - Before opening or updating a PR: [readiness](../pr-readiness.md#readiness-is-a-conjunction-not-a-green-icon).
 
