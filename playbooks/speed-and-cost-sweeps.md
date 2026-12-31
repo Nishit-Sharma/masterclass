@@ -31,7 +31,7 @@ Tag `10x WIN`. Agents stop at the first decent gain when they do not know whethe
 
 > Someone who knows this app says a 10x or better speed win is hiding in it. Find it. Hunt with helpers through startup, rendering, network, database, memory and background work. Measure what happens today before you propose anything. When you are sure of a win, give it its own helper and worktree to build it and measure before and after, with huge accounts, slow networks, old devices and a dropped connection included. Keep a running list ranked by size of win and risk.
 
-In solo, tell the user this hunt works by sending out helpers and what that costs from their plan, and ask to stack it for this task. If they say no, hunt yourself through the same areas and leave the push out.
+In solo, tell the user this hunt works by sending out helpers and what that costs from their plan, and ask to stack it for this task. If they say no, hunt yourself through the same areas. When you reach "it can't go faster", make the second push on yourself once: assume a large win is still there, start again from a fresh trace, and try an approach you have not used.
 
 Check on it every hour or two. When it stalls, tell it these are strong wins but none is the one that person meant, that it should keep hunting, and that owners of PRs above low risk should make them safer.
 

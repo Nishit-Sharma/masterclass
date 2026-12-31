@@ -46,7 +46,7 @@ Only ask what the request and profile don't already answer, in one message:
 
 ## 2. Choose tools from current evidence
 
-Pick each tool the way [open-ended builds](open-ended-builds.md) §2 says: start from what the user has, compare two or three candidates against dated primary sources, and record the pick in the decision log. This field changes monthly. Between 2026-09 and 2026-12 a major video API and a TTS product both shut down, and leaderboards reshuffled. The table below is a starting list checked on **2026-12-13**. Re-check price, license, and availability before you rely on any entry, and always when money or public release is involved.
+Pick each tool the way [open-ended builds](open-ended-builds.md) §2 says: start from what the user has, installed skills included (such as `cinetic`), compare two or three candidates against dated primary sources, and record the pick in the decision log. This field changes monthly. Between 2026-09 and 2026-12 a major video API and a TTS product both shut down, and leaderboards reshuffled. The table below is a starting list checked on **2026-12-13**. Re-check price, license, and availability before you rely on any entry, and always when money or public release is involved.
 
 | Need | Starting candidates (checked 2026-12-13) | Watch for |
 |---|---|---|

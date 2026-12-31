@@ -9,7 +9,7 @@ Otherwise look for a saved profile at first launch. Check the host's memory, the
 1. **Plans and tools:** which AI subscriptions, API accounts, and apps they have (and the tier, if known), and whether any of them is running low right now. This decides which models to use, how much room there is for helpers, and where bulk work goes.
 2. **Money for extras:** a limit for paid things outside those plans, such as API calls, generated assets, hosting, domains, and paid libraries. The answer can be an amount, "ask me first" (the default), or "no limit".
 3. **Speed, quality and involvement:** "fastest usable version first, then improve" (the default) or "fewer, more finished steps", and whether every task should aim for the best finished result ([quality bar](#quality-bar-from-the-profile)). Ask whether they want to pick at milestones, only see the result, or only answer what the agents cannot work out.
-4. **Standing permissions for this project:** installing free tools and packages it needs, committing on a work branch, pushing it, opening PRs and updating tracker issues, and running the project locally. The recommended default is yes to all of them. Everything else (merging, deploying, posting, publishing, paying, credentials, config changes, force-pushing and the rest of the list in [Permissions](compatibility.md#permissions)) is outside this question and waits for the user's OK.
+4. **Standing permissions for this project:** installing free tools and packages it needs, committing on a work branch, pushing it, opening PRs and updating tracker issues, and running the project locally. The recommended default is yes to all of them. Merging and deploying are asked once per project when they first come up, and the answer is saved. Everything else (posting, publishing, paying, credentials, config changes, force-pushing and the rest of the list in [Permissions](compatibility.md#permissions)) is outside this question and waits for the user's OK.
 5. **Mode:** solo, stack or split, as the guide below explains. When the answer is stack or split and the host can start cloud sessions, offer [cloud helpers](cloud-helpers.md#set-up-once) before the first helpers start. The recommended default is stack when question 1 shows room for helpers, and solo otherwise (and solo for a user asked only this question).
 
 The same message ends with a short guide in plain words to what the user can say at any time. It covers these:
@@ -18,7 +18,9 @@ The same message ends with a short guide in plain words to what the user can say
 - **Wait** (or "hold on") stops everything and saves progress until the user speaks again.
 - **Reset** saves progress, shows what would be set aside, asks to confirm, then plans again from the request.
 - **Slow** goes one step at a time, showing each result and waiting for an OK before the next.
-- **Just get it done** (or "ship it") finishes the current goal the quickest way, skipping optional extras, with the required checks still run.
+- **Try it** makes small changes fast with no long checks, while you feel it out. **Ship it** runs the full checks once and finishes.
+- **All but live** does everything and stops before anything goes live, waiting for your yes.
+- **Just get it done** finishes the current goal the quickest way, skipping optional extras, with the required checks still run.
 - **Green light** approves the step or plan just shown.
 - **Max it out** (or "as good as it can be", "as fast as possible") pushes one result as far as it can go, measuring each change and keeping only the ones that beat the last.
 - The agents use short call words among themselves; the user never needs them.
@@ -37,9 +39,9 @@ Set explanation depth and the working style (tutoring, collaboration or finished
 
 ## Quality bar from the profile
 
-When the profile asks for the best result on every task, that is the default for all work, not only when a message asks. Build the strongest finished version the scope and permissions allow: no faster, simpler or partial version unless the user asks for one in that task, and no "room for improvement" list in the handoff for work you could have done yourself. Do that work before handing back. The handoff names only what needs the user (a decision, access, money) or falls outside scope. In an open-ended build the first slice is still built, checked and finished to this bar before it is shown. The calls just get it done and slow override it for the current goal.
+When the profile asks for the best result on every task, that is the default for all work, not only when a message asks. Build the strongest finished result the scope and permissions allow, by the simplest method that gets there: "simple" is about how it is built, "best" is about what the person gets. Offer no rougher or partial version unless the user asks for one in that task, and no "room for improvement" list in the handoff for work you could have done yourself. Do that work before handing back. The handoff names only what needs the user (a decision, access, money) or falls outside scope. In an open-ended build the first slice is still built, checked and finished to this bar before it is shown. The calls just get it done and slow override it for the current goal.
 
-This bar is not the climb in [best possible](best-possible.md). That still runs only when the user asks to push one result as far as it can go.
+This bar, and the `Reach:` line in a helper's brief, are not the climb in [best possible](best-possible.md). That runs only when the user asks to push one result as far as it can go.
 
 ## Orient on a large codebase
 
@@ -49,7 +51,7 @@ Generate a targeted **slice explainer** for the exact area the task touches (how
 
 Distinguish reasoning effort, helper count, wall time, context size, and paid spending. They are not interchangeable. A configured small/medium/large budget is a strategy preference, not a meter of remaining quota or a spending cap. Report only usage you can see and capabilities the host exposes; fixed subscription-hour estimates are guesses.
 
-For ordinary work prefer one capable owner and existing deterministic tools (push recurring checks into zero-token static analysis, types, and linters rather than burning model tokens on prose reminders; reserve top reasoning capacity for diagnosis, architecture, and plans while delegating bounded mechanical execution where available). For large work choose useful independent lanes and a total helper/round budget as well as concurrency. Reserve effort for integration, final checks, and a resumable handoff. Delegate to close a concrete evidence or implementation gap, not to fulfill a panel quota. Reuse valid source inventories, project scripts, and same-state evidence without duplicating passes.
+For ordinary work prefer one capable owner and existing deterministic tools (push recurring checks into zero-token static analysis, types, and linters rather than burning model tokens on prose reminders; reserve top reasoning capacity for diagnosis, architecture, and plans while delegating bounded mechanical execution where available). Before paying for a stronger or faster model, fix the process: fewer trips, and sending only what changed. For large work choose useful independent lanes and a total helper/round budget as well as concurrency. Reserve effort for integration, final checks, and a resumable handoff. Delegate to close a concrete evidence or implementation gap, not to fulfill a panel quota. Reuse valid source inventories, project scripts, and same-state evidence without duplicating passes.
 
 If preferences are unknown, use a balanced approach and get a usable slice early. When time, allowance, or paid cost would materially increase, explain the tradeoff and ask whether to deepen, narrow, or pause. Honor explicit “conserve” or “go deep” requests while keeping every safety gate and reporting skipped checks as skipped. If necessary verification cannot fit, deliver a labeled checkpoint and the remaining check, not a false completion.
 
