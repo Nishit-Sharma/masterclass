@@ -26,11 +26,11 @@ Open the installed `apparel-design` before the first concept, for its genre shee
 
 ## 2. Approve references before designing
 
-Run the gate's numbered board with the deliverable's artifact class (apparel product photos for apparel, sticker sheets for stickers), sourced from shops, brands and the user's saved references, and get picks before any design work. Greenfield work follows the gate's greenfield rule instead. Keep the class the user states; "anything that looks good" widens the brands, not the artifact class.
+Run the gate's numbered board with the deliverable's artifact class (apparel product photos for apparel, sticker sheets for stickers), sourced from shops, brands and the references the user points at, and get picks before any design work. Greenfield work follows the gate's greenfield rule instead. Keep the class the user states; "anything that looks good" widens the brands, not the artifact class.
 
 ## 3. Keep generated images from reading as AI-made
 
-- **Use the user's references directly first:** when the user supplied images that fit the role, crop, scale, tint, mask or blend them before generating anything. Stand-ins made by filtering other images count as generated.
+- **Use the user's references directly first:** when the user supplied images that fit the role, crop, scale, tint, mask or blend them before generating anything. A real photo given two colours is still a photo; one filtered to imitate a reference counts as generated.
 - **Official kits before generation:** when the owner publishes usable art (a fan kit, press kit, brand kit or asset pack whose terms allow the use), build from those pieces as published before generating new art, and say which pieces came from where.
 - **Generate from images, not text alone:** pass the approved reference images to the generator as style inputs, each with its role in the prompt. Text-only prompts are for exploring subjects, never for matching a style the user picked. Say in one sentence what each contributes and spend the rest of the prompt on the content. Describing the look again in words competes with the picture.
 - **Check for AI tells before showing:** put each output at full size beside its reference, and fix or drop it if it shows any of these:

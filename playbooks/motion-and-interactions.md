@@ -247,7 +247,7 @@ Do not depend on a transition-end event that may never occur because the propert
 
 For a view transition, load the data first, since the page is frozen until its callback resolves. Use each transition name once per page, and move focus to the new content when it finishes.
 
-For touch and mobile web, apply frontend's [mobile-native web polish](frontend.md#7-responsive-behavior-and-accessibility) (hover guards, `touch-action`, input size, overscroll containment) and keep focusable controls out of invisible inactive trees.
+For touch and mobile web, apply frontend's [phone fixes](frontend.md#phone-symptoms) (hover guards, `touch-action`, input size, overscroll containment) and keep focusable controls out of invisible inactive trees.
 
 ### Subtraction gate and motion review verdict
 

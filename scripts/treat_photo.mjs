@@ -20,12 +20,14 @@ if (!/^(engrave|halftone|dither)$/.test(kind) || !colour.test(ink) || !colour.te
 const magick = (args, input) => execFileSync('magick', args, { input, maxBuffer: 1 << 30 });
 const S = 2, h = Math.round(w * Number(magick([`${src}[0]`, '-auto-orient', '-format', '%[fx:h/w]', 'info:'])));
 const W = w * S, H = h * S;
-const grey = magick([`${src}[0]`, '-auto-orient', '-colorspace', 'Gray', '-resize', `${W}x${H}!`, '-auto-level', '-sigmoidal-contrast', '4x50%', '-depth', '8', 'gray:-']);
+const grey = magick([`${src}[0]`, '-auto-orient', '-background', paper, '-alpha', 'remove', '-colorspace', 'Gray', '-resize', `${W}x${H}!`, '-auto-level', '-sigmoidal-contrast', '4x50%', '-depth', '8', 'gray:-']);
 const mark = Buffer.alloc(grey.length), step = (kind === 'engrave' ? 9 : 7) * S;
 const wrap = v => ((v % step) + step) % step - step / 2;
+const light = c => [1, 3, 5].reduce((sum, i, n) => sum + parseInt(c.slice(i, i + 2), 16) * [0.299, 0.587, 0.114][n], 0);
+const negative = light(ink) > light(paper); // light ink on a dark ground draws the light parts
 const grid = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-  const at = y * W + x, dark = 1 - grey[at] / 255;
+  const at = y * W + x, dark = negative ? grey[at] / 255 : 1 - grey[at] / 255;
   let on;
   if (kind === 'engrave') {
     const bent = y + Math.sin(x / (70 * S) + y / (260 * S)) * 6 * S + dark * 5 * S;

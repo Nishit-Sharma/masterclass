@@ -22,6 +22,7 @@ Only listed, never a fail: fields under 16 px on a phone (iPhones zoom in), tap 
 with "..." on purpose, a sign-in check answered 401 or 403, and pages too tall to capture whole.
 
 --allow TEXT accepts a problem whose printed line holds TEXT.
+Words inside web components (shadow DOM) are not read, so a page built from them can be called blank: check it by hand.
 --drawing CSS names a drawn product window or poster, such as ".app-window". Words cut or tiny inside it are accepted.
 Words cut inside aria-hidden or role="img" are accepted without it. All of these stay in the output as allowed.
 It also prints how much of each first screen is picture: images, canvas, video, large drawings and --drawing pieces,
@@ -148,7 +149,7 @@ function measure({ width, drawing }) {
 
   if (screen > width + 1) add('sideways', null, `laid out ${screen}px wide on a ${width}px screen; check the viewport meta tag`);
   const extra = root.scrollWidth - screen;
-  if (extra > 1 && !/hidden|clip/.test(css(root).overflowX)) {
+  if (extra > 1) {
     let worst = null, reach = screen + 1;
     for (const el of document.body.querySelectorAll('*')) {
       const right = el.getBoundingClientRect().right + scrollX;
@@ -242,12 +243,12 @@ function measure({ width, drawing }) {
   if (!anyWords && !pictures) add('blank', null, 'no visible words or pictures');
 
   // How much of the first screen is picture, counted on a grid so overlaps count once.
-  const boxes = [...document.body.querySelectorAll('*')].filter(el => {
+  const boxes = [document.body, ...document.body.querySelectorAll('*')].filter(el => {
     if (!shown(el)) return false;
     const r = el.getBoundingClientRect();
     if (r.width < 80 || r.height < 80 || r.top >= innerHeight || r.bottom <= 0) return false;
     return /^(img|canvas|video)$/.test(el.localName) || (el.localName === 'svg' && el.querySelectorAll('*').length > 3) ||
-      (drawing && el.matches(drawing)) || /url\(/.test(css(el).backgroundImage);
+      (drawing && el.matches(drawing)) || [null, '::before', '::after'].some(part => /url\(/.test(getComputedStyle(el, part).backgroundImage));
   }).map(el => el.getBoundingClientRect());
   let hit = 0, all = 0;
   for (let y = 4; y < innerHeight; y += 8) for (let x = 4; x < screen; x += 8) {
@@ -470,6 +471,11 @@ async function selfTest(browser) {
     expect('--needs-picture fails a page of words', has(shares[0], 'nothing', 'no picture') && shares[0].problems.length === 1, dump(shares[0]));
     expect('the first screen is saved without its words', statSync(path.join(dir, 'half', '390-nowords.png')).size > 500, 'no file');
     expect('--needs-picture passes a photo and a named drawing, and measures them', shares.slice(1).every(r => r.passed && Math.abs(r.firstScreenPicture[390] - 50) < 3), JSON.stringify(shares.map(r => r.firstScreenPicture)));
+    const [hidden, onBody, before] = await Promise.all([['hidden', 'html{overflow-x:hidden}.b{margin-left:900px;width:200px}', '<div class="b">Buy</div>'],
+      ['onbody', `body{min-height:844px;background:url("${PIXEL}") 0 0/cover}`, '<p>Words</p>'], ['before', `.h{position:relative;height:844px}.h::before{content:"";position:absolute;inset:0;background:url("${PIXEL}")}`, '<div class="h">Words</div>']].map(([name, css, body]) =>
+      check(browser, write(`${name}.html`, `${HEAD}<style>body{margin:0}${css}</style>${body}</html>`), { ...base, widths: [390], needsPicture: name === 'hidden' ? undefined : 'a test shape', out: path.join(dir, name) })));
+    expect('a page too wide fails even when html hides it', has(hidden, 'sideways', '.b'), dump(hidden));
+    expect('a picture on body or ::before counts', [onBody, before].every(r => r.passed && r.firstScreenPicture[390] > 90), JSON.stringify([onBody.firstScreenPicture, before.firstScreenPicture, onBody.problems, before.problems]));
   } finally { rmSync(dir, { recursive: true, force: true }); }
   console.log(bad ? `self-test: ${bad} failed` : 'self-test passed');
   return bad ? 1 : 0;

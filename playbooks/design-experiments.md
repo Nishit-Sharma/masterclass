@@ -28,7 +28,7 @@ Use an experiment to answer a named uncertainty, not to decorate the process. [F
 
 A numbered board shown for the user's pick also follows the [visual acceptance gate](frontend.md#visual-acceptance-gate); this section covers how to build the board.
 
-- Before searching, state the surface, platform, intended outcome, and constraints. Start with supplied examples and authorized saved references; use short concept/synonym families only for concrete gaps. Inspect every selected image or page directly, never just its title or thumbnail.
+- Before searching, state the surface, platform, intended outcome, and constraints. Start with supplied examples, and saved references the user points at; use short concept/synonym families only for concrete gaps. Inspect every selected image or page directly, never just its title or thumbnail.
 - Keep a small task-local board grouped by decisions (density, navigation, editorial rhythm, image treatment, form structure). Every entry records:
   - Source link and the exact view/state inspected.
   - The specific property worth borrowing (e.g., "the editable heading remains visible while properties collapse").

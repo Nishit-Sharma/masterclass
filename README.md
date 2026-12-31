@@ -9,6 +9,7 @@ A portable agent skill that turns a rough request into a clear brief, picks a pl
 - **Runs a team.** One agent can lead helpers that build, test, research and review, on your computer or in the cloud.
 - **Shows proof.** It uses the result the way you would before saying it works, says what it did not check, and has a second agent look over bigger visible changes.
 - **Asks less.** It acts on what can be undone and tells you, and asks about names, looks, money, personal facts and anything public. Merging and deploying follow the answer you give once per project.
+- **Shows you three ideas first.** For a new page or app screen it paints three different first screens that suit the subject, and builds the one you pick.
 - **Remembers.** It keeps notes as it goes, so long work survives a restart.
 
 ## Install

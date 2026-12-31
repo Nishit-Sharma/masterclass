@@ -43,8 +43,16 @@ def main():
     p.add_argument("--count", type=int, default=6)
     p.add_argument("--out", type=Path, default=Path("photos"))
     a = p.parse_args()
-    a.out.mkdir(parents=True, exist_ok=True)
     name = re.sub(r"\W+", "-", a.words).strip("-").lower()
+    if not name:
+        p.error("say what the photo should show")
+    try:
+        a.out.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        p.error(f"cannot use --out: {e}")
+    first = 1
+    while any(a.out.glob(f"{name}-{first}.*")):
+        first += 1
     rows, answered, lost = [], 0, 0
     for source in (commons, openverse):
         try:
@@ -65,7 +73,7 @@ def main():
                 lost += 1
                 print(f"skipped {title}: {e}", file=sys.stderr)
                 continue
-            at = a.out / f"{name}-{len(rows) + 1}{ext}"
+            at = a.out / f"{name}-{first + len(rows)}{ext}"
             at.write_bytes(body)
             rows.append((at.name, re.sub(r"\s+", " ", title), licence, page))
             print(" | ".join((str(at),) + rows[-1][1:]))
