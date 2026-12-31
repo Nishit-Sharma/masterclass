@@ -27,6 +27,8 @@ Load with [frontend](frontend.md#which-parts-to-read), whose first pass opens [o
 
 ## Subject idea
 
+The [lead picture](frontend.md#show-the-thing-first) comes first; the idea grows out of it.
+
 For new pages or substantial redesigns, find one subject-specific compositional move before choosing ornaments. It is an idea, not a style, when the sentence alone settles at least four things: layout, type, how things move, and the words. For a real business or person, their own facts, colours, photos and existing look set the direction; skip the default-page, three-candidate and Past projects checks where they would pull away from it.
 
 - **Inventory the subject:** concrete facts (output, materials, rituals, artifacts, real content, evidence) yield one dominant compositional move that passes the **competitor swap test**: if swapping the brand name leaves the one-sentence direction unchanged, it is generic.
@@ -149,7 +151,7 @@ Decide how much the page moves from the profile, the brand and the subject. When
 | **Object click momentum** | Physics objects reacting to click/drag with velocity, spin, or spring decay | Playful heroes; the primary CTA stays stationary and easy to hit |
 | **Particle disintegration** | A visual or headline sampled into Canvas/WebGL particles that disperse and reform as the next state | Chapter transitions; cap particles for mobile GPUs, static image fallback |
 | **Agentic build** | UI blocks, tokens, or workflows assembling and wiring themselves live | AI/developer tool launches; headlines and primary CTA usable throughout |
-| **Domain glyph / halftone canvas** | 2D Canvas redrawing the lead image as characters or dots from the product's material (code, numbers, notes) with slow cell shimmer | Non-WebGL texture on one drawn or product visual only, never a photograph (6–10px cells, `~8fps`, paused offscreen) |
+| **Domain glyph / halftone canvas** | 2D Canvas redrawing the lead image as characters or dots from the product's material (code, numbers, notes) with slow cell shimmer | Non-WebGL texture on one drawn or product visual only, never a moving photograph (6–10px cells, `~8fps`, paused offscreen). A still photo in dots or lines is fine |
 
 ## Public-page sweep
 

@@ -45,6 +45,8 @@ Each prints a one-line result and explains with `--help` what it measures and wh
 - `python3 scripts/launch_check.py FILE` finds a missing `worker.md` line, Done, Proof or list of who else is working in a helper's brief.
 - `python3 scripts/sync_check.py --against REV --files DIR --reasons FILE` lists each sentence that publishing DIR would lose, and stops until each has a reason. Run it before you publish your own edits to this skill. In a git checkout it leaves out files git ignores; in any other folder every file counts, so take backup copies out first.
 - `node scripts/page_check.mjs PAGE --out DIR` opens a page at five widths, saves pictures, and exits 0 when nothing is broken, 1 when something is, 2 when it did not run. It does not judge looks.
+- `python3 scripts/find_photos.py "plain noun" --out DIR` downloads free photos (CC0 or public domain) and their sources. It needs the internet and no account.
+- `node scripts/treat_photo.mjs IN OUT.png engrave|halftone|dither INK PAPER` turns a photo into two flat colours. It needs ImageMagick.
 
 ### Optional: check every helper launch in Claude Code
 

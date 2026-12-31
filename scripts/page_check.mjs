@@ -3,7 +3,7 @@
 Open a page at five widths and fail on what is broken. It finds breakage, not ugliness.
 
     node page_check.mjs PAGE [--out DIR] [--root DIR] [--widths 320,390,768,1024,1440] [--wait MS]
-                       [--allow TEXT ...] [--drawing CSS]
+                       [--allow TEXT ...] [--drawing CSS] [--needs-picture]
     node page_check.mjs --self-test
 
 PAGE is a web address or a local .html file. A local file is served from its own folder on this computer only.
@@ -17,12 +17,15 @@ Fails on, at any width:
     file       a file the page asked for that did not load
     picture    an image that did not load
     blank      nothing to see
+    nothing    only with --needs-picture: a first screen with no picture on it
 Only listed, never a fail: fields under 16 px on a phone (iPhones zoom in), tap areas under 24 px, words shortened
 with "..." on purpose, a sign-in check answered 401 or 403, and pages too tall to capture whole.
 
 --allow TEXT accepts a problem whose printed line holds TEXT.
 --drawing CSS names a drawn product window or poster, such as ".app-window". Words cut or tiny inside it are accepted.
 Words cut inside aria-hidden or role="img" are accepted without it. All of these stay in the output as allowed.
+It also prints how much of each first screen is picture: images, canvas, video, large drawings and --drawing pieces,
+80 px or more each way. A gradient is not a picture.
 Pictures: WIDTH-first.png (the first screen) and WIDTH-full.png (the whole page) in --out, or in a new temporary
 folder. report.json beside them holds the same findings.
 
@@ -236,6 +239,21 @@ function measure({ width, drawing }) {
   const pictures = [...document.querySelectorAll('img,svg,canvas,video,picture,iframe')].some(el => shown(el) && el.getBoundingClientRect().height > 2);
   if (!anyWords && !pictures) add('blank', null, 'no visible words or pictures');
 
+  // How much of the first screen is picture, counted on a grid so overlaps count once.
+  const boxes = [...document.body.querySelectorAll('*')].filter(el => {
+    if (!shown(el)) return false;
+    const r = el.getBoundingClientRect();
+    if (r.width < 80 || r.height < 80 || r.top >= innerHeight || r.bottom <= 0) return false;
+    return /^(img|canvas|video)$/.test(el.localName) || (el.localName === 'svg' && el.querySelectorAll('*').length > 3) ||
+      (drawing && el.matches(drawing)) || /url\(/.test(css(el).backgroundImage);
+  }).map(el => el.getBoundingClientRect());
+  let hit = 0, all = 0;
+  for (let y = 4; y < innerHeight; y += 8) for (let x = 4; x < screen; x += 8) {
+    all++;
+    if (boxes.some(r => x >= r.left && x < r.right && y >= r.top && y < r.bottom)) hit++;
+  }
+  const share = Math.round(100 * hit / all);
+
   if (width <= 430) for (const el of document.querySelectorAll('input,select,textarea')) {
     if (/^(hidden|checkbox|radio|range|color|file|submit|button|image|reset)$/.test(el.type) || !shown(el)) continue;
     const size = parseFloat(css(el).fontSize);
@@ -249,7 +267,7 @@ function measure({ width, drawing }) {
       notes.push({ kind: 'tap', where: name(el), what: `${Math.round(r.width)}×${Math.round(r.height)}px tap area` });
   }
   if (shortened) notes.push({ kind: 'short', where: 'page', what: 'some words are shortened with "…"; check the full text is reachable' });
-  return { found, notes };
+  return { found, notes, share };
 }
 
 async function badPictures() {
@@ -269,7 +287,7 @@ async function badPictures() {
 
 /* ---------- one width ---------- */
 
-async function look(browser, url, width, out, { wait, drawing }) {
+async function look(browser, url, width, out, { wait, drawing, needsPicture }) {
   const height = HEIGHTS[width] || (width < 600 ? 844 : 900);
   const phone = width < 600;
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: phone ? 2 : 1, isMobile: phone, hasTouch: phone });
@@ -310,13 +328,14 @@ async function look(browser, url, width, out, { wait, drawing }) {
     for (const src of await page.evaluate(badPictures)) add('picture', 'img', src);
     const seen = await page.evaluate(measure, { width, drawing });
     found.push(...seen.found); notes.push(...seen.notes);
+    if (needsPicture && !seen.share) add('nothing', 'first screen', 'no picture of the subject on it');
     const tall = await page.evaluate(() => document.documentElement.scrollHeight);
     const file = path.join(out, `${width}-full.png`);
     if (tall > TALLEST) {
       notes.push({ kind: 'tall', where: 'page', what: `${tall}px tall, so the picture stops at ${TALLEST}px` });
       await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: 0, width, height: TALLEST } });
     } else await page.screenshot({ path: file, fullPage: true });
-    return { width, found, notes };
+    return { width, found, notes, share: seen.share };
   } finally { await context.close(); }
 }
 
@@ -347,7 +366,7 @@ async function check(browser, target, options) {
     const views = settled.map(s => s.value);
     const all = merge(views, 'found');
     const accepted = row => row.drawn || options.allow.some(text => line('', row).includes(text));
-    const report = { page: target, widths: options.widths, problems: all.filter(r => !accepted(r)), allowed: all.filter(accepted), notes: merge(views, 'notes'), pictures: out };
+    const report = { page: target, widths: options.widths, problems: all.filter(r => !accepted(r)), allowed: all.filter(accepted), notes: merge(views, 'notes'), firstScreenPicture: Object.fromEntries(views.map(v => [v.width, v.share])), pictures: out };
     report.passed = !report.problems.length;
     writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 2));
     return report;
@@ -367,6 +386,7 @@ function print(report) {
   group('ok\'d', report.allowed, 8);
   group('note', report.notes, 3);
   console.log(`${report.passed ? 'PASS' : 'BROKEN'}: ${report.problems.length} problem(s), ${report.allowed.length} allowed, at ${report.widths.join(', ')} px`);
+  console.log(`Picture on the first screen: ${Object.entries(report.firstScreenPicture).map(([w, s]) => `${s}% at ${w}`).join(', ')}`);
   console.log(`Pictures: ${report.pictures}`);
   console.log(CLOSING);
 }
@@ -437,6 +457,11 @@ async function selfTest(browser) {
     expect('words that appear on scroll are checked too', has(late, 'tiny', 'Late words'), dump(late));
     expect('a cropped window fails until it is named a drawing', plain.problems.length === 2 && plain.allowed.length === 1, dump(plain));
     expect('--drawing passes and stays listed', drawn.passed && drawn.allowed.length === 3, JSON.stringify(drawn));
+    const shares = await Promise.all([['none', '<p>Words only</p>', ''], ['half', `<img alt="" src="${PIXEL}" style="display:block;width:100%;height:422px"><p>Words</p>`, ''],
+      ['drawn', '<div class="win" style="height:422px">Words</div>', '.win']].map(([name, body, drawing]) =>
+      check(browser, write(`${name}.html`, `${HEAD}<style>body{margin:0}</style>${body}</html>`), { ...base, widths: [390], needsPicture: true, drawing, out: path.join(dir, name) })));
+    expect('--needs-picture fails a page of words', has(shares[0], 'nothing', 'no picture') && shares[0].problems.length === 1, dump(shares[0]));
+    expect('--needs-picture passes a photo and a named drawing, and measures them', shares.slice(1).every(r => r.passed && Math.abs(r.firstScreenPicture[390] - 50) < 3), JSON.stringify(shares.map(r => r.firstScreenPicture)));
   } finally { rmSync(dir, { recursive: true, force: true }); }
   console.log(bad ? `self-test: ${bad} failed` : 'self-test passed');
   return bad ? 1 : 0;
@@ -449,6 +474,7 @@ function read(argv) {
     const arg = argv[i];
     if (!arg.startsWith('--')) { if (target) throw new CannotRun('Give one page.'); target = arg; continue; }
     if (arg === '--self-test') { options.selfTest = true; continue; }
+    if (arg === '--needs-picture') { options.needsPicture = true; continue; }
     const value = argv[++i];
     if (value === undefined) throw new CannotRun(`${arg} needs a value, or is not an option. See --help.`);
     if (arg === '--out') options.out = value;

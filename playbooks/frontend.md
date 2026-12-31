@@ -16,7 +16,7 @@ Use this to design, build, redesign or review any visible interface.
 
 | Pass | Read | Done when |
 |---|---|---|
-| 1. Direction | §1 to §4, starting with [one installed design skill](#open-one-installed-design-skill) | the direction is written down and names which [generated-page defaults](#the-look-of-a-generated-page) it avoids |
+| 1. Direction | [the lead picture](#show-the-thing-first) before anything else, then §1 to §4 with [one installed design skill](#open-one-installed-design-skill) | the lead picture exists as a file or a drawn piece you have looked at, and the direction is written down and names which [generated-page defaults](#the-look-of-a-generated-page) it avoids |
 | 2. Still screen | §5, and §6 for a tool | the first screen and one hard state look finished with motion off |
 | 3. Working screen | §7 and §8 | every control does what it says at phone and desktop width |
 | 4. Check | §9 | the [page check](#run-the-page-check) exits 0 and the [outside look](#the-outside-look) passes |
@@ -38,6 +38,20 @@ Use this to design, build, redesign or review any visible interface.
 - **Style rules:** how many typefaces, labels above headings, buttons per section and the like come from the profile and the project. They beat the craft rules here.
 - **Strong defaults:** the craft rules below; depart with a concrete task reason.
 - **Experiments:** unaccepted values; label them provisional, never as existing system or user-approved.
+
+## Show the thing first
+
+Most plain-looking work has one cause: it never shows what it is about. An app for reaching computers that lists names and shows no screen, or a deck on houses with no house and no map, stays bland however well the cards are polished. So settle one picture before any layout, on every new screen, page, deck or study sheet.
+
+1. **Write one line: "The user came to see ___."** Name a thing with a look: their computer's screen, the truck, tonight's tide, the room, the document. "Their list" or "their data" is not an answer; name what is in it.
+2. **Get its picture,** from the first of these that exists: the user's own; a capture of the product; one drawn from the subject's own data (every row plotted, no axes); a free photo (`python3 <skill-root>/scripts/find_photos.py "plain noun" --out DIR`, then open them all and reject most); a generated one; a drawing. For a screen you cannot capture, build a small believable one: a wallpaper, one or two windows, three to seven real-looking words, cropped past an edge. Real people, places and products need their own picture, so ask for it.
+3. **Make it the biggest thing on the first screen,** near half of a phone screen, before a line of layout exists. The title sits in its quiet part or beside it. Colours come out of it. Addresses, versions and other technical facts move to a detail view.
+4. **Give it one treatment** and reuse it: the plain photo in one light, or two flat colours (`node <skill-root>/scripts/treat_photo.mjs IN OUT.png engrave|halftone|dither INK PAPER`). For an app, design the picture's other states too: live, asleep, offline, none yet.
+5. **Draw the page anyone would get,** in grey boxes: for an app, a title, a count, a stack of equal cards and a dashed "Add" box. Sketch two more that the picture leads, each with a different outline, and build one of those. If the boxes would suit a bakery, a law firm and a hospital, the outline is still the default.
+
+**Check it:** hide every word on the first screen. If a stranger could not say what it is for, go back to line 1. `page_check.mjs --needs-picture` prints how much of the first screen is picture and fails when a width has none.
+
+A dense tool people work in all day (a table, an editor, a console) may skip the lead picture when its own live content already is the thing they came for. Say so in one line. So may a project whose accepted design has none, and a brief that asks for no pictures.
 
 ## 1. Inspect and make the brief checkable
 
@@ -188,7 +202,7 @@ Record each font as its verified family name, the weights used, the licence and 
 - **Custom icons.** Take stroke weight from nearby label stems, corners from the controls and curves from the typeface. Set the viewBox to the display size in pixels, keep every gap at least one pixel, and draw a separate version for sizes 1.5 times apart. A lone icon takes a quarter to a third of its box's shorter side. At display size on light and dark, redraw any icon you cannot name or that looks heavier than its neighbours.
 - **Honest, licensed imagery:** prefer real product, work or place pictures, authorized generated ones, or verified licensed ones (default: CC0, public domain, CC BY, CC BY-SA; no NC on commercial sites, no ND where you crop or treat; honor share-alike; credit title, creator, source, license; download rather than hotlink; record any exception). Look at every picture in its actual container and reject off-topic, low-resolution, typo-marred or colour-clashing ones, even ones already in the repo. Put text or controls on a photo only in its quiet area (sky, a wall, an empty table), with the line breaks stopping before the subject. Where small text still crosses a bright patch, put a short gradient under that text alone; with no quiet area, recrop or move the words beside it. Set `object-position` so the subject sits whole. Keep decorative photos out of dense workspaces. Show realistic UI fragments rather than gray-bar mockups. Trace required [static UI asset slots](visual-assets.md#5-show-pick-then-produce) from file to rendered bounds.
 - **Generated images:** when image generation is available (a native tool such as `generate_image`, or a worker the host can delegate to; verify first, and call paid external APIs only with authority), prefer it over SVG stand-ins: one project-relative asset per item at the container's aspect ratio, one style per project, no baked-in text, plain domain-grounded prompts, clean negative space for overlaid type. For people, places, and physical objects, follow the imagery order and render bar in [public pages](public-pages.md#imagery-and-renders). Every generated or processed image also follows [visual assets](visual-assets.md#3-keep-generated-images-from-reading-as-ai-made).
-- **Picture first:** when a page still looks generic after one round and image generation is available, give the generator a screenshot of the page, its real content and the picked references, and ask for two or three full-page pictures that differ in layout. The user picks one under the [visual acceptance gate](#visual-acceptance-gate). Build it with real text and components, then compare the two at the same size. The real content and working controls win wherever the picture shows garbled text or something impossible.
+- **Whole-page pictures:** when image generation is available and the layout is still open, give the generator the lead picture, the real content and the picked references, and ask for two or three full-page pictures that differ in layout. The user picks one under the [visual acceptance gate](#visual-acceptance-gate). Build it with real text and components, then compare the two at the same size. The real content and working controls win wherever the picture shows garbled text or something impossible.
 - **Loading and crops:** reserve dimensions, load first-screen images eagerly and lazy-load the rest, except images inside carousels, tabs and sideways rows, which may never trigger lazy loading, so load those eagerly at low fetch priority. Re-crop for narrow widths without `object-fit: cover` on a product, write `alt` for what the picture shows on this page, keep soft-focus frames small, and verify contrast on actual crops. Serve AVIF or WebP through `srcset` at no more than twice the shown width with width and height set, give the hero `fetchpriority=high`, and use at most four font files with `font-display: swap`.
 - **Image edges.** Give images and avatars an inset 1px outline near 10% opacity, black on light and white on dark, kept between 5% and 20%, drawn with a negative `outline-offset` or an inset shadow rather than a border, so pale edges keep their shape. For people without a photo, draw the default face from their user ID, so it never changes and no name or email reaches an avatar service.
 
@@ -272,6 +286,7 @@ Function and appearance are separate gates, checked in the order below on the fi
 
 - Exit 0 means nothing it looks for is broken, 1 means something is, 2 means it did not run. Never report 2 as a pass: say so and look by hand at those widths.
 - Run it on every route and theme you changed, after the last edit, and fix the cause rather than hiding it. A drawn product window may crop its words: name it with `--drawing`. Give each `--allow` a reason in the handoff.
+- On a new screen or page add `--needs-picture`: it fails when a first screen has no picture. Name a picture built from HTML with `--drawing`.
 - It finds breakage, not ugliness. Then open every picture, phone captures at full size.
 - For a scripted tap-through of a local page, `design-taste-frontend` adds `scripts/look.mjs --task`.
 
