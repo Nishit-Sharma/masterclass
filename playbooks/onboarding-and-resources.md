@@ -59,8 +59,4 @@ Use model/capability choices the host actually exposes, respecting user/project 
 
 ## Spend effort where it can alter the result
 
-Choose a strategy from the task's bottleneck. Missing facts call for targeted retrieval; uncertain visual direction calls for one representative specimen; risky state logic calls for discriminating transition checks; a long mechanical transformation calls for a script. More reviewers do not cure missing raw evidence, and more prose does not cure an unresolved product decision.
-
-Use a bounded first pass that can inform the next one. Reserve real time for integration and final checking rather than spending the whole allowance on investigation. For “conserve,” prioritize the requested outcome, reuse sound existing patterns, and name deferred optional refinements. For “go deep,” broaden actual failure/context coverage rather than repeating the same review with different labels.
-
-Stop an avenue when it is duplicating evidence, no longer changes a decision, or needs a new permission. A useful checkpoint says what is complete, what remains, and the smallest next investment that would change confidence. A missing preferred tool or workflow narrows the method, not the task.
+Choose by the bottleneck: missing facts call for targeted lookup, uncertain visual direction for one specimen, risky state logic for transition checks, a long mechanical change for a script. Keep real time for integration and the final check. For "conserve", deliver the requested outcome and name what was deferred. For "go deep", cover more real failures and contexts rather than repeat one review under new labels. Stop an avenue when it repeats evidence, no longer changes a decision, or needs a new permission.

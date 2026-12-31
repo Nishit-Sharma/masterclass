@@ -129,7 +129,7 @@ Once a change works and before you commit it, sweep the diff for what building i
 
 Review the change by the method in [PR readiness: review on two axes](pr-readiness.md#review-on-two-axes). Use [PR readiness](pr-readiness.md) for a PR/inherited-work task, [security](security.md) for trust-boundary or vulnerability audits, and [strategy and ops](strategy-and-ops.md) for database migrations, backups, deploys, or incidents.
 
-For a disputed behavior claim, state the falsifiable claim, procedure, expected observations, baseline/treatment identity, and verdict: verified, not verified, or inconclusive. A missing valid baseline remains inconclusive. Reviewer consensus cannot replace empirical evidence.
+For a disputed behavior claim, state the falsifiable claim, procedure, expected observation and verdict: verified, not verified, or inconclusive (which includes a missing baseline).
 
 For performance or slow CI, read [optimization](optimization.md). Read [usage accounting](usage-accounting.md) only for usage or cost instrumentation.
 

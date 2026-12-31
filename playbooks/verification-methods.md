@@ -20,7 +20,7 @@ For unfamiliar products, broad improvement requests, or incomplete acceptance co
 
 Use this map to select acceptance journeys and locate features on later runs. Keep it bounded to the request, update affected rows when behavior changes, and inspect the actual runtime before marking a row verified.
 
-A useful row reads like an executable recipe: `Draft restore | open editor with an existing saved draft | change one sentence, save, close, reopen | the saved sentence appears once | failed save leaves edits available | editor route + storage adapter + capture`. “Editor works” cannot guide a later check. Give each row a stable ID and point to the command or steps; do not make a second prose spec that drifts independently from behavior and tests.
+A useful row reads like an executable recipe: `Draft restore | open editor with a saved draft | change one sentence, save, close, reopen | the sentence appears once | failed save leaves edits available`. Give each row a stable ID and point to the command or steps.
 
 Sample at meaningful boundaries. For an empty-state copy edit, inspect that state and its neighboring action. For a new upload flow, follow selection, validation, transfer, processing, useful result, and failure/retry because those boundaries can fail independently. Where access differs between people, set each scoped action against user type, role, permission and data state, and generate the cases from that grid, so an untested combination shows as an empty cell. The inventory helps you choose coverage; a change does not have to exercise all of it.
 

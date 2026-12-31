@@ -43,9 +43,7 @@ Use [clarification](clarification.md) to define the outcome and research the unk
 
 For a larger program, identify blocking first steps, independent lanes, shared-state ownership, and integration gates. Use the [dependency-ready frontier](delegation.md#execute-the-ready-frontier) to make the plan executable when dependencies matter. Keep a small plan small. Verify feasibility and coverage against the requested outcome, then stop if planning was the finish.
 
-Prefer milestones phrased as observable outcomes: “an authorized user imports one file and sees its validated records” is stronger than “finish backend.” Put uncertain integrations or irreversible constraints early enough to change the plan cheaply. Name dependencies that actually block work; a design review need not block unrelated data research. Include a rollback or reversible staging strategy where failure could affect existing users or data.
-
-A usable plan explains the first action, the evidence needed to proceed, and the stopping condition when evidence fails. Avoid assigning invented team capacity, deadlines, budgets or approvals. A plan is complete when the user could act on it without rediscovering the main unknowns; it is not complete just because every phase has a title.
+Prefer milestones phrased as observable outcomes: “an authorized user imports one file and sees its validated records” is stronger than “finish backend.” Put uncertain or irreversible steps early enough to change the plan cheaply, and include a way back where failure could affect existing users or data. A plan is complete when the user could act on it without rediscovering the main unknowns.
 
 For a multi-PR plan, list the PRs in landing order with a dependency graph (which branch from trunk, which wait, which files each may touch). Give each PR its dependencies, files, one change, visible result and checks. Tests alone do not verify it: add a live check (a concrete scenario on the real surface with a pass rule) and, where speed matters, a perf check (metric, probe, trunk baseline measured first, failing number). Flag PRs that change an interaction for the user's review, and say what stays unproven.
 
@@ -53,11 +51,7 @@ For a multi-PR plan, list the PRs in landing order with a dependency graph (whic
 
 Fill the template, format and length the course supplied; do not redesign it. Match the level of the student's prior submissions and the course material: use methods taught in the course, not stronger ones the grader will not expect. Answer exactly what the rubric asks. Extra sections, tools or polish beyond the rubric cost time and can read as not the student's own work. Flag any rubric item the materials cannot answer instead of inventing it. With no supplied template, deliver an editable document (.docx or an online doc) in plain default styling rather than a designed page or PDF. When an installed skill matches the artifact (a cheat-sheet or study-guide maker, a report template), load it before building and pass it to any worker.
 
-## Write or document
-
-Use [writing](writing.md) for prose, authentic voice, documentation, UI copy, and agent instructions. Use [learning](learning.md) for teaching artifacts, and [ideation and naming](ideation-and-naming.md) for generating/selecting directions.
-
 ## Small targeted edit or plain re-pitch
 
-- **Small targeted edit:** Inspect the target and affected consumers, make the bounded change, and run checks that can actually detect a mistake. Review the final diff, preserving unrelated changes. Visible edits use [frontend](frontend.md) at component scale. Finish with what changed and what was checked.
+- **Small targeted edit:** Inspect the target and affected consumers, make the bounded change, and run checks that can actually detect a mistake. Review the final diff, preserving unrelated changes. Visible edits use [frontend](frontend.md#which-parts-to-read). Finish with what changed and what was checked.
 - **Plain-language re-pitch ("wait, what?"):** When the user did not follow a prior message, file, or technical section, open immediately with 1–2 plain sentences stating what it means and what they need to decide or do, with no preamble, apology, or section-by-section rewrite. Define essential terms once in passing, preserve exact commands/paths/caveats/failures (never sounding more certain than the source), and correct any earlier mistake directly. Use the project's glossary terms when it keeps a glossary.

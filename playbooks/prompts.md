@@ -8,17 +8,17 @@ Fill the fields from evidence before asking. For a short edit they can shrink to
 
 User request: “Make this ceramics studio page feel less like a generic startup.”
 
-Weak expansion: “You are an expert designer. Create a beautiful, modern, responsive and accessible experience.” It neither identifies the rejected composition nor gives a design criterion.
+Weak expansion: “You are an expert designer. Create a beautiful, modern, responsive experience.” It neither identifies the rejected composition nor gives a design criterion.
 
 Better internal contract:
 
-- Goal: make the studio's material character and class offering immediately legible to first-time visitors.
-- Done: revise the requested page locally, preserving real class data, booking behavior, navigation and established brand anchors. No publishing.
-- Proof: inspect the first screen and booking path at the actual desktop/mobile targets; compare hierarchy, composition, real content and interaction states against the chosen direction. A build success is not a visual verdict.
-- Known: inspect the existing render, tokens, assets, supplied references and prior rejection. Determine whether the owner rejected styling or the overall composition.
-- Constraints: use actual available assets and truthful copy. Preserve working behavior and accessible interaction. No fake testimonials, invented stock photography, or automatic new design system.
+- Goal: make the studio's material character and class offering clear at once to first-time visitors.
+- Done: revise the requested page locally, keeping real class data, booking behavior, navigation and brand anchors. No publishing.
+- Proof: go through the first screen and booking path at desktop and phone size, against the chosen direction. A build success is not a visual verdict.
+- Known: the existing render, tokens, assets, references and the earlier rejection, including whether styling or the whole composition was rejected.
+- Constraints: real assets and truthful copy only.
 
-Then load [frontend](frontend.md) for composition, typography, layout, content and implementation judgment. Use [design experiments](design-experiments.md) only if a consequential direction is unresolved or the real component needs state stress-testing. A direction can be confidently chosen without building three variants for every request. For changed interaction behavior, add [motion/interactions](motion-and-interactions.md).
+Then open the [frontend](frontend.md#which-parts-to-read) parts for the change.
 
 ## Worked example: writing in the user's voice
 
@@ -32,9 +32,7 @@ Proof is a source-to-draft check: same numbers, dates, actors, conditions, certa
 
 User request: “The filter menu clips in the scrolling table at narrow widths. Fix that.”
 
-Goal is usable filtering, not a new aesthetic. Done is a local repair preserving table scrolling and selection. Known includes the real dropdown/component, containing overflow/stacking contexts, trigger geometry and narrow-width reproduction. Proof reproduces the clipping before repair and checks open/close, scroll/resize, keyboard focus and relevant collision behavior afterward. Route to [engineering](engineering.md) plus frontend at component scale. Inspect the existing popup primitive before inventing a portal or changing shared CSS. No moodboard, extra design variants or full-site audit is implied.
-
-If no repository or artifact is supplied, identify that missing input. A plausible CSS suggestion is not an implemented or verified fix.
+Goal is usable filtering, not a new look. Done is a local repair that keeps table scrolling and selection. Proof reproduces the clipping first, then checks open and close, scroll and resize, keyboard focus and collisions. Follow [the ordinary change](engineering.md#the-ordinary-change), and inspect the existing popup primitive before inventing a portal or changing shared CSS. No moodboard, extra variants or site audit is implied. With no repository or artifact, say so: a plausible CSS suggestion is not a verified fix.
 
 ## Verification design
 

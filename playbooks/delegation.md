@@ -52,8 +52,6 @@ For multi-item work, give each item an ID, observable result, real prerequisites
 
 Dispatch ready work within available capacity. After each accepted integration, recompute readiness rather than waiting for a whole batch. Confirm the worker's source includes its prerequisite changes. Have each worker merge the current integration state into its branch before reporting done, so its gates ran against what it will land on. A failed prerequisite blocks its descendants, not unrelated items. Diagnose cycles and missing IDs before spawning. Finish when required items are accepted and final integrated checks pass, or blocked chains have exact owners/next actions. For an open-ended run ("keep going until you hit a limit"), an empty queue is not the stop condition: refill it (more candidates, second picks, fix passes on weak items) and stop only on the user's limit, a real quota/capacity stop, or a blocker. For a burst of related reports or a recurring scan, collect findings in one queue and group them by shared cause before dispatching, so one owner fixes each cause.
 
-For example, A sets a backward-compatible response shape; B builds its consumer and C a separate exporter, both only after A is integrated and checked; D verifies their combined journey once B and C land; a documentation fix with no dependency starts at once.
-
 Before dispatching several lanes on one feature, pick one user journey with sample data and make sure an automated check covers the whole journey, then walk that same journey through the combined build after each accepted integration.
 
 ### Machine capacity
@@ -283,6 +281,4 @@ Record durable findings where [durable facts live](checkpoints.md#where-durable-
 
 ## Decompose around contracts, not job titles
 
-Good boundaries produce independently inspectable artifacts: one investigator maps actual API behavior, another owns an isolated component, and one integrator connects their accepted contracts. “Frontend team” and “backend team” are not sufficient boundaries if both will edit shared types or change the meaning of an endpoint. Settle the shared contract first, or have one owner evolve it while other workers return findings.
-
-When a worker reports an unexpected shared-file change, pause that lane and inspect the actual diff before integrating. Preserve the other writer's work and merge the overlap deliberately rather than taking the latest file. If tasks repeatedly need each other's unfinished changes, merge ownership rather than coordinating a fragile dance.
+Good boundaries produce pieces that can be checked on their own: one investigator maps actual API behavior, another owns an isolated component, one integrator joins them. "Frontend team" and "backend team" fail when both edit shared types, so settle the shared contract first or give it one owner. When a worker reports an unexpected shared-file change, pause that lane, read the actual diff and merge the overlap on purpose. If tasks keep needing each other's unfinished changes, merge their ownership.
