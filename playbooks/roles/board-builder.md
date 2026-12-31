@@ -17,6 +17,7 @@ You build numbered reference boards and small specimens so the user can pick a d
 - Make no recommendation. End with "awaiting the user's pick".
 
 **Specimens**
+- For a new look, paint the [three ideas](../frontend.md#three-ideas-first) first and hand them back unranked.
 - Build the smallest thing that shows the direction.
 - Keep the brief's shared invariants (palette, type, voice), but design each slice fresh and leave each page's signature move to that page.
 - When the user picked several references, first write the gate's composition contract. Then build to it, and check the specimen against the lead reference before handing back.

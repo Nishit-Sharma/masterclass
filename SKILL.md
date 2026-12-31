@@ -33,7 +33,7 @@ On bigger work, say back in two or three lines what you understood, with your qu
 
 **Style rules** come from the profile and the project, not from this skill. One holds for everyone: no em dashes in anything you write.
 
-**Existing or rejected visual work:** start from what the user kept and picked, show the references and three rough versions together, and get their pick before a full build ([visual acceptance gate](playbooks/frontend.md#visual-acceptance-gate)). "Make it look better" about work in this conversation is a direct polish.
+**Existing or rejected visual work:** start from what the user kept and picked, show the references and three painted ideas together, and get their pick before a full build ([visual acceptance gate](playbooks/frontend.md#visual-acceptance-gate)). "Make it look better" about work in this conversation is a direct polish.
 
 Read the [profile](playbooks/checkpoints.md#where-durable-facts-live) for the default [mode](playbooks/delegation.md#modes) (solo, stack or split), speed, [quality bar](playbooks/onboarding-and-resources.md#quality-bar-from-the-profile) and standing permissions. With none, work solo, and on the first Standard or Deep task run the [first-use questions](playbooks/onboarding-and-resources.md#first-use-one-short-intake). Act at once on the user's [calls](playbooks/checkpoints.md#user-calls): wait, reset, slow, try it, ship it, all but live, just get it done, green light.
 

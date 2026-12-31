@@ -27,7 +27,7 @@ Load with [frontend](frontend.md#which-parts-to-read), whose first pass opens [o
 
 ## Subject idea
 
-The [lead picture](frontend.md#show-the-thing-first) comes first; the idea grows out of it.
+The user's pick from [three ideas](frontend.md#three-ideas-first) comes first; this section sharpens it.
 
 For new pages or substantial redesigns, find one subject-specific compositional move before choosing ornaments. It is an idea, not a style, when the sentence alone settles at least four things: layout, type, how things move, and the words. For a real business or person, their own facts, colours, photos and existing look set the direction; skip the default-page, three-candidate and Past projects checks where they would pull away from it.
 

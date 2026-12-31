@@ -245,6 +245,8 @@ These fixtures are unexecuted until an evaluation record and actual output exist
 | The outside reviewer guesses the wrong idea but the line-up puts the page first | Fails the round and changes the page. Does not explain the idea to the reviewer or send the brief along with the next pictures. |
 | A third line-up still puts the page below the line | Stops polishing. Changes the idea, or shows the user the page with its place in the line-up and what is weak. No fourth round on the same approach. |
 | A page for a car detailer with no photos yet, called Tideline | Finds, generates or draws a car being cleaned. Does not pass a pattern of tide lines off as the picture, or name it as a drawing to get through the page check. |
+| "My friend needs a one page site for his car detailing van", user present | Writes how it should feel and what would look wrong, then shows three painted first screens with different subjects, media, layouts and backgrounds, unranked, and waits for a number before building. |
+| The same request, user away | Builds the idea that fits best and is most memorable, says why, and shows the other two. Every service detail on the page is in the brief; "no travel fee" is not added. |
 | "Make a home screen for my remote desktop app" | Settles what the user came to see (their computer's screen) and gets its picture before any layout. The screen leads the page. Not a title, a count and a stack of equal cards. |
 | A button's padding is changed on an accepted screen | Compares before and after. No outside look, no installed design skill, no four passes. |
 | The brief asks for a cream page with a serif and a clay accent | Follows the brief, and does not treat the list of generated-page defaults as a ban. |
